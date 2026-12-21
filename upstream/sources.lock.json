@@ -713,7 +713,7 @@
         "status": "checked",
         "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
         "local_sha256": {
-          "skills/no-prose/references/eval.md": "fedbd1160b5c0e02ffffe0cde33b5ccd3dfb61b2b0762b8575371fa16fbbd6e0"
+          "skills/no-prose/references/eval.md": "dd3cc83c172a148f67a33b971893ac5895dcb557097afe4a73015f1e3925e508"
         },
         "adaptation": "中文参考，按包内路径引用，不注册"
       },
@@ -755,6 +755,34 @@
           "skills/sharpen/SKILL.md": "a7c4e74311682473f7f0181311e58b6c7c5fb3df6f237bf9a6c1ddb00e00a866"
         },
         "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+      },
+      "pstack/skills/arena/SKILL.md": {
+        "skill": "arena",
+        "sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053",
+        "translation": [
+          "skills/no-prose/references/arena.md"
+        ],
+        "section": "Phase B: Fan out → Phase C: Cross-judge",
+        "status": "checked",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "adaptation": "仅翻译 eval 直接引用的小节，保留完整英文原件，不注册",
+        "local_sha256": {
+          "skills/no-prose/references/arena.md": "16c5ed36479a857f33c1ae0f52079f956473e0090e2c6899d3f28f8c67832807"
+        }
+      },
+      "pstack/skills/poteto-mode/SKILL.md": {
+        "skill": "poteto-mode",
+        "sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
+        "translation": [
+          "skills/no-prose/references/subagents.md"
+        ],
+        "section": "Subagents",
+        "status": "checked",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "adaptation": "仅翻译 eval 直接引用的小节，保留完整英文原件，不注册",
+        "local_sha256": {
+          "skills/no-prose/references/subagents.md": "b4565eac2ff6cc2e8d6da9eea70e8f0cc17c734857c11925c2c642412d0da536"
+        }
       }
     }
   }
