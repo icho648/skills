@@ -2,9 +2,9 @@
 
 14 个独立的中文 AI 工程技能。遇到问题时挑一个手动使用，简单任务可以直接实现和验证。
 
-[离线工作流地图](docs/index.html) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
+[在线工作流地图](https://icho648.github.io/skills/) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
 
-下载仓库后，双击 `docs/index.html` 即可查看八种场景、技能依赖和中英文对照。GitHub 文件页只显示源码。网站无外部资源依赖，未启用 Pages。
+在地图中按八种开发场景查找技能、查看依赖或对照阅读英文原文和中文译文。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
 
 ```mermaid
 flowchart LR
