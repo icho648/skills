@@ -1,6 +1,6 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const { skills, choices, docs } = JSON.parse($("data").textContent);
+const { skills, choices, docs, repos } = JSON.parse($("data").textContent);
 const all = Object.entries(skills);
 const stages = {
   design: "需求设计",
@@ -18,7 +18,7 @@ const scenarios = [
   [
     "全景",
     "自由选择",
-    "任何阶段都能开始。点击场景查看建议路径，选择技能后再手动调用。",
+    "点击场景查看建议路径。彩色卡片可查看双语详情，气泡可查看选型理由。★ 表示优先推荐，未收录到安装包。",
     null,
   ],
   [
@@ -78,21 +78,96 @@ const esc = (s) =>
     .replaceAll('"', "&quot;");
 const paint = (n) => (skills[n].source === "poteto" ? "yellow" : "blue");
 const tag = (n, on = null) =>
-  `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${n}</strong><em>${esc(skills[n].title)}</em><i aria-hidden="true">↗</i></a>`;
+  `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
 const select = (target, items) =>
   Object.entries(items).forEach(([k, v]) => $(target).add(new Option(v, k)));
 select("stage", stages);
-select("grade", Object.fromEntries(choices.map((r) => [r[0], r[0]])));
+select("grade", Object.fromEntries(choices.map(({ grade }) => [grade, grade])));
 document.documentElement.classList.toggle(
   "dark",
   matchMedia("(prefers-color-scheme: dark)").matches,
 );
 $("theme").onclick = () => document.documentElement.classList.toggle("dark");
 
+const reviewed = choices.filter(({ grade }) => grade !== "核心");
+const reviewLink = (source, name) => "#review/" + source + "/" + name;
+const repoLink = (source) => "https://github.com/" + repos[source];
+const tones = { mattpocock: "blue", poteto: "yellow" };
+$("total").textContent = choices.length;
+$("count").textContent = $("selectedCount").textContent = all.length;
+
+function sourceCloud(source) {
+  const box = $(source);
+  const picked = all.filter(([, item]) => item.source === source).length;
+  // Group pstack principles below the standalone skills.
+  const rest = reviewed
+    .filter((row) => row.source === source)
+    .sort((a, b) => Number(a.grade === "原则") - Number(b.grade === "原则"));
+  const author = source === "poteto" ? "Poteto · pstack" : "Matt Pocock";
+  box.innerHTML = `
+    <div class="originTitle">
+      <a href="${repoLink(source)}" target="_blank" rel="noopener noreferrer">
+        <span class="author"><i></i>${author}</span>
+        <strong>${esc(repos[source])}
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 13 13 3M3 3h10v10"/></svg>
+        </strong>
+      </a>
+      <p>共 ${picked + rest.length} 项 <span>·</span> 已选 ${picked} 项</p>
+    </div>
+    <button class="expand" aria-controls="cloud-${source}" aria-expanded="false">其余 ${rest.length} 项</button>
+    <div class="pool" id="cloud-${source}">
+      <h3>其余 ${rest.length} 项</h3>
+      <label>
+        <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg>
+        <input type="search" placeholder="搜索其余技能" aria-label="搜索 ${author} 的其余技能">
+      </label>
+      <div class="bubbles">
+        ${rest
+          .map(
+            ({ grade, name }) => `
+          <a href="${reviewLink(source, name)}" title="${esc(grade)} · ${esc(name)}" class="bubble${grade === "优先" ? " priority" : ""}">${grade === "优先" ? '<span aria-label="优先推荐">★</span>' : ""}${esc(name)}</a>`,
+          )
+          .join("")}
+        <p hidden>没有匹配项，试试其他关键词。</p>
+      </div>
+      <small role="status">★ 优先推荐 · 滚动查看更多</small>
+    </div>`;
+  const toggle = box.querySelector("button");
+  const input = box.querySelector("input");
+  const cloud = box.querySelector(".bubbles");
+  const bubbles = [...cloud.querySelectorAll(".bubble")];
+  const status = box.querySelector("small");
+  const hint = status.textContent;
+  input.oninput = () => {
+    const q = input.value.trim().toLowerCase();
+    let matches = 0;
+    bubbles.forEach((bubble, i) => {
+      const { name, grade, reason } = rest[i];
+      bubble.hidden = ![name, grade, reason]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+      if (!bubble.hidden) matches++;
+    });
+    cloud.scrollTop = 0;
+    cloud.querySelector("p").hidden = matches > 0;
+    status.textContent = q ? `匹配 ${matches} / ${rest.length} 项` : hint;
+  };
+  toggle.onclick = () => {
+    const open = box.classList.toggle("expanded");
+    toggle.setAttribute("aria-expanded", open);
+    if (open)
+      document
+        .querySelector(".origin.expanded:not(#" + source + ") .expand")
+        ?.click();
+  };
+}
+Object.keys(repos).forEach(sourceCloud);
+
 function showMap(idx) {
   const [, path, help, on] = scenarios[idx];
   if (idx) document.querySelector(".scenario").after($("path"));
-  else $("stages").after($("path"));
+  else $("atlas").after($("path"));
   $("options").innerHTML = scenarios
     .map(
       ([label], i) =>
@@ -109,10 +184,10 @@ function showMap(idx) {
   $("stages").innerHTML = Object.entries(stages)
     .map(
       ([id, title], i) =>
-        `<div class="stage"><h3><span>0${i + 1}</span>${title}<small>${["DESIGN", "BUILD", "REVIEW"][i]}</small></h3>${all
+        `<div class="stage"><h3><span>0${i + 1}</span>${title}<small>${["DESIGN", "BUILD", "REVIEW"][i]}</small></h3><div class="nodes">${all
           .filter(([, s]) => s.stage === id)
           .map(([n]) => tag(n, on))
-          .join("")}</div>`,
+          .join("")}</div></div>`,
     )
     .join("");
   $("path").innerHTML =
@@ -134,6 +209,8 @@ function search() {
             s.author,
             s.summary,
             s.use,
+            s.example,
+            s.response,
             s.files["SKILL.md"].zh.raw,
             s.files["SKILL.md"].en.raw,
           ]
@@ -153,12 +230,12 @@ function list() {
     choices
       .filter(
         (r) =>
-          (!$("grade").value || r[0] === $("grade").value) &&
-          r.join(" ").toLowerCase().includes(q),
+          (!$("grade").value || r.grade === $("grade").value) &&
+          Object.values(r).join(" ").toLowerCase().includes(q),
       )
       .map(
-        ([g, n, a, r, url]) =>
-          `<div class="choice"><span class="${g === "优先" ? "priority" : g === "核心" ? "core" : ""}">${esc(g)}</span><div><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a><small>${esc(a)}</small></div><p>${esc(r)}</p></div>`,
+        ({ grade: g, name: n, author: a, reason: r, url, source }) =>
+          `<div class="choice"><span class="${g === "优先" ? "priority" : g === "核心" ? "core" : ""}">${esc(g)}</span><div><a href="${g === "核心" ? "#skill/" + n : reviewLink(source, n)}">${esc(n)}</a> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="上游原文 ${esc(n)}">↗</a><small>${esc(a)}</small></div><p>${esc(r)}</p></div>`,
       )
       .join("") || "<p>没有匹配的记录。</p>";
 }
@@ -179,8 +256,8 @@ function graph() {
     )
     .join("");
 }
-let mode = "zh",
-  back = "#map";
+let mode = "zh";
+let prefix = "/";
 function detail(n, file) {
   const s = skills[n],
     pair = s.files[file];
@@ -192,22 +269,67 @@ function detail(n, file) {
     停止条件: s.stop,
     依赖: s.required,
     可选: s.optional,
-    调用示例: "/" + n + " " + s.example,
-    Codex: "$" + n + " " + s.example,
     本地适配:
       s.files["SKILL.md"].zh.raw.match(/^> 本地适配 · (.+)$/m)?.[1] ||
       "中文翻译，统一手动调用。",
   };
-  $("detail").innerHTML =
-    `<div class="detailnav"><a href="${esc(back)}">← 返回</a><small>${esc(s.author)}　/　${stages[s.stage]}</small></div>
- <div class="intro"><h2>${n} · ${esc(s.title)}</h2><p>${esc(s.summary)}</p><dl>${Object.entries(
-   fields,
- )
-   .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
-   .join("")}</dl></div>
- <div class="controls"><select id="file" aria-label="技能文件"></select>${["中文", "English", "左右对照"].map((label, i) => `<button data-mode="${["zh", "en", "both"][i]}">${label}</button>`).join("")}</div>
- <div id="reader" class="columns"></div>
- <div class="prose"><a class="out" href="${esc(pair.url)}" rel="noopener noreferrer" target="_blank">GitHub 原件 ↗　${esc(pair.path)}</a><br><small>${s.commit}　·　MIT</small></div>`;
+  const sourceURL = repoLink(s.source) + "/blob/" + s.commit + "/" + s.demoRef;
+  $("detail").innerHTML = `
+    <div class="intro example">
+      <h2 id="detailTitle">${esc(s.title)}<small>${esc(n)}</small></h2>
+      <p>${esc(s.summary)}</p>
+      <div class="exchange">
+        <div class="prompt">
+          <div class="speaker">
+            <b>你输入</b>
+            <button id="prefix" type="button" title="切换调用格式"></button>
+            <button id="copy" type="button" aria-live="polite">复制</button>
+          </div>
+          <div id="message"><code id="command"></code> ${esc(s.example)}</div>
+        </div>
+        <div class="reply">
+          <div class="speaker"><b>AI 回复示例</b>
+            <a href="${esc(sourceURL)}" target="_blank" rel="noopener noreferrer">${esc(s.credit)} ↗</a>
+          </div>
+          <div id="response">${esc(s.response)}</div>
+        </div>
+      </div>
+      <details class="notes">
+        <summary>适用场景、依赖与本地适配</summary>
+        <dl>${Object.entries(fields)
+          .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
+          .join("")}</dl>
+      </details>
+    </div>
+    <div class="controls">
+      <h3>技能正文</h3>
+      <select id="file" aria-label="技能文件"></select>
+      <div class="languages">${["中文", "English", "双语对照"].map((label, i) => `<button data-mode="${["zh", "en", "both"][i]}">${label}</button>`).join("")}</div>
+    </div>
+    <div id="reader" class="columns"></div>
+    <div class="prose"><a class="out" href="${esc(pair.url)}" rel="noopener noreferrer" target="_blank">GitHub 原件 ↗　${esc(pair.path)}</a><br><small>${s.commit}　·　MIT</small></div>`;
+  function formatPrompt() {
+    $("command").textContent = prefix + n;
+    $("prefix").textContent = prefix === "/" ? "切换到 Codex $" : "切换到 /";
+    $("copy").textContent = "复制";
+  }
+  formatPrompt();
+  $("prefix").onclick = () => {
+    prefix = prefix === "/" ? "$" : "/";
+    formatPrompt();
+  };
+  $("copy").onclick = async (event) => {
+    const button = event.currentTarget;
+    const message = $("message");
+    try {
+      await navigator.clipboard.writeText(message.textContent);
+      button.textContent = "已复制";
+    } catch {
+      if (!message.isConnected) return;
+      window.getSelection().selectAllChildren(message);
+      button.textContent = "已选中，请复制";
+    }
+  };
   select(
     "file",
     Object.fromEntries(
@@ -217,8 +339,9 @@ function detail(n, file) {
     ),
   );
   $("file").value = file;
-  $("file").onchange = () => (location.hash = link(n, $("file").value));
+  $("file").onchange = () => navigateDetail(link(n, $("file").value));
   function render() {
+    drawer.classList.toggle("wide", mode === "both");
     document.querySelectorAll("[data-mode]").forEach((b) => {
       b.classList.toggle("active", mode === b.dataset.mode);
       b.setAttribute("aria-pressed", mode === b.dataset.mode);
@@ -239,7 +362,10 @@ function detail(n, file) {
         const ref = a.getAttribute("href");
         if (/^https?:/i.test(ref)) return;
         const full = new URL(ref, "https://local/" + file).pathname.slice(1);
-        const original = new URL(ref, "https://local/" + pair.path).pathname.slice(1);
+        const original = new URL(
+          ref,
+          "https://local/" + pair.path,
+        ).pathname.slice(1);
         let dest = Object.keys(s.files).find(
           (p) =>
             p === full ||
@@ -260,48 +386,158 @@ function detail(n, file) {
   }
   render();
 }
+const drawer = $("drawer");
+$("jump").onclick = () => {
+  const tools = $("file").parentElement;
+  drawer.scrollTop =
+    $("reader").offsetTop -
+    document.querySelector(".detailnav").offsetHeight -
+    tools.offsetHeight;
+  $("file").focus({ preventScroll: true });
+};
+let originHash = "#map";
+let scrollYBeforeOpen = 0;
+let trigger;
+function openDrawer(title, source) {
+  if (!drawer.open) {
+    scrollYBeforeOpen = window.scrollY;
+    drawer.showModal();
+  }
+  $("context").innerHTML = `<i class="${tones[source]}"></i>${esc(title)}`;
+  $("close").focus({ preventScroll: true });
+  drawer.scrollTop = 0;
+}
+function review({ grade, name, author, reason, url, source }) {
+  drawer.classList.remove("wide");
+  $("jump").hidden = true;
+  $("detail").innerHTML = `
+    <div class="intro review">
+      <small>${esc(author)} · ${esc(repos[source])}</small>
+      <h2 id="detailTitle">${esc(name)}</h2>
+      <b class="${tones[source]}">${esc(grade)}</b> 未作为独立技能收录
+      <p>${esc(reason)}</p>
+      <a class="out" href="${esc(url)}" target="_blank" rel="noopener noreferrer">在 GitHub 查看上游原文 ↗</a>
+    </div>`;
+  openDrawer("选型记录", source);
+}
+function dismiss() {
+  if (history.state?.drawer) history.back();
+  else {
+    history.replaceState(null, "", originHash);
+    route();
+  }
+}
+$("close").onclick = dismiss;
+drawer.oncancel = (event) => {
+  event.preventDefault();
+  dismiss();
+};
+drawer.onclick = (event) => {
+  if (event.target !== drawer) return;
+  const rect = drawer.getBoundingClientRect();
+  if (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  )
+    dismiss();
+};
+
+// One history entry per drawer. Switching files keeps the original return location.
+function navigateDetail(hash, opener) {
+  if (drawer.open) history.replaceState(history.state, "", hash);
+  else {
+    trigger = opener;
+    history.pushState({ drawer: true }, "", hash);
+  }
+  route();
+}
+document.addEventListener("click", (event) => {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey
+  )
+    return;
+  const anchor = event.target.closest(
+    'a[href^="#skill/"], a[href^="#review/"]',
+  );
+  if (!anchor) return;
+  event.preventDefault();
+  navigateDetail(anchor.hash, anchor);
+});
+
 function route() {
-  let [id = "map", name, encoded] = location.hash.slice(1).split("/");
-  let file = "SKILL.md";
-  try {
-    if (encoded) file = decodeURIComponent(encoded);
-  } catch {
-    file = "SKILL.md";
-  }
+  let [id, name, encoded] = location.hash.slice(1).split("/");
   if (id === "skill" && Object.hasOwn(skills, name)) {
-    id = "detail";
-    detail(name, Object.hasOwn(skills[name].files, file) ? file : "SKILL.md");
-  } else {
-    if (!["map", "catalog", "graph", "selection", "guide"].includes(id))
-      id = "map";
-    if (id === "guide") {
-      if (!Object.hasOwn(chapters, name)) name = "installation";
-      $("chapters").innerHTML = Object.entries(chapters)
-        .map(
-          ([k, l]) =>
-            `<button class="${name === k ? "active" : ""}" data-page="${k}">${l}</button>`,
-        )
-        .join("");
-      $("chapters")
-        .querySelectorAll("button")
-        .forEach(
-          (b) =>
-            (b.onclick = () => (location.hash = "#guide/" + b.dataset.page)),
-        );
-      $("manual").innerHTML = docs[name];
+    let file = "SKILL.md";
+    try {
+      if (encoded) file = decodeURIComponent(encoded);
+    } catch {
+      /* Fall back to SKILL.md on malformed links. */
     }
-    if (id === "graph") graph();
-    if (id === "catalog") search();
-    if (id === "selection") list();
-    back = "#" + id;
+    detail(name, Object.hasOwn(skills[name].files, file) ? file : "SKILL.md");
+    openDrawer(
+      skills[name].author + " · " + stages[skills[name].stage],
+      skills[name].source,
+    );
+    $("jump").hidden = false;
+    if ($("file").value !== "SKILL.md") $("jump").click();
+    document.title = name + " · skills";
+    return;
   }
+  if (id === "review") {
+    const entry = reviewed.find(
+      (row) => row.source === name && row.name === encoded,
+    );
+    if (entry) {
+      review(entry);
+      document.title = encoded + " · 选型记录 · skills";
+      return;
+    }
+  }
+
+  document.title = "AI 工程工作流地图 · skills";
+  if (drawer.open) {
+    drawer.close();
+    $("detail").replaceChildren();
+    if ((location.hash || "#map") === originHash) {
+      window.scrollTo(0, scrollYBeforeOpen);
+      trigger?.focus({ preventScroll: true });
+      return;
+    }
+  }
+  if (!["map", "catalog", "graph", "selection", "guide"].includes(id))
+    id = "map";
+  originHash = location.hash || "#map";
+  if (id === "guide") {
+    if (!Object.hasOwn(chapters, name)) name = "installation";
+    $("chapters").innerHTML = Object.entries(chapters)
+      .map(
+        ([k, l]) =>
+          `<button class="${name === k ? "active" : ""}" data-page="${k}">${l}</button>`,
+      )
+      .join("");
+    $("chapters")
+      .querySelectorAll("button")
+      .forEach(
+        (b) => (b.onclick = () => (location.hash = "#guide/" + b.dataset.page)),
+      );
+    $("manual").innerHTML = docs[name];
+  }
+  if (id === "graph") graph();
+  if (id === "catalog") search();
+  if (id === "selection") list();
   document
     .querySelectorAll("main>section")
     .forEach((el) => (el.hidden = el.id !== id));
   document
     .querySelectorAll("nav a")
     .forEach((el) => el.classList.toggle("active", el.hash === "#" + id));
-  document.title = (id === "detail" ? name : "AI 工程工作流地图") + " · skills";
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);

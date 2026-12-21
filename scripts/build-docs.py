@@ -35,7 +35,7 @@ def main():
                 else ""
             )
             grade, reason = (default or decisions[path]).split(" ", 1)
-            rows.append((grade, name, author, reason, prefix + path))
+            rows.append((grade, name, author, reason, prefix + path, key))
         for path, f in src["files"].items():
             if path.endswith("LICENSE"):
                 continue
@@ -72,7 +72,7 @@ def main():
     ]
     decision_doc.extend(
         f"| {g} | [{n}]({url}) | {author} | {reason} |"
-        for g, n, author, reason, url in rows
+        for g, n, author, reason, url, _ in rows
     )
     (ROOT / "docs/skill-selection.md").write_text(
         "\n".join(decision_doc) + "\n", encoding="utf-8"
@@ -85,7 +85,15 @@ def main():
         content("CHANGELOG.md") + "\n" + content("THIRD_PARTY_NOTICES.md")
     )
     payload = json.dumps(
-        {"skills": entries, "choices": rows, "docs": docs},
+        {
+            "skills": entries,
+            "choices": [
+                dict(grade=g, name=n, author=author, reason=reason, url=url, source=key)
+                for g, n, author, reason, url, key in rows
+            ],
+            "docs": docs,
+            "repos": {key: src["repo"] for key, src in sources.items()},
+        },
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", r"\u003c")

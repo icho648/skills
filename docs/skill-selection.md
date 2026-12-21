@@ -4,20 +4,20 @@
 
 | 取舍 | 入口 | 作者 | 价值及限制 |
 |---|---|---|---|
-| 核心 | [improve-codebase-architecture](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/improve-codebase-architecture/SKILL.md) | Matt Pocock | 寻找接口过大、逻辑分散的浅模块，用前后图呈现深化机会。 |
-| 核心 | [retro](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/retro/SKILL.md) | Matt Pocock | 从一次会话找出环境、导航与工具上的具体改善点。 |
-| 核心 | [tdd](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd/SKILL.md) | Matt Pocock | 在约定的公开接缝上，一轮一个失败测试和最小实现。 |
-| 核心 | [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) | Matt Pocock | 把已经确定的决定组织成可交付的规格。 |
-| 核心 | [to-tickets](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets/SKILL.md) | Matt Pocock | 按可演示的纵向切片拆工作，给每张工单标明真正的阻塞项。 |
-| 核心 | [grilling](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md) | Matt Pocock | 每轮只问前置决策已经确定的问题，一起走完设计树。 |
-| 核心 | [handoff](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff/SKILL.md) | Matt Pocock | 保留时点、关键背景和证据位置，接手时重新核实。 |
-| 核心 | [bro](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/bro/SKILL.md) | Lauren Tan · Poteto | 用日常语言重说刚才的结论。 |
-| 核心 | [correct](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/correct/SKILL.md) | Lauren Tan · Poteto | 从反复出现的真实错误出发，优先消除犯错路径。 |
-| 核心 | [create-verification-skill](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/create-verification-skill/SKILL.md) | Lauren Tan · Poteto | 让下一位 Agent 能启动真实应用、操作并留下证据。 |
-| 核心 | [in-your-own-words](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/in-your-own-words/SKILL.md) | Lauren Tan · Poteto | 先把想解决的问题说回来，尽早发现理解偏差。 |
-| 核心 | [no-prose](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-prose/SKILL.md) | Lauren Tan · Poteto | 先用工程约束替代可执行的文字，再检验剩余说明的价值。 |
-| 核心 | [reframe](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/reframe/SKILL.md) | Lauren Tan · Poteto | 用领域术语识别问题，再从相邻领域借鉴做法。 |
-| 核心 | [sharpen](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/sharpen/SKILL.md) | Lauren Tan · Poteto | 在既定范围内补上专业方法、原始材料与外部验收依据。 |
+| 核心 | [improve-codebase-architecture](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/improve-codebase-architecture/SKILL.md) | Matt Pocock | 找出散落在多处的业务逻辑，用改造前后对比说明重构的收益。 |
+| 核心 | [retro](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/retro/SKILL.md) | Matt Pocock | 回看一次开发过程，指出哪些工具、文档或自动检查能让下次少走弯路。 |
+| 核心 | [tdd](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd/SKILL.md) | Matt Pocock | 从用户能观察到的错误出发，先写一条能失败的测试，再做让它通过的最小改动。 |
+| 核心 | [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) | Matt Pocock | 把讨论中已确定的需求整理成用户故事、行为规则和测试方案。 |
+| 核心 | [to-tickets](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets/SKILL.md) | Matt Pocock | 把计划拆成可独立演示的任务，标清每项开始前必须完成的工作。 |
+| 核心 | [grilling](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md) | Matt Pocock | 把互相牵制的设计问题分轮问清楚。每个问题都给出建议，等你决定后再往下问。 |
+| 核心 | [handoff](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff/SKILL.md) | Matt Pocock | 提取已确认事实、证据位置和下一步，生成一份可在新会话中接着用的临时文档。 |
+| 核心 | [bro](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/bro/SKILL.md) | Lauren Tan · Poteto | 把上一条解释改写得更短、更容易懂，方便直接转述给同事。 |
+| 核心 | [correct](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/correct/SKILL.md) | Lauren Tan · Poteto | 找出反复出现的错误，优先改代码结构，让同一种错误更难再犯。 |
+| 核心 | [create-verification-skill](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/create-verification-skill/SKILL.md) | Lauren Tan · Poteto | 从真实应用中找出启动、操作和检查方法，写成下次可复用的项目技能。 |
+| 核心 | [in-your-own-words](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/in-your-own-words/SKILL.md) | Lauren Tan · Poteto | 让 AI 先说出它理解的目标，方便你在它动手前纠正误解。 |
+| 核心 | [no-prose](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-prose/SKILL.md) | Lauren Tan · Poteto | 找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。 |
+| 核心 | [reframe](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/reframe/SKILL.md) | Lauren Tan · Poteto | 把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。 |
+| 核心 | [sharpen](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/sharpen/SKILL.md) | Lauren Tan · Poteto | 保留原来的任务范围，补上具体方法、对照实验和验收标准。 |
 | 优先 | [code-review](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review/SKILL.md) | Matt Pocock | 规范和规格双线独立审查，能发现达标却做错事的改动。完整模式依赖两个独立上下文、基线和规格。 |
 | 优先 | [diagnosing-bugs](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md) | Matt Pocock | 为难复现 Bug 先建立可反复变红的反馈命令，再缩小范围、验证假设、加回归和清理。需能运行系统，人工兜底依赖 Bash 模板。 |
 | 优先 | [prototype](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/SKILL.md) | Matt Pocock | 用一次性逻辑或 UI 原型解决可实验的分歧，弥补讨论无法给证据的空白。需保留两套模板并拆出临时分支提交权限。 |

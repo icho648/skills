@@ -4,7 +4,9 @@
 
 [在线工作流地图](https://icho648.github.io/skills/) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
 
-在地图中按八种开发场景查找技能、查看依赖或对照阅读英文原文和中文译文。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
+选择场景后，主轴会高亮建议使用的技能。点开彩色卡片，先看如何提问和可能得到的回答，再对照阅读技能原文与译文。每个示例都附有上游用法或案例链接。回复为演示，网站不会运行技能或发送提示词。
+
+两侧气泡列出各仓库其余的入口。点击气泡查看取舍理由，星标表示优先推荐。手机上点仓库下方的「其余」按钮展开。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
 
 ```mermaid
 flowchart LR
@@ -41,20 +43,20 @@ python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 
 | 阶段 | 技能 | 用途 | 作者 | 核心思想 |
 |---|---|---|---|---|
-| 需求设计 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | 复述目标 | Poteto | 先把想解决的问题说回来，尽早发现理解偏差。 |
-| 需求设计 | [grilling](skills/grilling/SKILL.md) | 分轮访谈 | Matt | 每轮只问前置决策已经确定的问题，一起走完设计树。 |
-| 需求设计 | [reframe](skills/reframe/SKILL.md) | 重新定义问题 | Poteto | 用领域术语识别问题，再从相邻领域借鉴做法。 |
-| 需求设计 | [sharpen](skills/sharpen/SKILL.md) | 加深任务要求 | Poteto | 在既定范围内补上专业方法、原始材料与外部验收依据。 |
-| 需求设计 | [to-spec](skills/to-spec/SKILL.md) | 整理规格 | Matt | 把已经确定的决定组织成可交付的规格。 |
-| 需求设计 | [to-tickets](skills/to-tickets/SKILL.md) | 拆解工单 | Matt | 按可演示的纵向切片拆工作，给每张工单标明真正的阻塞项。 |
-| 计划实施 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | 建立项目验证 | Poteto | 让下一位 Agent 能启动真实应用、操作并留下证据。 |
-| 计划实施 | [tdd](skills/tdd/SKILL.md) | 测试驱动开发 | Matt | 在约定的公开接缝上，一轮一个失败测试和最小实现。 |
-| 计划实施 | [handoff](skills/handoff/SKILL.md) | 会话交接 | Matt | 保留时点、关键背景和证据位置，接手时重新核实。 |
-| 计划实施 | [bro](skills/bro/SKILL.md) | 通俗说明 | Poteto | 用日常语言重说刚才的结论。 |
-| 复盘审核 | [correct](skills/correct/SKILL.md) | 防止错误重演 | Poteto | 从反复出现的真实错误出发，优先消除犯错路径。 |
-| 复盘审核 | [retro](skills/retro/SKILL.md) | 开发复盘 | Matt | 从一次会话找出环境、导航与工具上的具体改善点。 |
-| 复盘审核 | [no-prose](skills/no-prose/SKILL.md) | 精简文字规则 | Poteto | 先用工程约束替代可执行的文字，再检验剩余说明的价值。 |
-| 复盘审核 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | 改善代码架构 | Matt | 寻找接口过大、逻辑分散的浅模块，用前后图呈现深化机会。 |
+| 需求设计 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | 复述需求，确认目标 | Poteto | 让 AI 先说出它理解的目标，方便你在它动手前纠正误解。 |
+| 需求设计 | [grilling](skills/grilling/SKILL.md) | 分轮追问关键决策 | Matt | 把互相牵制的设计问题分轮问清楚。每个问题都给出建议，等你决定后再往下问。 |
+| 需求设计 | [reframe](skills/reframe/SKILL.md) | 给模糊问题找到准确叫法 | Poteto | 把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。 |
+| 需求设计 | [sharpen](skills/sharpen/SKILL.md) | 把任务写到可以验收 | Poteto | 保留原来的任务范围，补上具体方法、对照实验和验收标准。 |
+| 需求设计 | [to-spec](skills/to-spec/SKILL.md) | 把共识写成规格 | Matt | 把讨论中已确定的需求整理成用户故事、行为规则和测试方案。 |
+| 需求设计 | [to-tickets](skills/to-tickets/SKILL.md) | 拆工单，标出先后顺序 | Matt | 把计划拆成可独立演示的任务，标清每项开始前必须完成的工作。 |
+| 计划实施 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | 写一套可重复的验证步骤 | Poteto | 从真实应用中找出启动、操作和检查方法，写成下次可复用的项目技能。 |
+| 计划实施 | [tdd](skills/tdd/SKILL.md) | 先复现失败，再修复 | Matt | 从用户能观察到的错误出发，先写一条能失败的测试，再做让它通过的最小改动。 |
+| 计划实施 | [handoff](skills/handoff/SKILL.md) | 给下个会话留交接单 | Matt | 提取已确认事实、证据位置和下一步，生成一份可在新会话中接着用的临时文档。 |
+| 计划实施 | [bro](skills/bro/SKILL.md) | 把技术解释说成大白话 | Poteto | 把上一条解释改写得更短、更容易懂，方便直接转述给同事。 |
+| 复盘审核 | [correct](skills/correct/SKILL.md) | 防止同类错误再发生 | Poteto | 找出反复出现的错误，优先改代码结构，让同一种错误更难再犯。 |
+| 复盘审核 | [retro](skills/retro/SKILL.md) | 复盘这次开发为什么卡住 | Matt | 回看一次开发过程，指出哪些工具、文档或自动检查能让下次少走弯路。 |
+| 复盘审核 | [no-prose](skills/no-prose/SKILL.md) | 把文字规则变成自动检查 | Poteto | 找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。 |
+| 复盘审核 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | 找出值得重构的模块 | Matt | 找出散落在多处的业务逻辑，用改造前后对比说明重构的收益。 |
 
 ## 选择和调用
 

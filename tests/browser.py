@@ -33,6 +33,58 @@ def check(page, mobile):
     expect(el("#stages .tag")).to_have_count(14)
     fits()
     shot("mobile" if mobile else "desktop")
+    sources = json.loads(
+        (ROOT / "upstream/sources.lock.json").read_text(encoding="utf-8")
+    )
+    decisions = json.loads(
+        (ROOT / "catalog/selection.json").read_text(encoding="utf-8")
+    )
+    for key, src in sources.items():
+        box = el("#" + key)
+        expect(box.locator(".originTitle a")).to_have_attribute(
+            "href", "https://github.com/" + src["repo"]
+        )
+        names = [p.split("/")[-2] for p in src["inventory"] if p in decisions]
+        expected = sorted(f"#review/{key}/{name}" for name in names)
+        assert (
+            sorted(
+                box.locator(".bubble").evaluate_all("items => items.map(a => a.hash)")
+            )
+            == expected
+        )
+        if mobile:
+            box.locator(".expand").click()
+            expect(el(".pool:visible")).to_have_count(1)
+        expect(box.locator(".bubble:visible")).to_have_count(len(names))
+        box.locator("input").fill("no-such-skill")
+        expect(box.locator(".bubbles p")).to_be_visible()
+        box.locator("input").fill("teach")
+        opener = box.locator(f'a[href="#review/{key}/teach"]')
+        opener.click()
+        expect(el("#drawer")).to_be_visible()
+        expect(el("#detailTitle")).to_have_text("teach")
+        path = next(p for p in src["inventory"] if p.endswith("/teach/SKILL.md"))
+        expect(el("#detail .out")).to_have_attribute(
+            "href", f"https://github.com/{src['repo']}/blob/{src['commit']}/{path}"
+        )
+        expect(el("#detail p")).to_have_text(decisions[path].split(" ", 1)[1])
+        fits()
+        page.mouse.click(3, 3)
+        expect(el("#drawer")).to_be_hidden()
+        expect(opener).to_be_focused()
+        expect(box.locator("input")).to_have_value("teach")
+        box.locator("input").fill("")
+        if key == "poteto":
+            # This tdd is not the Matt Pocock skill on the axis.
+            box.locator('a[href="#review/poteto/tdd"]').click()
+            expect(el(".review")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(el("#drawer")).to_be_hidden()
+            box.locator(".bubbles").evaluate("node => node.scrollTop=0")
+            if mobile:
+                shot("mobile-bubbles")
+                box.locator(".expand").click()
+        fits()
     for i, count in enumerate([0, 0, 3, 1, 5, 2, 3, 1, 3]):
         el("#options button").nth(i).click()
         expect(el("#stages .hot")).to_have_count(count)
@@ -40,10 +92,46 @@ def check(page, mobile):
         fits()
         if i == 4 and not mobile:
             shot("workflow")
+    opener = el('#stages a[href="#skill/retro"]')
+    opener.scroll_into_view_if_needed()
+    pos = page.evaluate("scrollY")
+    opener.click()
+    expect(el("#map")).to_be_visible()
+    expect(el("#drawer")).to_be_visible()
+    page.go_back()
+    expect(el("#drawer")).to_be_hidden()
+    expect(opener).to_be_focused()
+    assert abs(page.evaluate("scrollY") - pos) < 2
+    expect(el("#options button").last).to_have_attribute("aria-pressed", "true")
+    expect(el("#stages .hot")).to_have_count(3)
     el("#options button").first.click()
     for n in SKILLS:
         el('#map a[href="#skill/' + n + '"]').click()
         expect(el("#detail .intro h2")).to_contain_text(n)
+        item = SKILLS[n]
+        src = sources[item["source"]]
+        expect(el("#detailTitle")).to_contain_text(item["title"])
+        expect(el("#message")).to_have_text("/" + n + " " + item["example"])
+        expect(el("#response")).to_have_text(item["response"])
+        expect(el(".reply a")).to_have_attribute(
+            "href",
+            f"https://github.com/{src['repo']}/blob/{src['commit']}/{item['demoRef']}",
+        )
+        expect(el(".notes dl")).to_be_hidden()
+        if n == "in-your-own-words":
+            page.screenshot(
+                path=OUT / ("mobile-drawer.png" if mobile else "drawer.png")
+            )
+            el("#prefix").click()
+            expect(el("#command")).to_have_text("$" + n)
+            el("#copy").click()
+            expect(el("#copy")).not_to_have_text("复制")
+            el("#prefix").click()
+            el(".notes summary").click()
+            expect(el(".notes dl")).to_be_visible()
+            el(".notes summary").click()
+        el("#jump").click()
+        expect(el("#reader")).to_be_in_viewport()
         el('[data-mode="zh"]').click()
         expect(el("#reader .raw")).to_have_text(
             (ROOT / "skills" / n / "SKILL.md").read_text(encoding="utf-8")
@@ -54,21 +142,26 @@ def check(page, mobile):
         expect(el("#reader article")).to_have_count(2)
         fits()
         if n == "grilling" and not mobile:
-            shot("comparison")
-        el(".detailnav a").click()
+            el("#jump").click()
+            page.screenshot(path=OUT / "comparison.png")
+        assert el("#drawer").evaluate("d => d.scrollWidth <= d.clientWidth")
+        el("#close").click()
+        expect(el("#drawer")).to_be_hidden()
     el('nav a[href="#catalog"]').click()
     el("#search").fill("grilling")
     expect(el("#results .tag").first).to_contain_text("grilling")
+    el("#results .tag").first.click()
+    expect(el("#drawer")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(el("#drawer")).to_be_hidden()
+    expect(el("#search")).to_have_value("grilling")
     el("#search").fill("")
     el("#stage").select_option("review")
     el("#source").select_option("poteto")
     expect(el("#results .tag")).to_have_count(2)
     fits()
     el('nav a[href="#selection"]').click()
-    expect(el(".choice")).to_have_count(
-        len(SKILLS)
-        + len(json.loads((ROOT / "catalog/selection.json").read_text(encoding="utf-8")))
-    )
+    expect(el(".choice")).to_have_count(len(SKILLS) + len(decisions))
     el("#grade").select_option("优先")
     expect(el(".choice")).to_have_count(5)
     fits()
@@ -96,13 +189,34 @@ def check(page, mobile):
           const [, name, path] = a.hash.split('/');
           return path && Object.hasOwn(skills[name].files,decodeURIComponent(path));
         })""")
+    el("#close").click()
+    expect(el("#drawer")).to_be_hidden()
+    expect(el("#graph")).to_be_visible()
+    el(".edge a:not(.tag)").first.click()
+    expect(el("#drawer")).to_be_visible()
+    el("#file").select_option("SKILL.md")
+    expect(el("#file")).to_have_value("SKILL.md")
+    el("#close").click()
+    expect(el("#drawer")).to_be_hidden()
+    expect(el("#graph")).to_be_visible()
     el("#theme").click()
     expect(el("html")).to_have_class("dark")
+    el('nav a[href="#map"]').click()
+    expect(el("#atlas")).to_be_visible()
+    fits()
+    if not mobile:
+        shot("dark")
+    page.goto(URL + "#skill/tdd")
+    page.reload()
+    expect(el("#detailTitle")).to_contain_text("tdd")
+    el("#close").click()
+    expect(el("#drawer")).to_be_hidden()
+    expect(el("#map")).to_be_visible()
     assert not errors, errors
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 14 bilingual skills; 8 paths; no network",
+        "reference links; 14 bilingual skills; 88 bubbles; 8 paths; no network",
     )
 
 

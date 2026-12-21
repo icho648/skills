@@ -45,6 +45,9 @@ def validate():
         == {"design": 6, "implementation": 4, "review": 4},
         "阶段偏差",
     )
+    for name, item in entries.items():
+        for field in ("title", "summary", "example", "response", "demoRef", "credit"):
+            require(item.get(field, "").strip(), f"{name} 缺少展示内容 {field}")
     packages = ROOT / "skills"
     require(
         {
