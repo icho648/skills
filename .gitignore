@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.pyc
+artifacts/
+.DS_Store
+.upstream-*
