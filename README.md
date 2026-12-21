@@ -1,0 +1,92 @@
+# skills
+
+14 个独立的中文 AI 工程技能。遇到问题时挑一个手动使用，简单任务可以直接实现和验证。
+
+[离线工作流地图](docs/index.html) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
+
+下载仓库后，双击 `docs/index.html` 即可查看八种场景、技能依赖和中英文对照。GitHub 文件页只显示源码。网站无外部资源依赖，未启用 Pages。
+
+```mermaid
+flowchart LR
+  A["01 需求设计 · 6<br/>确认目标 · 讨论取舍 · 写规格"] --> B["02 计划实施 · 4<br/>验证 · TDD · 交接"]
+  B --> C["03 复盘审核 · 4<br/>纠错 · 精简规则 · 深化模块"]
+  B -. 需求偏差 .-> A
+  C -. 改进后重验 .-> B
+  B -. 验证失败 .-> B
+  style A fill:#ffe182,color:#152132
+  style B fill:#c4dcff,color:#152132
+  style C fill:#fff7dd,color:#152132
+```
+
+## 快速安装
+
+在仓库根目录用 Python 3.10+ 执行。仅安装技能无需额外依赖。
+
+```bash
+python3 scripts/install.py --target ~/.agents/skills --dry-run
+python3 scripts/install.py --target ~/.agents/skills
+```
+
+只装一个或一个阶段，或卸载一个：
+
+```bash
+python3 scripts/install.py --target ~/.agents/skills --skill grilling
+python3 scripts/install.py --target ~/.agents/skills --stage design
+python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
+```
+
+按需把目标改为 `~/.claude/skills`、`~/.cursor/skills` 或 `~/.qoder/skills`。不要把同一技能重复安装到客户端同时扫描的多个目录。安装器只复制完整目录并记录摘要，不会改全局规则，也可手工复制 `skills/<名称>/`。每包的 `disable-model-invocation: true` 和 `allow_implicit_invocation: false` 分别供识别它们的客户端使用。版本兼容性和手动读取方案见[安装指南](docs/installation.md)。
+
+## 三个阶段
+
+| 阶段 | 技能 | 用途 | 作者 | 核心思想 |
+|---|---|---|---|---|
+| 需求设计 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | 复述目标 | Poteto | 先把想解决的问题说回来，尽早发现理解偏差。 |
+| 需求设计 | [grilling](skills/grilling/SKILL.md) | 分轮访谈 | Matt | 每轮只问前置决策已经确定的问题，一起走完设计树。 |
+| 需求设计 | [reframe](skills/reframe/SKILL.md) | 重新定义问题 | Poteto | 用领域术语识别问题，再从相邻领域借鉴做法。 |
+| 需求设计 | [sharpen](skills/sharpen/SKILL.md) | 加深任务要求 | Poteto | 在既定范围内补上专业方法、原始材料与外部验收依据。 |
+| 需求设计 | [to-spec](skills/to-spec/SKILL.md) | 整理规格 | Matt | 把已经确定的决定组织成可交付的规格。 |
+| 需求设计 | [to-tickets](skills/to-tickets/SKILL.md) | 拆解工单 | Matt | 按可演示的纵向切片拆工作，给每张工单标明真正的阻塞项。 |
+| 计划实施 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | 建立项目验证 | Poteto | 让下一位 Agent 能启动真实应用、操作并留下证据。 |
+| 计划实施 | [tdd](skills/tdd/SKILL.md) | 测试驱动开发 | Matt | 在约定的公开接缝上，一轮一个失败测试和最小实现。 |
+| 计划实施 | [handoff](skills/handoff/SKILL.md) | 会话交接 | Matt | 保留时点、关键背景和证据位置，接手时重新核实。 |
+| 计划实施 | [bro](skills/bro/SKILL.md) | 通俗说明 | Poteto | 用日常语言重说刚才的结论。 |
+| 复盘审核 | [correct](skills/correct/SKILL.md) | 防止错误重演 | Poteto | 从反复出现的真实错误出发，优先消除犯错路径。 |
+| 复盘审核 | [retro](skills/retro/SKILL.md) | 开发复盘 | Matt | 从一次会话找出环境、导航与工具上的具体改善点。 |
+| 复盘审核 | [no-prose](skills/no-prose/SKILL.md) | 精简文字规则 | Poteto | 先用工程约束替代可执行的文字，再检验剩余说明的价值。 |
+| 复盘审核 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | 改善代码架构 | Matt | 寻找接口过大、逻辑分散的浅模块，用前后图呈现深化机会。 |
+
+## 选择和调用
+
+- 只改按钮文案，直接修改并打开页面核对。
+- 对目标没有把握，先试 `/in-your-own-words 用你的话复述导出失败的问题`。
+- 目标清楚、决策未定，在 Codex 输入 `$grilling 讨论离线编辑冲突的处理方式`，答完一轮再继续。
+- 缺少可重复的验收步骤，试 `/create-verification-skill 给这个项目建立导入与查询验证`。以后复用项目自己的验证技能。
+- 修复回归时试 `$tdd 从重复提交的失败测试开始`。验证失败返回实现，发现重复错误再考虑 `/correct`。
+
+在支持的界面用 `$名称` 或 `/名称` 选择技能。技能之间不会自动串联。每个包携带自己的参考文件，复制单一目录就可以使用。显式调用不等于授权提交、删除、发布或派发。
+
+## 维护与验证
+
+```bash
+python3 scripts/check-updates.py
+python3 scripts/update-upstream.py --source mattpocock --apply
+python3 scripts/update-upstream.py --source poteto --apply
+```
+
+第一条只读。后两条分别显式更新英文快照。变更会标为待复核，不重写翻译。核对[翻译规则](docs/translation.md)和[更新流程](docs/maintenance.md)后才重新构建。更新只从两个官方上游读取，不从下游收集数据。
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 scripts/validate.py
+python3 scripts/build-docs.py
+python3 -m unittest discover -s tests
+python3 -m playwright install chromium --only-shell
+python3 tests/browser.py
+```
+
+## 来源与致谢
+
+感谢 [Matt Pocock](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) 与 [Lauren Tan（Poteto）](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack) 公开他们的工程实践。阶段划分来自[视频](https://www.bilibili.com/video/BV1vfyczoE7U)对应的已确认清单。首版按此清单选择 14 项，未逐帧核验视频。评估范围包括 Matt 的实验性技能和 pstack 的 Benny 自动化入口。
+
+[来源锁](upstream/sources.lock.json)记录每份原件及对应译文。[第三方声明](THIRD_PARTY_NOTICES.md)保留各自 MIT 许可与版权。仓库原创部分使用 [MIT](LICENSE)。
