@@ -1,12 +1,12 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const { skills, choices, docs, repos } = JSON.parse($("data").textContent);
+const { skills, choices, docs, repos, stageNames } = JSON.parse(
+  $("data").textContent,
+);
 const all = Object.entries(skills);
-const stages = {
-  design: "需求设计",
-  implementation: "计划实施",
-  review: "复盘审核",
-};
+const stages = Object.fromEntries(
+  Object.entries(stageNames).filter(([id]) => id !== "shared"),
+);
 const chapters = {
   installation: "安装指南",
   architecture: "作者与方法",
@@ -82,6 +82,7 @@ const tag = (n, on = null) =>
 const select = (target, items) =>
   Object.entries(items).forEach(([k, v]) => $(target).add(new Option(v, k)));
 select("stage", stages);
+select("choiceStage", stageNames);
 select("grade", Object.fromEntries(choices.map(({ grade }) => [grade, grade])));
 document.documentElement.classList.toggle(
   "dark",
@@ -104,6 +105,25 @@ function sourceCloud(source) {
     .filter((row) => row.source === source)
     .sort((a, b) => Number(a.grade === "原则") - Number(b.grade === "原则"));
   const author = source === "poteto" ? "Poteto · pstack" : "Matt Pocock";
+  const clusters = Object.entries(stageNames)
+    .map(([stage, label]) => {
+      const items = rest.filter((row) => row.stage === stage);
+      const limit = stage === "design" ? 5 : stage === "shared" ? 0 : 3;
+      const id = source + "-" + stage;
+      return `<section class="cluster" data-stage="${stage}">
+      <h3>${label} <span>${items.length}</span></h3>
+      <div class="groupList" id="${id}">
+        ${items
+          .map(
+            ({ grade, name }, i) => `
+          <a href="${reviewLink(source, name)}" title="${esc(grade)} · ${esc(name)}" class="bubble${grade === "优先" ? " priority" : ""}" ${i >= limit ? "hidden" : ""}>${grade === "优先" ? '<span aria-label="优先推荐">★</span>' : ""}${esc(name)}</a>`,
+          )
+          .join("")}
+      </div>
+      ${items.length > limit ? `<button type="button" class="more" aria-controls="${id}" aria-expanded="false">${limit ? "展开其余" : "展开全部"} ${items.length - limit} 项</button>` : ""}
+    </section>`;
+    })
+    .join("");
   box.innerHTML = `
     <div class="originTitle">
       <a href="${repoLink(source)}" target="_blank" rel="noopener noreferrer">
@@ -116,42 +136,58 @@ function sourceCloud(source) {
     </div>
     <button class="expand" aria-controls="cloud-${source}" aria-expanded="false">其余 ${rest.length} 项</button>
     <div class="pool" id="cloud-${source}">
-      <h3>其余 ${rest.length} 项</h3>
       <label>
         <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg>
-        <input type="search" placeholder="搜索其余技能" aria-label="搜索 ${author} 的其余技能">
+        <input type="search" placeholder="搜索其余 ${rest.length} 项" aria-label="搜索 ${author} 的其余技能">
       </label>
-      <div class="bubbles">
-        ${rest
-          .map(
-            ({ grade, name }) => `
-          <a href="${reviewLink(source, name)}" title="${esc(grade)} · ${esc(name)}" class="bubble${grade === "优先" ? " priority" : ""}">${grade === "优先" ? '<span aria-label="优先推荐">★</span>' : ""}${esc(name)}</a>`,
-          )
-          .join("")}
-        <p hidden>没有匹配项，试试其他关键词。</p>
-      </div>
-      <small role="status">★ 优先推荐 · 滚动查看更多</small>
+      <div class="bubbles">${clusters}<p hidden>没有匹配项，试试其他关键词。</p></div>
+      <small role="status" class="srOnly"></small>
     </div>`;
-  const toggle = box.querySelector("button");
+  const toggle = box.querySelector(".expand");
   const input = box.querySelector("input");
   const cloud = box.querySelector(".bubbles");
-  const bubbles = [...cloud.querySelectorAll(".bubble")];
   const status = box.querySelector("small");
-  const hint = status.textContent;
+  const groups = [...cloud.querySelectorAll(".cluster")].map((group) => {
+    const stage = group.dataset.stage;
+    const items = rest.filter((row) => row.stage === stage);
+    const links = [...group.querySelectorAll(".bubble")];
+    const more = group.querySelector(".more");
+    const preview = links.filter((a) => !a.hidden).length;
+    const counter = group.querySelector("h3 span");
+    if (more) {
+      const original = more.textContent;
+      more.onclick = () => {
+        const expand = more.getAttribute("aria-expanded") !== "true";
+        more.setAttribute("aria-expanded", expand);
+        more.textContent = expand ? "收起" : original;
+        links.slice(preview).forEach((link) => (link.hidden = !expand));
+        if (!expand) group.scrollIntoView({ block: "nearest" });
+      };
+    }
+    return (q) => {
+      let matches = 0;
+      const open = more?.getAttribute("aria-expanded") === "true";
+      links.forEach((link, i) => {
+        const { name, grade, reason } = items[i];
+        const matched = [name, grade, reason, stageNames[stage]]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+        link.hidden = q ? !matched : !open && i >= preview;
+        if (matched) matches++;
+      });
+      if (more) more.hidden = !!q;
+      group.hidden = !matches;
+      counter.textContent = matches;
+      return matches;
+    };
+  });
   input.oninput = () => {
     const q = input.value.trim().toLowerCase();
-    let matches = 0;
-    bubbles.forEach((bubble, i) => {
-      const { name, grade, reason } = rest[i];
-      bubble.hidden = ![name, grade, reason]
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
-      if (!bubble.hidden) matches++;
-    });
-    cloud.scrollTop = 0;
+    const matches = groups.reduce((sum, filter) => sum + filter(q), 0);
+    cloud.classList.toggle("searching", !!q);
     cloud.querySelector("p").hidden = matches > 0;
-    status.textContent = q ? `匹配 ${matches} / ${rest.length} 项` : hint;
+    status.textContent = q ? `匹配 ${matches} / ${rest.length} 项` : "";
   };
   toggle.onclick = () => {
     const open = box.classList.toggle("expanded");
@@ -184,7 +220,7 @@ function showMap(idx) {
   $("stages").innerHTML = Object.entries(stages)
     .map(
       ([id, title], i) =>
-        `<div class="stage"><h3><span>0${i + 1}</span>${title}<small>${["DESIGN", "BUILD", "REVIEW"][i]}</small></h3><div class="nodes">${all
+        `<div class="stage" data-stage="${id}"><h3><span>0${i + 1}</span>${title}<small>${["DESIGN", "BUILD", "REVIEW"][i]}</small></h3><div class="nodes">${all
           .filter(([, s]) => s.stage === id)
           .map(([n]) => tag(n, on))
           .join("")}</div></div>`,
@@ -230,16 +266,20 @@ function list() {
     choices
       .filter(
         (r) =>
+          (!$("choiceStage").value || r.stage === $("choiceStage").value) &&
           (!$("grade").value || r.grade === $("grade").value) &&
-          Object.values(r).join(" ").toLowerCase().includes(q),
+          [...Object.values(r), stageNames[r.stage]]
+            .join(" ")
+            .toLowerCase()
+            .includes(q),
       )
       .map(
-        ({ grade: g, name: n, author: a, reason: r, url, source }) =>
-          `<div class="choice"><span class="${g === "优先" ? "priority" : g === "核心" ? "core" : ""}">${esc(g)}</span><div><a href="${g === "核心" ? "#skill/" + n : reviewLink(source, n)}">${esc(n)}</a> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="上游原文 ${esc(n)}">↗</a><small>${esc(a)}</small></div><p>${esc(r)}</p></div>`,
+        ({ grade: g, name: n, author: a, reason: r, url, source, stage }) =>
+          `<div class="choice"><span class="${g === "优先" ? "priority" : g === "核心" ? "core" : ""}">${esc(g)}</span><div><a href="${g === "核心" ? "#skill/" + n : reviewLink(source, n)}">${esc(n)}</a> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="上游原文 ${esc(n)}">↗</a><small>${esc(a)} · ${stageNames[stage]}</small></div><p>${esc(r)}</p></div>`,
       )
       .join("") || "<p>没有匹配的记录。</p>";
 }
-$("find").oninput = $("grade").oninput = list;
+$("find").oninput = $("grade").oninput = $("choiceStage").oninput = list;
 const link = (n, p) => "#skill/" + n + "/" + encodeURIComponent(p);
 function graph() {
   $("edges").innerHTML = all
@@ -407,7 +447,7 @@ function openDrawer(title, source) {
   $("close").focus({ preventScroll: true });
   drawer.scrollTop = 0;
 }
-function review({ grade, name, author, reason, url, source }) {
+function review({ grade, name, author, reason, url, source, stage }) {
   drawer.classList.remove("wide");
   $("jump").hidden = true;
   $("detail").innerHTML = `
@@ -418,7 +458,7 @@ function review({ grade, name, author, reason, url, source }) {
       <p>${esc(reason)}</p>
       <a class="out" href="${esc(url)}" target="_blank" rel="noopener noreferrer">在 GitHub 查看上游原文 ↗</a>
     </div>`;
-  openDrawer("选型记录", source);
+  openDrawer("选型记录 · " + stageNames[stage], source);
 }
 function dismiss() {
   if (history.state?.drawer) history.back();

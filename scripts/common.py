@@ -6,6 +6,12 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+STAGES = {
+    "design": "需求设计",
+    "implementation": "计划实施",
+    "review": "复盘审核",
+    "shared": "跨阶段通用",
+}
 SOURCES = {"mattpocock": "mattpocock/skills", "poteto": "cursor/plugins"}
 
 

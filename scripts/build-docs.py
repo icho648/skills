@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from markdown_it import MarkdownIt
-from common import ROOT, catalog, lockfile, read, verify_review, verify_source
+from common import ROOT, STAGES, catalog, lockfile, read, verify_review, verify_source
 
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 TEMPLATES = Path(__file__).parent / "site"
@@ -29,13 +29,14 @@ def main():
         author = "Matt Pocock" if key == "mattpocock" else "Lauren Tan · Poteto"
         for path in src["inventory"]:
             name = path.split("/")[-2]
-            default = (
-                "核心 " + entries[name]["summary"]
-                if name in entries and entries[name]["source"] == key
-                else ""
+            if entries.get(name, {}).get("source") == key:
+                item = entries[name]
+                record = dict(grade="核心", reason=item["summary"], stage=item["stage"])
+            else:
+                record = decisions[path]
+            rows.append(
+                dict(**record, name=name, author=author, url=prefix + path, source=key)
             )
-            grade, reason = (default or decisions[path]).split(" ", 1)
-            rows.append((grade, name, author, reason, prefix + path, key))
         for path, f in src["files"].items():
             if path.endswith("LICENSE"):
                 continue
@@ -61,18 +62,18 @@ def main():
                     pair[lang] = {"raw": raw, "html": page(body)}
                 item.setdefault("files", {})[rel] = pair
 
-    rows.sort(key=lambda r: "核心 优先 候选 参考 别名 原则 暂缓".index(r[0]))
+    rows.sort(key=lambda r: "核心 优先 候选 参考 别名 原则 暂缓".index(r["grade"]))
     decision_doc = [
         "# 技能选型记录",
         "",
-        "以三阶段地图的 14 项为核心。其他入口仅评估，参考与别名不独立注册。优先、候选表示未来推荐顺序。原始文件链接均固定到本次评估提交。",
+        "本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。以三阶段地图的 14 项为核心。其他入口仅评估，参考与别名不独立注册。优先、候选表示未来推荐顺序。原始文件链接均固定到本次评估提交。",
         "",
-        "| 取舍 | 入口 | 作者 | 价值及限制 |",
-        "|---|---|---|---|",
+        "| 阶段 | 取舍 | 入口 | 作者 | 价值及限制 |",
+        "|---|---|---|---|---|",
     ]
     decision_doc.extend(
-        f"| {g} | [{n}]({url}) | {author} | {reason} |"
-        for g, n, author, reason, url, _ in rows
+        f"| {STAGES[r['stage']]} | {r['grade']} | [{r['name']}]({r['url']}) | {r['author']} | {r['reason']} |"
+        for r in rows
     )
     (ROOT / "docs/skill-selection.md").write_text(
         "\n".join(decision_doc) + "\n", encoding="utf-8"
@@ -87,10 +88,8 @@ def main():
     payload = json.dumps(
         {
             "skills": entries,
-            "choices": [
-                dict(grade=g, name=n, author=author, reason=reason, url=url, source=key)
-                for g, n, author, reason, url, key in rows
-            ],
+            "choices": rows,
+            "stageNames": STAGES,
             "docs": docs,
             "repos": {key: src["repo"] for key, src in sources.items()},
         },

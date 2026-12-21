@@ -13,7 +13,7 @@ python3 scripts/update-upstream.py --source poteto --apply
 
 ## 复核流程
 
-1. 查看差异再显式传入 --apply。脚本在暂存目录验证快照后替换 upstream。已引入路径缺失、类型异常、新增配套文件或许可变化会停止，需人工核对并调整映射。新技能不会自动安装。若入口清单变化，在 catalog/selection.json 记录取舍。
+1. 查看差异再显式传入 --apply。脚本在暂存目录验证快照后替换 upstream。已引入路径缺失、类型异常、新增配套文件或许可变化会停止，需人工核对并调整映射。新技能不会自动安装。若入口清单变化，在 catalog/selection.json 中按上游文件路径记录未收录入口的阶段（stage）、取舍（grade）和理由（reason）。每项按主要用途归入 design、implementation 或 review，多阶段通用的工具与原则归入 shared。
 2. 查找 sources.lock.json 中的 needs-review，按英文原件逐一核对 translation 列出的全部副本，保留个人改动。basis 是上次对照的提交。未完成时验证、安装对应来源和重建网站都会失败，已安装目录和之前构建的 HTML 不变。
 3. 确认行为、术语、资源及权限之后，手工将对应条目的 basis 改为 commit，status 改为 checked（仅保存的原配置用 original-only），用下列命令取新摘要填入 local_sha256，更新 adaptation、版本和变更记录。没有自动批准命令。同步更新致谢中的版本链接。
 4. 运行校验、构建、单元测试和浏览器测试，检查生成的选型表及站点差异，再提交审查。

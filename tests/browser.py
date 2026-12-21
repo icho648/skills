@@ -55,7 +55,28 @@ def check(page, mobile):
         if mobile:
             box.locator(".expand").click()
             expect(el(".pool:visible")).to_have_count(1)
-        expect(box.locator(".bubble:visible")).to_have_count(len(names))
+        expect(box.locator(".cluster:visible")).to_have_count(4)
+        for stage in ("design", "implementation", "review", "shared"):
+            group = box.locator(f'.cluster[data-stage="{stage}"]')
+            count = sum(
+                decisions[p]["stage"] == stage
+                for p in src["inventory"]
+                if p in decisions
+            )
+            expect(group.locator("h3 span")).to_have_text(str(count))
+            expect(group.locator(".bubble")).to_have_count(count)
+            if not mobile and stage != "shared":
+                mid = "e => e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2"
+                axis_y = el(f'.stage[data-stage="{stage}"] h3').evaluate(mid)
+                assert abs(group.locator("h3").evaluate(mid) - axis_y) < 2
+            preview = group.locator(".bubble:visible").count()
+            if preview < count:
+                group.locator(".more").click()
+                expect(group.locator(".bubble:visible")).to_have_count(count)
+                group.locator(".more").click()
+                expect(group.locator(".bubble:visible")).to_have_count(preview)
+        expect(box.locator(".priority[hidden]")).to_have_count(0)
+        expect(box.locator('[data-stage="shared"] .bubble:visible')).to_have_count(0)
         box.locator("input").fill("no-such-skill")
         expect(box.locator(".bubbles p")).to_be_visible()
         box.locator("input").fill("teach")
@@ -67,22 +88,28 @@ def check(page, mobile):
         expect(el("#detail .out")).to_have_attribute(
             "href", f"https://github.com/{src['repo']}/blob/{src['commit']}/{path}"
         )
-        expect(el("#detail p")).to_have_text(decisions[path].split(" ", 1)[1])
+        expect(el("#detail p")).to_have_text(decisions[path]["reason"])
+        expect(el("#context")).to_contain_text("跨阶段通用")
         fits()
         page.mouse.click(3, 3)
         expect(el("#drawer")).to_be_hidden()
         expect(opener).to_be_focused()
         expect(box.locator("input")).to_have_value("teach")
         box.locator("input").fill("")
+        expect(opener).to_be_hidden()
         if key == "poteto":
+            expand_group = box.locator('[data-stage="implementation"] .more')
+            expand_group.click()
             # This tdd is not the Matt Pocock skill on the axis.
             box.locator('a[href="#review/poteto/tdd"]').click()
             expect(el(".review")).to_be_visible()
             page.keyboard.press("Escape")
             expect(el("#drawer")).to_be_hidden()
-            box.locator(".bubbles").evaluate("node => node.scrollTop=0")
+            expect(expand_group).to_have_attribute("aria-expanded", "true")
+            expand_group.click()
             if mobile:
-                shot("mobile-bubbles")
+                box.locator(".originTitle").evaluate("e=>e.scrollIntoView()")
+                page.screenshot(path=OUT / "mobile-bubbles.png")
                 box.locator(".expand").click()
         fits()
     for i, count in enumerate([0, 0, 3, 1, 5, 2, 3, 1, 3]):
@@ -162,7 +189,17 @@ def check(page, mobile):
     fits()
     el('nav a[href="#selection"]').click()
     expect(el(".choice")).to_have_count(len(SKILLS) + len(decisions))
+    for stage, count in [
+        ("shared", 24),
+        ("design", 26),
+        ("implementation", 30),
+        ("review", 22),
+    ]:
+        el("#choiceStage").select_option(stage)
+        expect(el(".choice")).to_have_count(count)
     el("#grade").select_option("优先")
+    expect(el(".choice")).to_have_count(3)
+    el("#choiceStage").select_option("")
     expect(el(".choice")).to_have_count(5)
     fits()
     el('nav a[href="#guide"]').click()

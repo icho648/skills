@@ -7,7 +7,7 @@ from collections import Counter
 import yaml
 from markdown_it import MarkdownIt
 
-from common import ROOT, catalog, lockfile, read, verify_review, verify_source
+from common import ROOT, STAGES, catalog, lockfile, read, verify_review, verify_source
 
 CORE = set(
     "in-your-own-words grilling reframe sharpen to-spec to-tickets create-verification-skill tdd handoff bro correct retro no-prose improve-codebase-architecture".split()
@@ -33,11 +33,11 @@ def links(path, base):
 
 def validate():
     lock = lockfile()
+    reviews = read("catalog/selection.json")
     entries = catalog()
     require(set(entries) == CORE, "核心清单偏差")
     require(
-        sum(len(v["inventory"]) for v in lock.values())
-        == len(entries) + len(read("catalog/selection.json")),
+        sum(len(v["inventory"]) for v in lock.values()) == len(entries) + len(reviews),
         "上游清单不完整",
     )
     require(
@@ -48,6 +48,13 @@ def validate():
     for name, item in entries.items():
         for field in ("title", "summary", "example", "response", "demoRef", "credit"):
             require(item.get(field, "").strip(), f"{name} 缺少展示内容 {field}")
+    for path, record in reviews.items():
+        require(record.get("stage") in STAGES, f"{path} 缺少有效的选型阶段")
+        require(
+            record.get("grade") in {"优先", "候选", "参考", "别名", "原则", "暂缓"}
+            and record.get("reason", "").strip(),
+            f"{path} 缺少选型结论或说明",
+        )
     packages = ROOT / "skills"
     require(
         {
@@ -117,7 +124,7 @@ def validate():
                     )
             expected.update(targets)
     require(originals == set((ROOT / "upstream").rglob("*.orig")), "原件清单不一致")
-    require(decisions == set(read("catalog/selection.json")), "选型记录缺失或过期")
+    require(decisions == set(reviews), "选型记录缺失或过期")
     for n in entries:
         base = packages / n
         text = (base / "SKILL.md").read_text(encoding="utf-8")

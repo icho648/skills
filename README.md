@@ -6,7 +6,7 @@
 
 选择场景后，主轴会高亮建议使用的技能。点开彩色卡片，先看如何提问和可能得到的回答，再对照阅读技能原文与译文。每个示例都附有上游用法或案例链接。回复为演示，网站不会运行技能或发送提示词。
 
-两侧气泡列出各仓库其余的入口。点击气泡查看取舍理由，星标表示优先推荐。手机上点仓库下方的「其余」按钮展开。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
+两侧气泡按主要用途与中间三个阶段对齐，通用工具和原则单列为「跨阶段通用」。搜索会包含折叠项，[选型记录](https://icho648.github.io/skills/#selection)可按阶段和取舍组合筛选。点击气泡查看取舍理由，星标表示优先推荐。手机上点仓库下方的「其余」按钮展开。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
 
 ```mermaid
 flowchart LR
@@ -89,6 +89,6 @@ python3 tests/browser.py
 
 ## 来源与致谢
 
-感谢 [Matt Pocock](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) 与 [Lauren Tan（Poteto）](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack) 公开他们的工程实践。阶段划分来自[视频](https://www.bilibili.com/video/BV1vfyczoE7U)对应的已确认清单。首版按此清单选择 14 项，未逐帧核验视频。评估范围包括 Matt 的实验性技能和 pstack 的 Benny 自动化入口。
+感谢 [Matt Pocock](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) 与 [Lauren Tan（Poteto）](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack) 公开他们的工程实践。14 项核心技能的阶段划分来自[视频](https://www.bilibili.com/video/BV1vfyczoE7U)对应的已确认清单。首版按此清单选择 14 项，未逐帧核验视频。评估范围包括 Matt 的实验性技能和 pstack 的 Benny 自动化入口。
 
 [来源锁](upstream/sources.lock.json)记录每份原件及对应译文。[第三方声明](THIRD_PARTY_NOTICES.md)保留各自 MIT 许可与版权。仓库原创部分使用 [MIT](LICENSE)。
