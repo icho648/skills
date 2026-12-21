@@ -18,7 +18,7 @@
 | 复盘审核 | 核心 | [no-prose](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-prose/SKILL.md) | Lauren Tan · Poteto | 找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。 |
 | 需求设计 | 核心 | [reframe](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/reframe/SKILL.md) | Lauren Tan · Poteto | 把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。 |
 | 需求设计 | 核心 | [sharpen](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/sharpen/SKILL.md) | Lauren Tan · Poteto | 保留原来的任务范围，补上具体方法、对照实验和验收标准。 |
-| 复盘审核 | 优先 | [code-review](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review/SKILL.md) | Matt Pocock | 规范和规格双线独立审查，能发现达标却做错事的改动。完整模式依赖两个独立上下文、基线和规格。 |
+| 复盘审核 | 优先 | [code-review](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review/SKILL.md) | Matt Pocock | 两轮独立审查分别检查代码是否符合仓库规范，以及功能是否满足需求。 |
 | 计划实施 | 优先 | [diagnosing-bugs](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md) | Matt Pocock | 为难复现 Bug 先建立可反复变红的反馈命令，再缩小范围、验证假设、加回归和清理。需能运行系统，人工兜底依赖 Bash 模板。 |
 | 需求设计 | 优先 | [prototype](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/SKILL.md) | Matt Pocock | 用一次性逻辑或 UI 原型解决可实验的分歧，弥补讨论无法给证据的空白。需保留两套模板并拆出临时分支提交权限。 |
 | 复盘审核 | 优先 | [blast-radius](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/blast-radius/SKILL.md) | Lauren Tan · Poteto | 沿隐性依赖追查改动影响，运行代码证明最关键的安全假设。大改动另依赖 arena，输出引用 unslop。 |
@@ -101,7 +101,7 @@
 | 复盘审核 | 暂缓 | [show-me-your-work](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/show-me-your-work/SKILL.md) | Lauren Tan · Poteto | 维护决策轨迹和转录审计，涉及个人记录。 |
 | 需求设计 | 暂缓 | [statechart](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/statechart/SKILL.md) | Lauren Tan · Poteto | TLA+ 或 Lean 证明与图表依赖独立工具链。 |
 | 计划实施 | 暂缓 | [swarm](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/swarm/SKILL.md) | Lauren Tan · Poteto | 多工作者分片调度需要并行运行及回收机制。 |
-| 计划实施 | 暂缓 | [tdd](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/tdd/SKILL.md) | Lauren Tan · Poteto | 同名技能专注廉价回归测试，避免与 Matt 的 TDD 重复注册。 |
+| 计划实施 | 暂缓 | [tdd](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/tdd/SKILL.md) | Lauren Tan · Poteto | 两个仓库都有 tdd，本仓库只收录 Matt 版。 |
 | 跨阶段通用 | 暂缓 | [teach](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/teach/SKILL.md) | Lauren Tan · Poteto | 综合 how 和 why 自动教学，依赖多个入口。 |
 | 跨阶段通用 | 暂缓 | [technical-writing](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/technical-writing/SKILL.md) | Lauren Tan · Poteto | 技术写作规范较重，复盘已含面向 Agent 的写作指南。 |
 | 计划实施 | 暂缓 | [typescript-best-practices](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/typescript-best-practices/SKILL.md) | Lauren Tan · Poteto | 限定 TypeScript，通用包保持语言无关。 |

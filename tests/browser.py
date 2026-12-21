@@ -27,6 +27,13 @@ def check(page, mobile):
             page.url
         )
 
+    def check_decision(record):
+        expect(el("#decisionTitle")).to_contain_text(record.get("grade", "核心"))
+        expect(el("#decision .tradeoff")).to_have_text(record["tradeoff"])
+        expect(el("#decision .advice")).to_have_text(record["advice"])
+        expect(el("#decision .advice")).to_be_visible()
+        assert el("#drawer").evaluate("d=>d.scrollWidth <= d.clientWidth")
+
     def shot(name):
         page.screenshot(path=OUT / (name + ".png"), full_page=True)
 
@@ -88,7 +95,8 @@ def check(page, mobile):
         expect(el("#detail .out")).to_have_attribute(
             "href", f"https://github.com/{src['repo']}/blob/{src['commit']}/{path}"
         )
-        expect(el("#detail p")).to_have_text(decisions[path]["reason"])
+        expect(el(".review > p")).to_have_text(decisions[path]["reason"])
+        check_decision(decisions[path])
         expect(el("#context")).to_contain_text("跨阶段通用")
         fits()
         page.mouse.click(3, 3)
@@ -103,6 +111,10 @@ def check(page, mobile):
             # This tdd is not the Matt Pocock skill on the axis.
             box.locator('a[href="#review/poteto/tdd"]').click()
             expect(el(".review")).to_be_visible()
+            check_decision(decisions["pstack/skills/tdd/SKILL.md"])
+            page.screenshot(
+                path=OUT / ("mobile-decision.png" if mobile else "decision.png")
+            )
             page.keyboard.press("Escape")
             expect(el("#drawer")).to_be_hidden()
             expect(expand_group).to_have_attribute("aria-expanded", "true")
@@ -140,6 +152,7 @@ def check(page, mobile):
         expect(el("#detailTitle")).to_contain_text(item["title"])
         expect(el("#message")).to_have_text("/" + n + " " + item["example"])
         expect(el("#response")).to_have_text(item["response"])
+        check_decision(item)
         expect(el(".reply a")).to_have_attribute(
             "href",
             f"https://github.com/{src['repo']}/blob/{src['commit']}/{item['demoRef']}",
@@ -154,6 +167,9 @@ def check(page, mobile):
             el("#copy").click()
             expect(el("#copy")).not_to_have_text("复制")
             el("#prefix").click()
+            el("#why").click()
+            expect(el("#decision")).to_be_focused()
+            expect(el("#decisionTitle")).to_be_in_viewport()
             el(".notes summary").click()
             expect(el(".notes dl")).to_be_visible()
             el(".notes summary").click()
@@ -189,6 +205,14 @@ def check(page, mobile):
     fits()
     el('nav a[href="#selection"]').click()
     expect(el(".choice")).to_have_count(len(SKILLS) + len(decisions))
+    el("#find").fill("tdd")
+    expect(el(".choice a:first-child").first).to_have_text("tdd")
+    expect(el(".choice a:first-child").nth(1)).to_have_text("tdd")
+    el("#find").fill(SKILLS["tdd"]["tradeoff"])
+    expect(el('.choice a[href="#skill/tdd"]')).to_be_visible()
+    el("#find").fill(decisions["pstack/skills/tdd/SKILL.md"]["advice"])
+    expect(el('.choice a[href="#review/poteto/tdd"]')).to_be_visible()
+    el("#find").fill("")
     for stage, count in [
         ("shared", 24),
         ("design", 26),
@@ -249,11 +273,18 @@ def check(page, mobile):
     el("#close").click()
     expect(el("#drawer")).to_be_hidden()
     expect(el("#map")).to_be_visible()
+    for key, src in sources.items():
+        for path in src["inventory"]:
+            if path in decisions:
+                name = path.split("/")[-2]
+                page.evaluate("hash=>location.hash=hash", f"#review/{key}/{name}")
+                expect(el(".review #detailTitle")).to_have_text(name)
+                check_decision(decisions[path])
     assert not errors, errors
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 14 bilingual skills; 88 bubbles; 8 paths; no network",
+        "reference links; 14 bilingual skills; 102 decisions; 8 paths; no network",
     )
 
 

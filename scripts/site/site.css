@@ -766,7 +766,7 @@ html:has(#drawer[open]) {
 #drawer:has(.review) {
   inset: 0;
   margin: auto;
-  width: min(92vw, 500px);
+  width: min(92vw, 580px);
   height: fit-content;
   max-height: 90dvh;
   border: 1px solid var(--line);
@@ -987,16 +987,52 @@ html:has(#drawer[open]) {
 .intro.review {
   font-size: 14px;
 }
-.review b {
-  display: inline-block;
-  color: #152132;
-  padding: 3px 10px;
-  border-radius: 5px;
-  margin-right: 6px;
+#why {
+  color: var(--accent);
+  border: 0;
+  padding: 2px 4px;
+  font-size: 13px;
+  background: transparent;
+  white-space: nowrap;
 }
-.review p {
+#why:hover {
+  text-decoration: underline;
+}
+#decision {
   margin: 18px 0;
-  line-height: 1.85;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+#decision h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+#decision h3 span {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #152132;
+  padding: 2px 9px;
+  border-radius: 5px;
+}
+#decision h4 {
+  font-size: 14px;
+  margin: 12px 0 4px;
+  color: var(--accent);
+}
+#decision p {
+  margin: 0;
+}
+.review > p {
+  margin: 12px 0;
+  line-height: 1.75;
+  color: var(--muted);
 }
 .review small {
   font: 13px var(--mono);

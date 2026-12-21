@@ -45,6 +45,9 @@ def validate():
         == {"design": 6, "implementation": 4, "review": 4},
         "阶段偏差",
     )
+    for key, item in [*entries.items(), *reviews.items()]:
+        for field in ("tradeoff", "advice"):
+            require(item.get(field, "").strip(), f"{key} 缺少取舍说明 {field}")
     for name, item in entries.items():
         for field in ("title", "summary", "example", "response", "demoRef", "credit"):
             require(item.get(field, "").strip(), f"{name} 缺少展示内容 {field}")

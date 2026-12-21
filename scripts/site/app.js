@@ -168,8 +168,15 @@ function sourceCloud(source) {
       let matches = 0;
       const open = more?.getAttribute("aria-expanded") === "true";
       links.forEach((link, i) => {
-        const { name, grade, reason } = items[i];
-        const matched = [name, grade, reason, stageNames[stage]]
+        const { name, grade, reason, tradeoff, advice } = items[i];
+        const matched = [
+          name,
+          grade,
+          reason,
+          tradeoff,
+          advice,
+          stageNames[stage],
+        ]
           .join(" ")
           .toLowerCase()
           .includes(q);
@@ -247,6 +254,8 @@ function search() {
             s.use,
             s.example,
             s.response,
+            s.tradeoff,
+            s.advice,
             s.files["SKILL.md"].zh.raw,
             s.files["SKILL.md"].en.raw,
           ]
@@ -254,6 +263,7 @@ function search() {
             .toLowerCase()
             .includes(q),
       )
+      .sort(([a], [b]) => Number(b === q) - Number(a === q))
       .map(
         ([n, s]) => `<div class="card">${tag(n)}<p>${esc(s.summary)}</p></div>`,
       )
@@ -268,11 +278,18 @@ function list() {
         (r) =>
           (!$("choiceStage").value || r.stage === $("choiceStage").value) &&
           (!$("grade").value || r.grade === $("grade").value) &&
-          [...Object.values(r), stageNames[r.stage]]
+          [
+            ...Object.values(r),
+            stageNames[r.stage],
+            ...(r.grade === "核心"
+              ? [skills[r.name].tradeoff, skills[r.name].advice]
+              : []),
+          ]
             .join(" ")
             .toLowerCase()
             .includes(q),
       )
+      .sort((a, b) => Number(b.name === q) - Number(a.name === q))
       .map(
         ({ grade: g, name: n, author: a, reason: r, url, source, stage }) =>
           `<div class="choice"><span class="${g === "优先" ? "priority" : g === "核心" ? "core" : ""}">${esc(g)}</span><div><a href="${g === "核心" ? "#skill/" + n : reviewLink(source, n)}">${esc(n)}</a> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="上游原文 ${esc(n)}">↗</a><small>${esc(a)} · ${stageNames[stage]}</small></div><p>${esc(r)}</p></div>`,
@@ -296,6 +313,24 @@ function graph() {
     )
     .join("");
 }
+const decisionLabels = {
+  核心: "核心 · 已收录",
+  优先: "优先推荐 · 未收录",
+  候选: "候选 · 未收录",
+  暂缓: "暂缓收录",
+  参考: "随包参考 · 非独立入口",
+  别名: "别名 · 合并使用",
+  原则: "工程原则 · 按需参考",
+};
+function decision({ source, grade = "核心", tradeoff, advice }) {
+  return `<section id="decision" tabindex="-1" aria-labelledby="decisionTitle">
+    <h3 id="decisionTitle">取舍理由 <span class="${tones[source]}">${decisionLabels[grade]}</span></h3>
+    <p class="tradeoff">${esc(tradeoff)}</p>
+    <h4>使用建议</h4>
+    <p class="advice">${esc(advice)}</p>
+  </section>`;
+}
+
 let mode = "zh";
 let prefix = "/";
 function detail(n, file) {
@@ -317,7 +352,7 @@ function detail(n, file) {
   $("detail").innerHTML = `
     <div class="intro example">
       <h2 id="detailTitle">${esc(s.title)}<small>${esc(n)}</small></h2>
-      <p>${esc(s.summary)}</p>
+      <p>${esc(s.summary)} <button id="why" type="button" aria-controls="decision">取舍理由 ↓</button></p>
       <div class="exchange">
         <div class="prompt">
           <div class="speaker">
@@ -334,6 +369,7 @@ function detail(n, file) {
           <div id="response">${esc(s.response)}</div>
         </div>
       </div>
+      ${decision(s)}
       <details class="notes">
         <summary>适用场景、依赖与本地适配</summary>
         <dl>${Object.entries(fields)
@@ -348,6 +384,10 @@ function detail(n, file) {
     </div>
     <div id="reader" class="columns"></div>
     <div class="prose"><a class="out" href="${esc(pair.url)}" rel="noopener noreferrer" target="_blank">GitHub 原件 ↗　${esc(pair.path)}</a><br><small>${s.commit}　·　MIT</small></div>`;
+  $("why").onclick = () => {
+    $("decision").scrollIntoView({ block: "start" });
+    $("decision").focus({ preventScroll: true });
+  };
   function formatPrompt() {
     $("command").textContent = prefix + n;
     $("prefix").textContent = prefix === "/" ? "切换到 Codex $" : "切换到 /";
@@ -447,15 +487,16 @@ function openDrawer(title, source) {
   $("close").focus({ preventScroll: true });
   drawer.scrollTop = 0;
 }
-function review({ grade, name, author, reason, url, source, stage }) {
+function review(record) {
+  const { name, author, reason, url, source, stage } = record;
   drawer.classList.remove("wide");
   $("jump").hidden = true;
   $("detail").innerHTML = `
     <div class="intro review">
       <small>${esc(author)} · ${esc(repos[source])}</small>
       <h2 id="detailTitle">${esc(name)}</h2>
-      <b class="${tones[source]}">${esc(grade)}</b> 未作为独立技能收录
       <p>${esc(reason)}</p>
+      ${decision(record)}
       <a class="out" href="${esc(url)}" target="_blank" rel="noopener noreferrer">在 GitHub 查看上游原文 ↗</a>
     </div>`;
   openDrawer("选型记录 · " + stageNames[stage], source);
