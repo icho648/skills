@@ -55,7 +55,7 @@ class Packages(unittest.TestCase):
         validate.validate()
 
     def test_dry_run(self):
-        self.assertEqual(len(self.run_cli("--dry-run").splitlines()), 14)
+        self.assertEqual(len(self.run_cli("--dry-run").splitlines()), 27)
         self.assertFalse(self.target.exists())
 
     def test_round_trip(self):
@@ -64,7 +64,7 @@ class Packages(unittest.TestCase):
         rules.write_text("untouched")
         (self.target / "elsewhere").mkdir()
         self.run_cli()
-        self.assertEqual(len(list(self.target.rglob("SKILL.md"))), 14)
+        self.assertEqual(len(list(self.target.rglob("SKILL.md"))), 27)
         before = install.snapshot(self.target)
         self.assertIn("无变更", self.run_cli())
         self.assertEqual(before, install.snapshot(self.target))
@@ -79,11 +79,47 @@ class Packages(unittest.TestCase):
         self.assertEqual(set(self.target.iterdir()), {rules, self.target / "elsewhere"})
         self.assertEqual(rules.read_text(), "untouched")
 
+    def test_policy_and_old_entries(self):
+        self.assertEqual(
+            common.CONDITIONAL,
+            {
+                "teach",
+                "tdd",
+                "domain-modeling",
+                "verify",
+                "verification-kit",
+                "code-review",
+                "blast-radius",
+                "retro",
+                "correct",
+            },
+        )
+        self.run_cli()
+        for name in ("research", "verify", "no-prose", "correct"):
+            folder = self.target / name
+            rule = folder / "agents/openai.yaml"
+            wrong = "false" if name in common.CONDITIONAL else "true"
+            rule.write_text("policy:\n  allow_implicit_invocation: " + wrong + "\n")
+            with self.assertRaises(ValueError):
+                common.verify_policy(name, common.catalog()[name], folder)
+        for name in ("to-spec", "create-verification-skill"):
+            legacy = self.target / name
+            legacy.mkdir()
+            (legacy / "SKILL.md").write_text("legacy")
+            self.run_cli("--skill", name, remove=True, fail=True)
+            (legacy / install.MARK).write_text(
+                json.dumps(
+                    dict(owner=install.OWNER, name=name, files=install.snapshot(legacy))
+                )
+            )
+            self.run_cli("--skill", name, remove=True)
+            self.assertFalse(legacy.exists())
+
     def test_select_and_upgrade(self):
         self.run_cli("--stage", "design")
-        self.assertEqual(len(list(self.target.iterdir())), 6)
+        self.assertEqual(len(list(self.target.iterdir())), 10)
         self.run_cli("--skill", "retro", "--skill", "tdd")
-        self.assertTrue((self.target / "retro/references/writing/guide.md").exists())
+        self.assertTrue((self.target / "retro/LICENSE-Matt").exists())
         folder = self.target / "tdd"
         file = folder / "tests.md"
         file.write_text("old version")

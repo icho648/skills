@@ -81,3 +81,32 @@ def verify_review(src):
         hashes = {p: digest(ROOT / p) for p in f["translation"]}
         if hashes != f["local_sha256"]:
             raise ValueError(f"译文变动未复核 {path}")
+
+
+# An allowlist protects manual skills even if both package metadata files drift.
+CONDITIONAL = frozenset(
+    "domain-modeling teach tdd verify verification-kit code-review blast-radius retro correct".split()
+)
+
+
+def verify_policy(name, item, folder):
+    enabled = name in CONDITIONAL
+    yaml = (folder / "agents/openai.yaml").read_text(encoding="utf-8")
+    text = (folder / "SKILL.md").read_text(encoding="utf-8")
+    header = text.split("---\n", 2)
+    if (
+        yaml.strip() != "policy:\n  allow_implicit_invocation: " + str(enabled).lower()
+        or len(header) != 3
+        or header[0]
+        or header[1]
+        .splitlines()
+        .count("disable-model-invocation: " + str(not enabled).lower())
+        != 1
+        or header[1].splitlines().count("name: " + name) != 1
+        or (
+            not item["trigger"].startswith("条件式自动 · ")
+            if enabled
+            else item["trigger"] != "仅手动"
+        )
+    ):
+        raise ValueError(f"调用策略异常 {name}")

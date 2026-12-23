@@ -47,460 +47,509 @@
     ],
     "files": {
       "LICENSE": {
-        "skill": "LICENSE",
         "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/grilling/LICENSE",
-          "skills/to-spec/LICENSE",
+          "skills/grill-with-docs/LICENSE",
+          "skills/to-questionnaire/LICENSE",
+          "skills/research/LICENSE",
+          "skills/prototype/LICENSE",
+          "skills/architect/LICENSE-Matt",
+          "skills/domain-modeling/LICENSE",
           "skills/to-tickets/LICENSE",
           "skills/tdd/LICENSE",
+          "skills/verification-kit/LICENSE-Matt",
+          "skills/code-review/LICENSE",
+          "skills/improve-codebase-architecture/LICENSE",
           "skills/handoff/LICENSE",
-          "skills/retro/LICENSE",
-          "skills/improve-codebase-architecture/LICENSE"
+          "skills/retro/LICENSE-Matt"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
           "skills/grilling/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-          "skills/to-spec/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/grill-with-docs/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/to-questionnaire/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/research/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/prototype/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/architect/LICENSE-Matt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/domain-modeling/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
           "skills/to-tickets/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
           "skills/tdd/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/verification-kit/LICENSE-Matt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/code-review/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "skills/improve-codebase-architecture/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
           "skills/handoff/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-          "skills/retro/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-          "skills/improve-codebase-architecture/LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
-        },
-        "adaptation": "版权原文随包分发"
+          "skills/retro/LICENSE-Matt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        }
+      },
+      "skills/engineering/code-review/SKILL.md": {
+        "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/code-review/SKILL.md",
+          "skills/code-review/references/standards.md"
+        ],
+        "local_sha256": {
+          "skills/code-review/SKILL.md": "3b8329a32ff85336b0333f8c7774d069941fd731e2e73f2a8af625777e2aeea5",
+          "skills/code-review/references/standards.md": "1b6a57817967c12163b8e8ebbb75c684857d1f2a693b04a12df23a1a73c6d88f"
+        }
+      },
+      "skills/engineering/code-review/agents/openai.yaml": {
+        "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/codebase-design/DEEPENING.md": {
-        "skill": "codebase-design",
         "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
-        "translation": [
-          "skills/improve-codebase-architecture/references/design/DEEPENING.md",
-          "skills/tdd/references/design/DEEPENING.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/architect/references/design/DEEPENING.md"
+        ],
         "local_sha256": {
-          "skills/improve-codebase-architecture/references/design/DEEPENING.md": "4d7715a9acdccec54cdc2e8b0e35e10130dd5bbb47f71e0047c4053b63a848ef",
-          "skills/tdd/references/design/DEEPENING.md": "4d7715a9acdccec54cdc2e8b0e35e10130dd5bbb47f71e0047c4053b63a848ef"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+          "skills/architect/references/design/DEEPENING.md": "4d7715a9acdccec54cdc2e8b0e35e10130dd5bbb47f71e0047c4053b63a848ef"
+        }
       },
       "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": {
-        "skill": "codebase-design",
         "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
-        "translation": [
-          "skills/improve-codebase-architecture/references/design/DESIGN-IT-TWICE.md",
-          "skills/tdd/references/design/DESIGN-IT-TWICE.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/improve-codebase-architecture/references/design/DESIGN-IT-TWICE.md": "bf000b34f8ff8aa254942bddeb362d1a7263505a9036bdea8ca599e9445dd607",
-          "skills/tdd/references/design/DESIGN-IT-TWICE.md": "bf000b34f8ff8aa254942bddeb362d1a7263505a9036bdea8ca599e9445dd607"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/codebase-design/SKILL.md": {
-        "skill": "codebase-design",
         "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
-        "translation": [
-          "skills/improve-codebase-architecture/references/design/guide.md",
-          "skills/tdd/references/design/guide.md"
-        ],
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/improve-codebase-architecture/references/design/guide.md": "84670890d3e990ced76e2fce2ca769bf5f3cfebd9dc662165f243cad15b110bb",
-          "skills/tdd/references/design/guide.md": "84670890d3e990ced76e2fce2ca769bf5f3cfebd9dc662165f243cad15b110bb"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "skills/engineering/codebase-design/agents/openai.yaml": {
-        "skill": "codebase-design",
-        "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
-        "translation": [],
-        "status": "original-only",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
-      },
-      "skills/engineering/domain-modeling/ADR-FORMAT.md": {
-        "skill": "domain-modeling",
-        "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
         "translation": [
-          "skills/improve-codebase-architecture/references/domain/ADR-FORMAT.md"
-        ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/improve-codebase-architecture/references/domain/ADR-FORMAT.md": "dbce5daabe4d76c4b98edad5fc412b546cd95c53cdb8b50c3e2922e79c3613e3"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
-        "skill": "domain-modeling",
-        "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
-        "translation": [
-          "skills/improve-codebase-architecture/references/domain/GLOSSARY-FORMAT.md"
-        ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/improve-codebase-architecture/references/domain/GLOSSARY-FORMAT.md": "44bb5dbe1738e85b65208225d1be463bdbc35ae7a30416511e62c93b90139886"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "skills/engineering/domain-modeling/SKILL.md": {
-        "skill": "domain-modeling",
-        "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
-        "translation": [
-          "skills/improve-codebase-architecture/references/domain/guide.md"
-        ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/improve-codebase-architecture/references/domain/guide.md": "67834dc5047d7b54eda021d33a6bcee808b5933ba70ea2d552f5baab162a70fe"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "skills/engineering/domain-modeling/agents/openai.yaml": {
-        "skill": "domain-modeling",
-        "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
-        "translation": [],
-        "status": "original-only",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
-      },
-      "skills/engineering/improve-codebase-architecture/HTML-REPORT.md": {
-        "skill": "improve-codebase-architecture",
-        "sha256": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
-        "translation": [
-          "skills/improve-codebase-architecture/HTML-REPORT.md"
-        ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/improve-codebase-architecture/HTML-REPORT.md": "efbc2d1427cdbfff79da3c9c627a0293def9c1c404ae75df626259df2038be8d"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "skills/engineering/improve-codebase-architecture/SKILL.md": {
-        "skill": "improve-codebase-architecture",
-        "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
-        "translation": [
+          "skills/architect/SKILL.md",
+          "skills/architect/references/design/guide.md",
           "skills/improve-codebase-architecture/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/improve-codebase-architecture/SKILL.md": "b302bbd59fd8bea59254f3e674518f58798fe4da39aed40dd28a72a7b1f7fd8a"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2",
+          "skills/architect/references/design/guide.md": "4917c6dcef7c6be6f52fe269af7f0a783cc82a67860fbd67a49a83d287405a4b",
+          "skills/improve-codebase-architecture/SKILL.md": "5c818e0688f6660cb925f2dec5422773981936fd2dbb3c2457648f79f564d41b"
+        }
+      },
+      "skills/engineering/codebase-design/agents/openai.yaml": {
+        "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/domain-modeling/ADR-FORMAT.md": {
+        "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
+        "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/domain-modeling/SKILL.md": {
+        "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/grill-with-docs/SKILL.md",
+          "skills/domain-modeling/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b",
+          "skills/domain-modeling/SKILL.md": "d8e6fa274e7b429c91865cb142f189c01c6b359f0612eac35fed9028220fb3c7"
+        }
+      },
+      "skills/engineering/domain-modeling/agents/openai.yaml": {
+        "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/grill-with-docs/SKILL.md": {
+        "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/grill-with-docs/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b"
+        }
+      },
+      "skills/engineering/grill-with-docs/agents/openai.yaml": {
+        "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/improve-codebase-architecture/HTML-REPORT.md": {
+        "sha256": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/improve-codebase-architecture/SKILL.md": {
+        "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/improve-codebase-architecture/SKILL.md",
+          "skills/improve-codebase-architecture/references/report.md"
+        ],
+        "local_sha256": {
+          "skills/improve-codebase-architecture/SKILL.md": "5c818e0688f6660cb925f2dec5422773981936fd2dbb3c2457648f79f564d41b",
+          "skills/improve-codebase-architecture/references/report.md": "59462a5f7142a555ec376fd2172de5cab0c4a24fc49da4ffb74d253309bf6f0e"
+        }
       },
       "skills/engineering/improve-codebase-architecture/agents/openai.yaml": {
-        "skill": "improve-codebase-architecture",
         "sha256": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/prototype/LOGIC.md": {
+        "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/prototype/LOGIC.md"
+        ],
+        "local_sha256": {
+          "skills/prototype/LOGIC.md": "18f4dee2b27ff0bab7620615e5b97d46e1a2b15083850bf3947b11cb64b5fc40"
+        }
+      },
+      "skills/engineering/prototype/SKILL.md": {
+        "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/prototype/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/prototype/SKILL.md": "1b08967aab534a965602f3b21ec22c5cdf77d564c86397532b839fab8714f104"
+        }
+      },
+      "skills/engineering/prototype/UI.md": {
+        "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/prototype/UI.md"
+        ],
+        "local_sha256": {
+          "skills/prototype/UI.md": "47b4f4efc427248a3cc1aa452d9be4fe73325637b1f39db719fd2c35c60bce72"
+        }
+      },
+      "skills/engineering/prototype/agents/openai.yaml": {
+        "sha256": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/research/SKILL.md": {
+        "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/research/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/research/SKILL.md": "e0361923e9844f1893fd1a4e0f39484830f217ae12bae83e34b4bd885aa28d4f"
+        }
+      },
+      "skills/engineering/research/agents/openai.yaml": {
+        "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/retro/SKILL.md": {
-        "skill": "retro",
         "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/retro/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/retro/SKILL.md": "9324d232c898be3214fe23bdf8151cffe5256c6b17b27e071ade229d7b180e90"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/retro/SKILL.md": "29f2efd5092f8792052eac2b25c7ee41d78aaa587d9da198ee0f90c04f29e7fb"
+        }
       },
       "skills/engineering/retro/agents/openai.yaml": {
-        "skill": "retro",
         "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/SKILL.md": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd",
-        "translation": [
-          "skills/to-spec/references/setup/guide.md",
-          "skills/to-tickets/references/setup/guide.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/to-spec/references/setup/guide.md": "3d73c329cf5085a6841d5af047264d8cd31e789725f9d90eb22a4c3857f1c8fb",
-          "skills/to-tickets/references/setup/guide.md": "3d73c329cf5085a6841d5af047264d8cd31e789725f9d90eb22a4c3857f1c8fb"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/domain.md": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
-        "translation": [
-          "skills/to-spec/references/setup/domain.md",
-          "skills/to-tickets/references/setup/domain.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/to-spec/references/setup/domain.md": "20c90e3a4f1f13e7631e6f48ea3f88a13fde0970ded74aa730a60d5691cc1cbb",
-          "skills/to-tickets/references/setup/domain.md": "20c90e3a4f1f13e7631e6f48ea3f88a13fde0970ded74aa730a60d5691cc1cbb"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3",
-        "translation": [
-          "skills/to-spec/references/setup/issue-tracker-github.md",
-          "skills/to-tickets/references/setup/issue-tracker-github.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/to-spec/references/setup/issue-tracker-github.md": "8885f179ff348de9ea0c53994699593e5390f0976dc5b71a0a89e0f388a0672f",
-          "skills/to-tickets/references/setup/issue-tracker-github.md": "8885f179ff348de9ea0c53994699593e5390f0976dc5b71a0a89e0f388a0672f"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "f18c649797b91d0d4e6848de74087c51c7cc332747ab1e4307ac4dcec26deedd",
-        "translation": [
-          "skills/to-spec/references/setup/issue-tracker-gitlab.md",
-          "skills/to-tickets/references/setup/issue-tracker-gitlab.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/to-spec/references/setup/issue-tracker-gitlab.md": "57a54f391ce1c504cbb76783dc1f599b1094bb6de883bd0de4ec9f5e1c218b7b",
-          "skills/to-tickets/references/setup/issue-tracker-gitlab.md": "57a54f391ce1c504cbb76783dc1f599b1094bb6de883bd0de4ec9f5e1c218b7b"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d",
-        "translation": [
-          "skills/to-spec/references/setup/issue-tracker-local.md",
-          "skills/to-tickets/references/setup/issue-tracker-local.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/to-spec/references/setup/issue-tracker-local.md": "324a47d5ab57d95e79b7893c65bfca6aab2a7ad312ef515519992f25937a7eb5",
-          "skills/to-tickets/references/setup/issue-tracker-local.md": "324a47d5ab57d95e79b7893c65bfca6aab2a7ad312ef515519992f25937a7eb5"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/setup-matt-pocock-skills/triage-labels.md": {
-        "skill": "setup-matt-pocock-skills",
         "sha256": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa",
-        "translation": [
-          "skills/to-spec/references/setup/triage-labels.md",
-          "skills/to-tickets/references/setup/triage-labels.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/to-spec/references/setup/triage-labels.md": "9233bd416eecd05e2c5022f2167760cb43f87948da6021975633cc20cca05e61",
-          "skills/to-tickets/references/setup/triage-labels.md": "9233bd416eecd05e2c5022f2167760cb43f87948da6021975633cc20cca05e61"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/tdd/SKILL.md": {
-        "skill": "tdd",
         "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/tdd/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/tdd/SKILL.md": "6491b4755733afbf7b43792c48681b22b26daee4c3cb2ac95329743360575f84"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/tdd/SKILL.md": "1142e1bea2f7b079e67cae566ae4ed3de5d2e008b6ef5b4c471c2c51e1cbbc38"
+        }
       },
       "skills/engineering/tdd/agents/openai.yaml": {
-        "skill": "tdd",
         "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/tdd/mocking.md": {
-        "skill": "tdd",
         "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/tdd/mocking.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/tdd/mocking.md": "4bc7372f7eb893f9868d667f2d9d7ca9eb05864ece36226e3f206bb7bba2c274"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+          "skills/tdd/mocking.md": "4e40a1b68e76e03e7728db43c5f632a658bad179a049dadc4a47ca3691dcf182"
+        }
       },
       "skills/engineering/tdd/tests.md": {
-        "skill": "tdd",
         "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/tdd/tests.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
           "skills/tdd/tests.md": "bd4143cc24b42047d07b6c2819dac3d4fc0b4cb4b6628dc909be1af38e4a57df"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        }
       },
       "skills/engineering/to-spec/SKILL.md": {
-        "skill": "to-spec",
         "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
-        "translation": [
-          "skills/to-spec/SKILL.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/to-tickets/SKILL.md",
+          "skills/to-tickets/references/to-spec.md"
+        ],
         "local_sha256": {
-          "skills/to-spec/SKILL.md": "541d15fdc5e9ddfd36ca77f4ddf720fe1ff4efc3b17bb107f91e8c5671552802"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/to-tickets/SKILL.md": "0d222252a015348784061585a0c2a6b6662181c4518604acb3badb5bbc0e62f7",
+          "skills/to-tickets/references/to-spec.md": "cf83a10f38cd192e10906cab2e15701f75a3a7e8547b591f50b75b36170ee55d"
+        }
       },
       "skills/engineering/to-spec/agents/openai.yaml": {
-        "skill": "to-spec",
         "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/engineering/to-tickets/SKILL.md": {
-        "skill": "to-tickets",
         "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/to-tickets/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/to-tickets/SKILL.md": "8d2d3ff94fdbdb3b71d2ef71eda593952bbe5a69b814205396983de6c1e80d30"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/to-tickets/SKILL.md": "0d222252a015348784061585a0c2a6b6662181c4518604acb3badb5bbc0e62f7"
+        }
       },
       "skills/engineering/to-tickets/agents/openai.yaml": {
-        "skill": "to-tickets",
         "sha256": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/engineering/wayfinder/SKILL.md": {
+        "sha256": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/grill-with-docs/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b"
+        }
+      },
+      "skills/engineering/wayfinder/agents/openai.yaml": {
+        "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/in-progress/setup-ts-deep-modules/SKILL.md": {
+        "sha256": "c7356ee122a8a60d9f95d08d4a73b1156387699f91147a16e21c45e55af65a29",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/verification-kit/SKILL.md",
+          "skills/verification-kit/references/negative-control.md"
+        ],
+        "local_sha256": {
+          "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
+          "skills/verification-kit/references/negative-control.md": "4a2d7c693da200b17d5ed06c04fc94824e496ce8b9333c9aae95193d55591a6e"
+        }
+      },
+      "skills/in-progress/setup-ts-deep-modules/agents/openai.yaml": {
+        "sha256": "159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs": {
+        "sha256": "25bed905b9261590226d572fd9630877f23c9a63d53be9c61ec74cf6103e9858",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/productivity/grilling/SKILL.md": {
-        "skill": "grilling",
         "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/grilling/SKILL.md",
-          "skills/improve-codebase-architecture/references/interview.md"
+          "skills/grill-with-docs/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/grilling/SKILL.md": "3f943731d95077d40f6ab6f632b67a7c75190017a6635d7e0a351aee9bfb41ee",
-          "skills/improve-codebase-architecture/references/interview.md": "d661628ebdeccb40c3c33acb318292f105f0bf518551feb05b3d295da191a35d"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/grilling/SKILL.md": "70ee78fcd827c6043fbf8c81fcda44c49a271515e413bee721a5367d55488755",
+          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b"
+        }
       },
       "skills/productivity/grilling/agents/openai.yaml": {
-        "skill": "grilling",
         "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/productivity/handoff/SKILL.md": {
-        "skill": "handoff",
         "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
         "translation": [
           "skills/handoff/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "local_sha256": {
-          "skills/handoff/SKILL.md": "92f2b2449dfc1a227c0ee9ac2db2d3591779dc1160fdfd2238c6cc3d6fc5b0ab"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+        }
       },
       "skills/productivity/handoff/agents/openai.yaml": {
-        "skill": "handoff",
         "sha256": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "skills/productivity/to-questionnaire/SKILL.md": {
+        "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/to-questionnaire/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/to-questionnaire/SKILL.md": "bce901e4e4313ee1849f91abedec6c750a83d50dafb5e4ac35f69bef5c5ed82b"
+        }
+      },
+      "skills/productivity/to-questionnaire/agents/openai.yaml": {
+        "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2",
+        "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/productivity/writing-for-agents/SKILL-MECHANICS.md": {
-        "skill": "writing-for-agents",
         "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
-        "translation": [
-          "skills/retro/references/writing/SKILL-MECHANICS.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {
-          "skills/retro/references/writing/SKILL-MECHANICS.md": "4710bc40e5f0f08ced615c681386e88c3059945a4418280b72000663d5e8b7e1"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "skills/productivity/writing-for-agents/SKILL.md": {
-        "skill": "writing-for-agents",
         "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
-        "translation": [
-          "skills/retro/references/writing/guide.md"
-        ],
-        "status": "checked",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "status": "checked",
+        "translation": [
+          "skills/retro/SKILL.md"
+        ],
         "local_sha256": {
-          "skills/retro/references/writing/guide.md": "7b0f2ab5a434d574a8527da9db7465823174545d1fa1f916bfc797d047c3ed68"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+          "skills/retro/SKILL.md": "29f2efd5092f8792052eac2b25c7ee41d78aaa587d9da198ee0f90c04f29e7fb"
+        }
       },
       "skills/productivity/writing-for-agents/agents/openai.yaml": {
-        "skill": "writing-for-agents",
         "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b",
-        "translation": [],
-        "status": "original-only",
         "basis": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "local_sha256": {},
-        "adaptation": "仅归档；统一使用手动策略"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       }
     }
   },
@@ -576,212 +625,542 @@
     ],
     "files": {
       "pstack/LICENSE": {
-        "skill": "LICENSE",
         "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
         "translation": [
           "skills/in-your-own-words/LICENSE",
           "skills/reframe/LICENSE",
           "skills/sharpen/LICENSE",
-          "skills/create-verification-skill/LICENSE",
+          "skills/prototype/LICENSE-Poteto",
+          "skills/architect/LICENSE",
+          "skills/domain-modeling/LICENSE-Poteto",
+          "skills/arena/LICENSE",
+          "skills/tdd/LICENSE-Poteto",
+          "skills/verify/LICENSE",
+          "skills/verification-kit/LICENSE",
+          "skills/check-edge-cases/LICENSE",
+          "skills/code-review/LICENSE-Poteto",
+          "skills/blast-radius/LICENSE",
+          "skills/benchmark-checklist/LICENSE",
+          "skills/improve-codebase-architecture/LICENSE-Poteto",
+          "skills/teach/LICENSE",
           "skills/bro/LICENSE",
+          "skills/handoff/LICENSE-Poteto",
+          "skills/ketchup/LICENSE",
+          "skills/retro/LICENSE",
           "skills/correct/LICENSE",
           "skills/no-prose/LICENSE"
         ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
         "local_sha256": {
           "skills/in-your-own-words/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
           "skills/reframe/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
           "skills/sharpen/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
-          "skills/create-verification-skill/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/prototype/LICENSE-Poteto": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/architect/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/domain-modeling/LICENSE-Poteto": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/arena/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/tdd/LICENSE-Poteto": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/verify/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/verification-kit/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/check-edge-cases/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/code-review/LICENSE-Poteto": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/blast-radius/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/benchmark-checklist/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/improve-codebase-architecture/LICENSE-Poteto": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/teach/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
           "skills/bro/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/handoff/LICENSE-Poteto": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/ketchup/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+          "skills/retro/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
           "skills/correct/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
           "skills/no-prose/LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e"
-        },
-        "adaptation": "版权原文随包分发"
+        }
+      },
+      "pstack/skills/architect/SKILL.md": {
+        "sha256": "aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/architect/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+        }
+      },
+      "pstack/skills/arena/SKILL.md": {
+        "sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/arena/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/arena/SKILL.md": "4b7728b4fd2bf33bce010fbea3accf1a553bb3c36a4dbfd470f72600c3bb6628"
+        }
+      },
+      "pstack/skills/benchmark-checklist/SKILL.md": {
+        "sha256": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/verify/SKILL.md",
+          "skills/verification-kit/SKILL.md",
+          "skills/benchmark-checklist/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1",
+          "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
+          "skills/benchmark-checklist/SKILL.md": "1a38d31d57fac516774d3fdc4ad8a2353fe594cfbef235abe81dd3eb26d61d6a"
+        }
+      },
+      "pstack/skills/blast-radius/SKILL.md": {
+        "sha256": "4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/blast-radius/SKILL.md",
+          "skills/blast-radius/references/impact-analysis.md"
+        ],
+        "local_sha256": {
+          "skills/blast-radius/SKILL.md": "ba5877eb23aa7b30f1d692a4f95289f83c0e469ab1d14ad9ffa51be4b8ba8b73",
+          "skills/blast-radius/references/impact-analysis.md": "f3a1dfab8fd029e3032a7e6b5cd0046946cba0c4efc4c72a9bb73a2bee933a7e"
+        }
       },
       "pstack/skills/bro/SKILL.md": {
-        "skill": "bro",
         "sha256": "aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
         "translation": [
           "skills/bro/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
         "local_sha256": {
-          "skills/bro/SKILL.md": "7de634694e795846f16d4ac85c4e1c85124d69f1486fdf31b91c7fcc443d2191"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/bro/SKILL.md": "ab6e2fe2a10bad6091165e44772ee14e0f7a202c62f3a4090d745360a4bca979"
+        }
       },
       "pstack/skills/correct/SKILL.md": {
-        "skill": "correct",
         "sha256": "e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
         "translation": [
           "skills/correct/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
         "local_sha256": {
-          "skills/correct/SKILL.md": "14ca65fb94769893c399519783a2ecb275b4e57019ee5ca662d6c7db43ac6154"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/correct/SKILL.md": "0adba9bb09763e78bb888ab24b34cbe55c7d4aad791963ca1a6ebb6c4566249d"
+        }
+      },
+      "pstack/skills/create-formal-verification-skill/SKILL.md": {
+        "sha256": "30ef0ac27612ecd16fdc081112113221d673053cef3f8603db11932193861211",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/check-edge-cases/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/check-edge-cases/SKILL.md": "c74f4d6ec401311fbe66eefe7260bdd0e8ae452365a0b8df173ae1a0d94654a8"
+        }
       },
       "pstack/skills/create-verification-skill/SKILL.md": {
-        "skill": "create-verification-skill",
         "sha256": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
-        "translation": [
-          "skills/create-verification-skill/SKILL.md"
-        ],
-        "status": "checked",
         "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/verification-kit/SKILL.md",
+          "skills/verification-kit/references/create-verification-skill.md",
+          "skills/verification-kit/references/feature-map.md"
+        ],
         "local_sha256": {
-          "skills/create-verification-skill/SKILL.md": "06c0e5191867f78cb603ab674cbd9b63141e1cedf2d9fafa80a89798be527ed1"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+          "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
+          "skills/verification-kit/references/create-verification-skill.md": "bddba74e6d63c6a509a05ddecc565b52d7809591784bb506285f653e2504f32e",
+          "skills/verification-kit/references/feature-map.md": "0d96a4ac5183f99c5472cd3113de2ea16bf97c75f3a36a8effd04622dcc2c59e"
+        }
       },
       "pstack/skills/create-verification-skill/references/feature-map-example/README.md": {
-        "skill": "create-verification-skill",
         "sha256": "cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba",
-        "translation": [
-          "skills/create-verification-skill/references/feature-map-example/README.md"
-        ],
-        "status": "checked",
         "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "local_sha256": {
-          "skills/create-verification-skill/references/feature-map-example/README.md": "8e36fd6958616fb7850fc8b262f85dc8d8647d65e33a256bf1ca816bc5e6c2eb"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "pstack/skills/create-verification-skill/references/feature-map-example/create-note.md": {
-        "skill": "create-verification-skill",
         "sha256": "644a44c74f35d38c2feb7cd05a0121fdebbb623e8dc376c185b565a581d1ccf7",
-        "translation": [
-          "skills/create-verification-skill/references/feature-map-example/create-note.md"
-        ],
-        "status": "checked",
         "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "local_sha256": {
-          "skills/create-verification-skill/references/feature-map-example/create-note.md": "2399fb99e6a5e12471dae469622ac3bb33140253d93d3efba8b158ed6e616f2b"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
       },
       "pstack/skills/create-verification-skill/references/feature-map-example/search.md": {
-        "skill": "create-verification-skill",
         "sha256": "6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823",
-        "translation": [
-          "skills/create-verification-skill/references/feature-map-example/search.md"
-        ],
-        "status": "checked",
         "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "pstack/skills/how/SKILL.md": {
+        "sha256": "23d5cc79a449b9838242e7af5563aa8a4f0417bab136bbcc054b4bebc7284680",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/teach/SKILL.md"
+        ],
         "local_sha256": {
-          "skills/create-verification-skill/references/feature-map-example/search.md": "654903a51de48c13250d0a3b242a0f54e1023b6ab32407faff37e515125f36af"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
+          "skills/teach/SKILL.md": "66fee753503f65274510548db51462cae82f142f76d7749a955e5c9fec0be6c2"
+        }
       },
       "pstack/skills/in-your-own-words/SKILL.md": {
-        "skill": "in-your-own-words",
         "sha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
         "translation": [
           "skills/in-your-own-words/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
         "local_sha256": {
           "skills/in-your-own-words/SKILL.md": "444c67ebc92f558d5e8c98a5460c42731380e03ee247fde5fc9569651a0929a1"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
+        }
+      },
+      "pstack/skills/interrogate/SKILL.md": {
+        "sha256": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/code-review/SKILL.md",
+          "skills/code-review/references/adversarial-review.md"
+        ],
+        "local_sha256": {
+          "skills/code-review/SKILL.md": "3b8329a32ff85336b0333f8c7774d069941fd731e2e73f2a8af625777e2aeea5",
+          "skills/code-review/references/adversarial-review.md": "0f10daa0bf63948efd6aaad852653ed824a93a094dee4b7189c367fa2dc03097"
+        }
+      },
+      "pstack/skills/ketchup/SKILL.md": {
+        "sha256": "f2923ffd14f6fc778f75a47aaed1f317fb5fd00b5701ca769d6446c74106dead",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/ketchup/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/ketchup/SKILL.md": "7fb2c6a7239754f4e8cf36feea78566e9b3ff8d8ce3a902014129521b625a48b"
+        }
+      },
+      "pstack/skills/maintain-formal-verification-skill/SKILL.md": {
+        "sha256": "0c96f54293542d3818b68754562b338073958781a9684454611dca37592e2d2c",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/check-edge-cases/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/check-edge-cases/SKILL.md": "c74f4d6ec401311fbe66eefe7260bdd0e8ae452365a0b8df173ae1a0d94654a8"
+        }
+      },
+      "pstack/skills/maintain-verification-skill/SKILL.md": {
+        "sha256": "515c0eaa054b3f6be1b1fb06f2c2f173c80fddb58bbcac57576f89c479bc68e8",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/verification-kit/SKILL.md",
+          "skills/verification-kit/references/maintain-verification-skill.md",
+          "skills/verification-kit/references/workflow.md"
+        ],
+        "local_sha256": {
+          "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
+          "skills/verification-kit/references/maintain-verification-skill.md": "407e421da44edd4c0bb139b5767df693bea61c806d77491946e3efd930bb22f9",
+          "skills/verification-kit/references/workflow.md": "5d2d5bc8edaee0def9042c4a99bbb867d7ca994bc62a959b77440ecdadb54f4b"
+        }
       },
       "pstack/skills/no-prose/SKILL.md": {
-        "skill": "no-prose",
         "sha256": "95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
         "translation": [
           "skills/no-prose/SKILL.md"
         ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
         "local_sha256": {
-          "skills/no-prose/SKILL.md": "88042ea972c9ece195ae9009f22c3be27a5ccb287146d2444bb8ffe6c68388f8"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
-      },
-      "pstack/skills/poteto-mode/playbooks/eval.md": {
-        "skill": "eval",
-        "sha256": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f",
-        "translation": [
-          "skills/no-prose/references/eval.md"
-        ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "local_sha256": {
-          "skills/no-prose/references/eval.md": "dd3cc83c172a148f67a33b971893ac5895dcb557097afe4a73015f1e3925e508"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": {
-        "skill": "principle-encode-lessons-in-structure",
-        "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
-        "translation": [
-          "skills/no-prose/references/structure/guide.md"
-        ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "local_sha256": {
-          "skills/no-prose/references/structure/guide.md": "485e5d9e02b3ae3261c833be2022b99a524ede9a3527f3ba712609c024999115"
-        },
-        "adaptation": "中文参考，按包内路径引用，不注册"
-      },
-      "pstack/skills/reframe/SKILL.md": {
-        "skill": "reframe",
-        "sha256": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
-        "translation": [
-          "skills/reframe/SKILL.md"
-        ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "local_sha256": {
-          "skills/reframe/SKILL.md": "95f762e1a753484d08b52ed941d350eb40c63c84aaec1a0824537fa59a459afa"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
-      },
-      "pstack/skills/sharpen/SKILL.md": {
-        "skill": "sharpen",
-        "sha256": "aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031",
-        "translation": [
-          "skills/sharpen/SKILL.md"
-        ],
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "local_sha256": {
-          "skills/sharpen/SKILL.md": "a7c4e74311682473f7f0181311e58b6c7c5fb3df6f237bf9a6c1ddb00e00a866"
-        },
-        "adaptation": "中文入口、手动调用与授权边界，见正文和目录"
-      },
-      "pstack/skills/arena/SKILL.md": {
-        "skill": "arena",
-        "sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053",
-        "translation": [
-          "skills/no-prose/references/arena.md"
-        ],
-        "section": "Phase B: Fan out → Phase C: Cross-judge",
-        "status": "checked",
-        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "adaptation": "仅翻译 eval 直接引用的小节，保留完整英文原件，不注册",
-        "local_sha256": {
-          "skills/no-prose/references/arena.md": "16c5ed36479a857f33c1ae0f52079f956473e0090e2c6899d3f28f8c67832807"
+          "skills/no-prose/SKILL.md": "f41535589a8ae256146e2e225ddc7a1d59df87e97539dc83c04998ae43f24356"
         }
       },
       "pstack/skills/poteto-mode/SKILL.md": {
-        "skill": "poteto-mode",
         "sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
-        "translation": [
-          "skills/no-prose/references/subagents.md"
-        ],
-        "section": "Subagents",
-        "status": "checked",
         "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-        "adaptation": "仅翻译 eval 直接引用的小节，保留完整英文原件，不注册",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {},
+        "section": "archive only"
+      },
+      "pstack/skills/poteto-mode/playbooks/eval.md": {
+        "sha256": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/no-prose/SKILL.md",
+          "skills/no-prose/references/eval.md"
+        ],
         "local_sha256": {
-          "skills/no-prose/references/subagents.md": "b4565eac2ff6cc2e8d6da9eea70e8f0cc17c734857c11925c2c642412d0da536"
+          "skills/no-prose/SKILL.md": "f41535589a8ae256146e2e225ddc7a1d59df87e97539dc83c04998ae43f24356",
+          "skills/no-prose/references/eval.md": "23479fa552629222dd7d75c7f5ca5e6e8923fad2591c0ca1f257ef2603d126f4"
+        }
+      },
+      "pstack/skills/poteto-mode/playbooks/pause-safely.md": {
+        "sha256": "77968cfe5f4a71a8cd33e0ae8ffcdbd88dd693a212c240457773e6c40c96c21d",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/handoff/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+        }
+      },
+      "pstack/skills/poteto-mode/playbooks/session-pickup.md": {
+        "sha256": "15a6b61eeb89e2dd66ab8254f7c6807694a06eb103342983a7620f10c942ecf9",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/handoff/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+        }
+      },
+      "pstack/skills/poteto-mode/playbooks/visual-parity.md": {
+        "sha256": "950ca51999a6454c98eee6bcbc3d1bbe501a4e3a5d5439b6f6ddc378991b256c",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/verify/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1"
+        }
+      },
+      "pstack/skills/principle-boundary-discipline/SKILL.md": {
+        "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/architect/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+        }
+      },
+      "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": {
+        "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/correct/SKILL.md",
+          "skills/no-prose/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/correct/SKILL.md": "0adba9bb09763e78bb888ab24b34cbe55c7d4aad791963ca1a6ebb6c4566249d",
+          "skills/no-prose/SKILL.md": "f41535589a8ae256146e2e225ddc7a1d59df87e97539dc83c04998ae43f24356"
+        }
+      },
+      "pstack/skills/principle-exhaust-the-design-space/SKILL.md": {
+        "sha256": "2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/prototype/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/prototype/SKILL.md": "1b08967aab534a965602f3b21ec22c5cdf77d564c86397532b839fab8714f104"
+        }
+      },
+      "pstack/skills/principle-experience-first/SKILL.md": {
+        "sha256": "58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/prototype/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/prototype/SKILL.md": "1b08967aab534a965602f3b21ec22c5cdf77d564c86397532b839fab8714f104"
+        }
+      },
+      "pstack/skills/principle-explain-the-number/SKILL.md": {
+        "sha256": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/verify/SKILL.md",
+          "skills/verify/references/measurement.md",
+          "skills/verification-kit/SKILL.md",
+          "skills/verification-kit/references/measurement.md",
+          "skills/benchmark-checklist/SKILL.md",
+          "skills/benchmark-checklist/references/measurement.md"
+        ],
+        "local_sha256": {
+          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1",
+          "skills/verify/references/measurement.md": "67f63e2c6374658f5ad9411830a0fc164c2d8b58442aa24310fb5f974707935f",
+          "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
+          "skills/verification-kit/references/measurement.md": "67f63e2c6374658f5ad9411830a0fc164c2d8b58442aa24310fb5f974707935f",
+          "skills/benchmark-checklist/SKILL.md": "1a38d31d57fac516774d3fdc4ad8a2353fe594cfbef235abe81dd3eb26d61d6a",
+          "skills/benchmark-checklist/references/measurement.md": "67f63e2c6374658f5ad9411830a0fc164c2d8b58442aa24310fb5f974707935f"
+        }
+      },
+      "pstack/skills/principle-foundational-thinking/SKILL.md": {
+        "sha256": "5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/architect/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+        }
+      },
+      "pstack/skills/principle-minimize-reader-load/SKILL.md": {
+        "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/improve-codebase-architecture/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/improve-codebase-architecture/SKILL.md": "5c818e0688f6660cb925f2dec5422773981936fd2dbb3c2457648f79f564d41b"
+        }
+      },
+      "pstack/skills/principle-model-the-domain/SKILL.md": {
+        "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/domain-modeling/SKILL.md",
+          "skills/domain-modeling/model-the-domain.md"
+        ],
+        "local_sha256": {
+          "skills/domain-modeling/SKILL.md": "d8e6fa274e7b429c91865cb142f189c01c6b359f0612eac35fed9028220fb3c7",
+          "skills/domain-modeling/model-the-domain.md": "d1be95d593c877d6aed79e9996ae4b76aacc37cc318c01a7da34a12e1f9371a4"
+        }
+      },
+      "pstack/skills/principle-prove-it-works/SKILL.md": {
+        "sha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/verify/SKILL.md",
+          "skills/verify/references/report.md",
+          "skills/verify/references/review-dispatch.md"
+        ],
+        "local_sha256": {
+          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1",
+          "skills/verify/references/report.md": "dbe4039e2c4880d936408860138e046682caa214a2fd496dddbe2eb1d97e3d16",
+          "skills/verify/references/review-dispatch.md": "03a841cb70d3ed2d91f521f5eff0d09259280f36db10236e45c659f867aefb86"
+        }
+      },
+      "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": {
+        "sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/architect/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+        }
+      },
+      "pstack/skills/principle-test-behavior-not-implementation/SKILL.md": {
+        "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/tdd/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/tdd/SKILL.md": "1142e1bea2f7b079e67cae566ae4ed3de5d2e008b6ef5b4c471c2c51e1cbbc38"
+        }
+      },
+      "pstack/skills/reflect/SKILL.md": {
+        "sha256": "6f6952f91514dc86257830da93a446c732a1af906f6acd5e5783dc587a29031e",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/retro/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/retro/SKILL.md": "29f2efd5092f8792052eac2b25c7ee41d78aaa587d9da198ee0f90c04f29e7fb"
+        }
+      },
+      "pstack/skills/reframe/SKILL.md": {
+        "sha256": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/reframe/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/reframe/SKILL.md": "0b7f36a43687ff219ba0572910fd0fb6471b1666450ce39c64a4327884660b84"
+        }
+      },
+      "pstack/skills/sharpen/SKILL.md": {
+        "sha256": "aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/sharpen/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/sharpen/SKILL.md": "18de5978e70326cc1b9a742812128f239854d4236abe244ace3ccb2c6c3596f9"
+        }
+      },
+      "pstack/skills/show-me-your-work/SKILL.md": {
+        "sha256": "ec29326ac20515f2941198205bec615320a55b21659692e19650530dbf217bde",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/handoff/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+        }
+      },
+      "pstack/skills/show-me-your-work/references/decision-log-template.tsv": {
+        "sha256": "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "pstack/skills/show-me-your-work/scripts/log.sh": {
+        "sha256": "a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "original-only",
+        "translation": [],
+        "local_sha256": {}
+      },
+      "pstack/skills/tdd/SKILL.md": {
+        "sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/tdd/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/tdd/SKILL.md": "1142e1bea2f7b079e67cae566ae4ed3de5d2e008b6ef5b4c471c2c51e1cbbc38"
+        }
+      },
+      "pstack/skills/teach/SKILL.md": {
+        "sha256": "2c17f3c0a79536ca2fa3c20983def027ffd8abb4063d9bb3c97778b77557600d",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/teach/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/teach/SKILL.md": "66fee753503f65274510548db51462cae82f142f76d7749a955e5c9fec0be6c2"
+        }
+      },
+      "pstack/skills/why/SKILL.md": {
+        "sha256": "6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd",
+        "basis": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+        "status": "checked",
+        "translation": [
+          "skills/teach/SKILL.md"
+        ],
+        "local_sha256": {
+          "skills/teach/SKILL.md": "66fee753503f65274510548db51462cae82f142f76d7749a955e5c9fec0be6c2"
         }
       }
     }

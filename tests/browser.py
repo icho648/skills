@@ -37,7 +37,8 @@ def check(page, mobile):
     def shot(name):
         page.screenshot(path=OUT / (name + ".png"), full_page=True)
 
-    expect(el("#stages .tag")).to_have_count(14)
+    expect(el("#stages .tag")).to_have_count(27)
+    expect(el("#stages .auto")).to_have_count(9)
     fits()
     shot("mobile" if mobile else "desktop")
     sources = json.loads(
@@ -86,12 +87,13 @@ def check(page, mobile):
         expect(box.locator('[data-stage="shared"] .bubble:visible')).to_have_count(0)
         box.locator("input").fill("no-such-skill")
         expect(box.locator(".bubbles p")).to_be_visible()
-        box.locator("input").fill("teach")
-        opener = box.locator(f'a[href="#review/{key}/teach"]')
+        term = "teach" if key == "mattpocock" else "unslop"
+        box.locator("input").fill(term)
+        opener = box.locator(f'a[href="#review/{key}/{term}"]')
         opener.click()
         expect(el("#drawer")).to_be_visible()
-        expect(el("#detailTitle")).to_have_text("teach")
-        path = next(p for p in src["inventory"] if p.endswith("/teach/SKILL.md"))
+        expect(el("#detailTitle")).to_have_text(term)
+        path = next(p for p in src["inventory"] if p.endswith(f"/{term}/SKILL.md"))
         expect(el("#detail .out")).to_have_attribute(
             "href", f"https://github.com/{src['repo']}/blob/{src['commit']}/{path}"
         )
@@ -102,7 +104,7 @@ def check(page, mobile):
         page.mouse.click(3, 3)
         expect(el("#drawer")).to_be_hidden()
         expect(opener).to_be_focused()
-        expect(box.locator("input")).to_have_value("teach")
+        expect(box.locator("input")).to_have_value(term)
         box.locator("input").fill("")
         expect(opener).to_be_hidden()
         if key == "poteto":
@@ -124,10 +126,10 @@ def check(page, mobile):
                 page.screenshot(path=OUT / "mobile-bubbles.png")
                 box.locator(".expand").click()
         fits()
-    for i, count in enumerate([0, 0, 3, 1, 5, 2, 3, 1, 3]):
+    for i, count in enumerate([0, 1, 3, 2, 6, 3, 4, 2, 3]):
         el("#options button").nth(i).click()
         expect(el("#stages .hot")).to_have_count(count)
-        expect(el("#stages .dim")).to_have_count(14 - count if i else 0)
+        expect(el("#stages .dim")).to_have_count(27 - count if i else 0)
         fits()
         if i == 4 and not mobile:
             shot("workflow")
@@ -153,6 +155,8 @@ def check(page, mobile):
         expect(el("#message")).to_have_text("/" + n + " " + item["example"])
         expect(el("#response")).to_have_text(item["response"])
         check_decision(item)
+        expect(el(".origins a")).to_have_count(len(item["origins"]))
+        expect(el("#detail .trigger")).to_have_text(item["trigger"])
         expect(el(".reply a")).to_have_attribute(
             "href",
             f"https://github.com/{src['repo']}/blob/{src['commit']}/{item['demoRef']}",
@@ -201,10 +205,12 @@ def check(page, mobile):
     el("#search").fill("")
     el("#stage").select_option("review")
     el("#source").select_option("poteto")
-    expect(el("#results .tag")).to_have_count(2)
+    expect(el("#results .tag")).to_have_count(
+        sum(i["stage"] == "review" and i["source"] == "poteto" for i in SKILLS.values())
+    )
     fits()
     el('nav a[href="#selection"]').click()
-    expect(el(".choice")).to_have_count(len(SKILLS) + len(decisions))
+    expect(el(".choice")).to_have_count(102)
     el("#find").fill("tdd")
     expect(el(".choice a:first-child").first).to_have_text("tdd")
     expect(el(".choice a:first-child").nth(1)).to_have_text("tdd")
@@ -213,18 +219,23 @@ def check(page, mobile):
     el("#find").fill(decisions["pstack/skills/tdd/SKILL.md"]["advice"])
     expect(el('.choice a[href="#review/poteto/tdd"]')).to_be_visible()
     el("#find").fill("")
-    for stage, count in [
-        ("shared", 24),
-        ("design", 26),
-        ("implementation", 30),
-        ("review", 22),
-    ]:
+    for stage in ("shared", "design", "implementation", "review"):
+        count = sum(
+            (decisions[path] if path in decisions else SKILLS[path.split("/")[-2]])[
+                "stage"
+            ]
+            == stage
+            for src in sources.values()
+            for path in src["inventory"]
+        )
         el("#choiceStage").select_option(stage)
         expect(el(".choice")).to_have_count(count)
-    el("#grade").select_option("优先")
-    expect(el(".choice")).to_have_count(3)
+    el("#grade").select_option("融合")
+    expect(el(".choice")).to_have_count(
+        sum(v["grade"] == "融合" and v["stage"] == "review" for v in decisions.values())
+    )
     el("#choiceStage").select_option("")
-    expect(el(".choice")).to_have_count(5)
+    expect(el(".choice")).to_have_count(27)
     fits()
     el('nav a[href="#guide"]').click()
     for idx in range(5):
@@ -232,7 +243,7 @@ def check(page, mobile):
         expect(el("#manual h1").first).to_be_visible()
         fits()
     el('nav a[href="#graph"]').click()
-    expect(el(".edge")).to_have_count(14)
+    expect(el(".edge")).to_have_count(27)
     fits()
     urls = el(".edge a:not(.tag)").evaluate_all("els=>els.map(e=>e.hash)")
     assert len(urls) == sum(
@@ -280,11 +291,22 @@ def check(page, mobile):
                 page.evaluate("hash=>location.hash=hash", f"#review/{key}/{name}")
                 expect(el(".review #detailTitle")).to_have_text(name)
                 check_decision(decisions[path])
+    for alias, new, ref in [
+        ("to-spec", "to-tickets", "to-spec.md"),
+        (
+            "create-verification-skill",
+            "verification-kit",
+            "create-verification-skill.md",
+        ),
+    ]:
+        page.evaluate("hash=>location.hash=hash", "#skill/" + alias)
+        expect(el("#detailTitle")).to_contain_text(new)
+        expect(el("#file")).to_have_value("references/" + ref)
     assert not errors, errors
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 14 bilingual skills; 102 decisions; 8 paths; no network",
+        "reference links; 27 bilingual skills; 102 decisions; 8 paths; no network",
     )
 
 

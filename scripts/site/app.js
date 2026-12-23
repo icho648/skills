@@ -1,6 +1,6 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const { skills, choices, docs, repos, stageNames } = JSON.parse(
+const { skills, choices, docs, repos, reposAt, stageNames } = JSON.parse(
   $("data").textContent,
 );
 const all = Object.entries(skills);
@@ -18,50 +18,50 @@ const scenarios = [
   [
     "全景",
     "自由选择",
-    "点击场景查看建议路径。彩色卡片可查看双语详情，气泡可查看选型理由。★ 表示优先推荐，未收录到安装包。",
+    "点击场景查看建议路径。彩色卡片可查看双语详情，气泡可查看选型理由。● 表示允许条件式自动调用。",
     null,
   ],
   [
     "清楚 · 简单",
     "直接实现 → 验证 → 完成",
-    "无需额外技能。验证未通过就回到实现。",
-    [],
+    "无需手动选技能。已有证据有效就复用。",
+    ["verify"],
   ],
   [
     "清楚 · 复杂",
     "确认验收 → 按需成稿 → 拆分工单 → 实现与验证 → 交付",
     "验收标准有歧义时回到设计。已有项目验证能力就直接复用。",
-    ["to-spec", "to-tickets", "tdd"],
+    ["to-tickets", "tdd", "verify"],
   ],
   [
     "不清楚 · 简单",
     "复述目标 → 补充必要信息 → 实现 → 验证",
     "理解有误时先修正复述，无需展开完整访谈。",
-    ["in-your-own-words"],
+    ["in-your-own-words", "verify"],
   ],
   [
     "不清楚 · 复杂",
     "重新定义 → 分轮决策 → 必要时实验 → 规格 → 工单 → 实现与验证",
-    "实验若推翻假设，回到决策。原型是可选活动，首版未安装 prototype。",
-    ["reframe", "grilling", "to-spec", "to-tickets", "tdd"],
+    "实验若推翻假设，回到决策。跨会话决策可由 grill-with-docs 记录。",
+    ["reframe", "grill-with-docs", "prototype", "to-tickets", "tdd", "verify"],
   ],
   [
     "Bug 修复",
     "复现 → 确认失败路径 → 修复 → 回归",
     "复现不稳定就先改进反馈手段。回归失败返回实现，重复错误再考虑工程约束。",
-    ["tdd", "correct"],
+    ["tdd", "verify", "correct"],
   ],
   [
     "架构重构",
     "寻找问题 → 对比候选项 → 深入讨论 → 验证设计",
     "方案成本超过收益时重新选择候选项，行为验证失败时返回实现。",
-    ["improve-codebase-architecture", "grilling", "tdd"],
+    ["improve-codebase-architecture", "architect", "tdd", "verify"],
   ],
   [
     "跨会话交接",
     "整理上下文 → 生成交接 → 新会话复核 → 继续",
     "状态变化时重读原始证据，需求理解错误时回到设计。",
-    ["handoff"],
+    ["handoff", "ketchup"],
   ],
   [
     "复盘改进",
@@ -78,7 +78,7 @@ const esc = (s) =>
     .replaceAll('"', "&quot;");
 const paint = (n) => (skills[n].source === "poteto" ? "yellow" : "blue");
 const tag = (n, on = null) =>
-  `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
+  `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${skills[n].trigger === "仅手动" ? "" : '<span class="auto" title="条件式自动调用">●</span> '}${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
 const select = (target, items) =>
   Object.entries(items).forEach(([k, v]) => $(target).add(new Option(v, k)));
 select("stage", stages);
@@ -99,7 +99,7 @@ $("count").textContent = $("selectedCount").textContent = all.length;
 
 function sourceCloud(source) {
   const box = $(source);
-  const picked = all.filter(([, item]) => item.source === source).length;
+  const picked = choices.filter(row => row.grade === "核心" && row.source === source).length;
   // Group pstack principles below the standalone skills.
   const rest = reviewed
     .filter((row) => row.source === source)
@@ -132,7 +132,7 @@ function sourceCloud(source) {
           <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 13 13 3M3 3h10v10"/></svg>
         </strong>
       </a>
-      <p>共 ${picked + rest.length} 项 <span>·</span> 已选 ${picked} 项</p>
+      <p>共 ${picked + rest.length} 项 <span>·</span> 同名收录 ${picked} 项</p>
     </div>
     <button class="expand" aria-controls="cloud-${source}" aria-expanded="false">其余 ${rest.length} 项</button>
     <div class="pool" id="cloud-${source}">
@@ -251,7 +251,7 @@ function search() {
             s.title,
             s.author,
             s.summary,
-            s.use,
+            s.trigger,
             s.example,
             s.response,
             s.tradeoff,
@@ -265,7 +265,7 @@ function search() {
       )
       .sort(([a], [b]) => Number(b === q) - Number(a === q))
       .map(
-        ([n, s]) => `<div class="card">${tag(n)}<p>${esc(s.summary)}</p></div>`,
+        ([n, s]) => `<div class="card">${tag(n)}<small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)}</p></div>`,
       )
       .join("") || "<p>没有匹配的技能，试试清空条件。</p>";
 }
@@ -314,11 +314,12 @@ function graph() {
     .join("");
 }
 const decisionLabels = {
+  融合: "已融合 · 不单独安装",
   核心: "核心 · 已收录",
   优先: "优先推荐 · 未收录",
   候选: "候选 · 未收录",
   暂缓: "暂缓收录",
-  参考: "随包参考 · 非独立入口",
+  参考: "资料参考 · 非独立入口",
   别名: "别名 · 合并使用",
   原则: "工程原则 · 按需参考",
 };
@@ -337,22 +338,15 @@ function detail(n, file) {
   const s = skills[n],
     pair = s.files[file];
   const fields = {
-    适用: s.use,
-    不适用: s.avoid,
-    输入: s.input,
-    输出: s.output,
-    停止条件: s.stop,
-    依赖: s.required,
-    可选: s.optional,
-    本地适配:
-      s.files["SKILL.md"].zh.raw.match(/^> 本地适配 · (.+)$/m)?.[1] ||
-      "中文翻译，统一手动调用。",
+    调用方式: s.trigger,
+    配套材料: s.required,
+
   };
   const sourceURL = repoLink(s.source) + "/blob/" + s.commit + "/" + s.demoRef;
   $("detail").innerHTML = `
     <div class="intro example">
       <h2 id="detailTitle">${esc(s.title)}<small>${esc(n)}</small></h2>
-      <p>${esc(s.summary)} <button id="why" type="button" aria-controls="decision">取舍理由 ↓</button></p>
+      <small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)} <button id="why" type="button" aria-controls="decision">取舍理由 ↓</button></p>
       <div class="exchange">
         <div class="prompt">
           <div class="speaker">
@@ -371,10 +365,15 @@ function detail(n, file) {
       </div>
       ${decision(s)}
       <details class="notes">
-        <summary>适用场景、依赖与本地适配</summary>
+        <summary>调用方式、配套材料与上游来源</summary>
         <dl>${Object.entries(fields)
           .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
           .join("")}</dl>
+        <div class="origins">${s.origins.map(origin => {
+          const [key, ...path] = origin.split("/");
+          const ref = repoLink(key) + "/blob/" + reposAt[key] + "/" + path.join("/");
+          return `<a href="${esc(ref)}" target="_blank" rel="noopener noreferrer">${esc(key)} · ${esc(path.at(-1) === "SKILL.md" ? path.at(-2) : path.at(-1))} ↗</a>`;
+        }).join("")}</div>
       </details>
     </div>
     <div class="controls">
@@ -383,7 +382,7 @@ function detail(n, file) {
       <div class="languages">${["中文", "English", "双语对照"].map((label, i) => `<button data-mode="${["zh", "en", "both"][i]}">${label}</button>`).join("")}</div>
     </div>
     <div id="reader" class="columns"></div>
-    <div class="prose"><a class="out" href="${esc(pair.url)}" rel="noopener noreferrer" target="_blank">GitHub 原件 ↗　${esc(pair.path)}</a><br><small>${s.commit}　·　MIT</small></div>`;
+    <div class="prose"><a class="out" href="${esc(pair.url)}" rel="noopener noreferrer" target="_blank">GitHub 原件 ↗　${esc(pair.path)}</a><br><small>${pair.url.split("/blob/")[1].split("/")[0]}　·　MIT</small></div>`;
   $("why").onclick = () => {
     $("decision").scrollIntoView({ block: "start" });
     $("decision").focus({ preventScroll: true });
@@ -433,7 +432,7 @@ function detail(n, file) {
     $("reader").innerHTML = (mode === "both" ? ["zh", "en"] : [mode])
       .map(
         (l) =>
-          `<article class="prose" lang="${l}"><small>${l === "zh" ? "中文译本" : "ENGLISH ORIGINAL"}</small>${pair[l].html}<details><summary>${l === "zh" ? "完整源文件（含文件头）" : "Full source"}</summary><pre class="raw">${esc(pair[l].raw)}</pre></details></article>`,
+          `<article class="prose" lang="${l}"><small>${l === "zh" ? "中文适配" : "PRIMARY SOURCE"}</small>${pair[l].html}<details><summary>${l === "zh" ? "完整源文件（含文件头）" : "Full source"}</summary><pre class="raw">${esc(pair[l].raw)}</pre></details></article>`,
       )
       .join("");
     $("reader")
@@ -497,6 +496,7 @@ function review(record) {
       <h2 id="detailTitle">${esc(name)}</h2>
       <p>${esc(reason)}</p>
       ${decision(record)}
+      ${(record.usedBy || []).map(n => tag(n)).join("")}
       <a class="out" href="${esc(url)}" target="_blank" rel="noopener noreferrer">在 GitHub 查看上游原文 ↗</a>
     </div>`;
   openDrawer("选型记录 · " + stageNames[stage], source);
@@ -554,6 +554,18 @@ document.addEventListener("click", (event) => {
 
 function route() {
   let [id, name, encoded] = location.hash.slice(1).split("/");
+  // Preserve links shared before the v2 merges.
+  if (id === "skill" && name === "to-spec") {
+    name = "to-tickets";
+    encoded = "references%2Fto-spec.md";
+  } else if (id === "skill" && name === "create-verification-skill") {
+    name = "verification-kit";
+    encoded = "references%2Fcreate-verification-skill.md";
+  } else if (id === "review" && Object.hasOwn(skills, encoded) && skills[encoded].source === name) {
+    id = "skill";
+    name = encoded;
+    encoded = "";
+  }
   if (id === "skill" && Object.hasOwn(skills, name)) {
     let file = "SKILL.md";
     try {

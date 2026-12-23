@@ -4,265 +4,624 @@
     "source": "poteto",
     "title": "复述需求，确认目标",
     "summary": "让 AI 先说出它理解的目标，方便你在它动手前纠正误解。",
-    "use": "一句话里混着目标与做法",
-    "avoid": "需求已确认，直接做即可",
-    "input": "原始描述",
-    "output": "目标和问题的复述",
-    "stop": "复述完即停，等用户纠正",
     "example": "给导出页加个进度条吧。点完导出要等半分钟，大家总以为没点上，又点了好几次。",
-    "required": "无",
-    "optional": "无",
+    "required": "入口可独立阅读",
+    "optional": "听完复述能点头就停。若还要决定重复点击是取消、重试还是忽略，再用 grilling 逐项确认。",
     "response": "你想让用户点一次导出就能放心等。现在页面半分钟都没反应，用户不知道任务是否已经开始，所以会反复点击。你提到进度条，是想让他们知道导出还在进行。",
-    "demoRef": "pstack/docs/guide/02-poteto-mode.md#L62-L67",
-    "credit": "用法参考",
+    "demoRef": "pstack/skills/in-your-own-words/SKILL.md",
+    "credit": "参考上游方法",
     "tradeoff": "一句“加个进度条”里藏着两个判断，用户担心任务没开始，开发者猜进度条能缓解焦虑。先复述就能把这层猜测暴露出来，甚至可能只需要一句“导出已开始”。这一步成本很低，值得单独保留。",
-    "advice": "听完复述能点头就停。若还要决定重复点击是取消、重试还是忽略，再用 grilling 逐项确认。"
-  },
-  "grilling": {
-    "stage": "design",
-    "source": "mattpocock",
-    "title": "分轮追问关键决策",
-    "summary": "把互相牵制的设计问题分轮问清楚。每个问题都给出建议，等你决定后再往下问。",
-    "use": "关键选择还互相牵制",
-    "avoid": "可直接查证的事实",
-    "input": "计划、约束或想法",
-    "output": "已确认的决策及待查事实",
-    "stop": "前沿为空，等用户确认共识",
-    "example": "两个人离线改了同一份笔记，重新联网时怎么办？",
-    "required": "无",
-    "optional": "领域建模，可配合架构审查资料",
-    "response": "❓ Q1　两人改了同一段时，允许后提交的内容覆盖先前的修改吗？\n→ 建议保留两个版本，让用户对照后决定。直接覆盖会让其中一人丢掉离线期间的工作。\n\n❓ Q2　两人改了不同段落时，也需要人工确认吗？\n→ 建议自动合并互不冲突的段落，只把有冲突的部分交给用户。",
-    "demoRef": "docs/productivity/grilling.md",
-    "credit": "用法参考",
-    "tradeoff": "离线编辑能否覆盖旧内容，会决定是否需要版本记录、冲突界面和恢复入口。一次抛出整张问卷，很容易让人回答一堆最终用不上的问题。按依赖顺序追问，前一个答案就能排除后面的分支。",
-    "advice": "先读代码确认系统现在怎么做。把“是否允许丢掉另一人的修改”这类涉及用户利益的问题留给人决定。"
+    "advice": "听完复述能点头就停。若还要决定重复点击是取消、重试还是忽略，再用 grilling 逐项确认。",
+    "origins": [
+      "poteto/pstack/skills/in-your-own-words/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/in-your-own-words/SKILL.md"
+    },
+    "trigger": "仅手动"
   },
   "reframe": {
     "stage": "design",
     "source": "poteto",
     "title": "给模糊问题找到准确叫法",
     "summary": "把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。",
-    "use": "描述很长却叫不出问题的名字",
-    "avoid": "已有精确、稳定定义",
-    "input": "原始文件和用户措辞",
-    "output": "有出处的词汇及新版描述",
-    "stop": "删去未经核实的引用，改写完成",
     "example": "设置页有些字段改完就保存，有些必须点提交。用户经常丢失修改。",
-    "required": "无",
-    "optional": "无",
+    "required": "入口可独立阅读",
+    "optional": "把改写后的术语放回原场景核对。若用户已经明确要求“离开前提醒未保存的表单”，直接讨论验收条件即可。",
     "response": "需求改写节选\n这个页面混用了「即时保存」和「显式提交」。用户改完昵称后直接离开，是因为上面的通知开关刚才已经自动保存了。\n\n请逐项标出哪些修改还未保存。离开页面时只要仍有未提交的修改，就提示用户保存或放弃。",
-    "demoRef": "pstack/docs/guide/02-poteto-mode.md#L77-L83",
-    "credit": "提问译自上游",
+    "demoRef": "pstack/skills/reframe/SKILL.md",
+    "credit": "参考上游方法",
     "tradeoff": "用户说“保存很怪”，直接优化按钮文案容易漏掉真正的矛盾。把问题描述成“即时保存和显式提交混用”，就能查到相应的交互模式，也知道要比较哪些方案。这是开始设计前很有价值的一步。",
-    "advice": "把改写后的术语放回原场景核对。若用户已经明确要求“离开前提醒未保存的表单”，直接讨论验收条件即可。"
+    "advice": "把改写后的术语放回原场景核对。若用户已经明确要求“离开前提醒未保存的表单”，直接讨论验收条件即可。",
+    "origins": [
+      "poteto/pstack/skills/reframe/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/reframe/SKILL.md"
+    },
+    "trigger": "仅手动"
   },
   "sharpen": {
     "stage": "design",
     "source": "poteto",
     "title": "把任务写到可以验收",
     "summary": "保留原来的任务范围，补上具体方法、对照实验和验收标准。",
-    "use": "能说清任务，缺少质量标准",
-    "avoid": "需要扩展产品范围",
-    "input": "原提示和目标",
-    "output": "可直接使用的新提示",
-    "stop": "四问答完并重写后停止",
     "example": "为 v2 配置格式写一份迁移指南。",
-    "required": "无",
-    "optional": "prototype",
+    "required": "入口可独立阅读",
+    "optional": "范围已定但完成标准模糊时用它。如果连旧版本是否继续支持都没决定，先用 grilling 把范围定下来。",
     "response": "改写后的提示词节选\n对照 v1 和 v2 的配置定义，找出改名、删除和默认值变化的字段。用一份能运行的 v1 配置演示迁移，逐步列出修改前后的差异。最后用 v2 的校验器实际加载迁移结果，附上验证命令和预期输出。",
-    "demoRef": "pstack/docs/guide/02-poteto-mode.md#L69-L75",
-    "credit": "提问译自上游",
+    "demoRef": "pstack/skills/sharpen/SKILL.md",
+    "credit": "参考上游方法",
     "tradeoff": "“写好迁移说明”交给两个人，可能得到一篇概述和一份操作手册。把旧配置、迁移操作和新版校验结果写进要求，交付者和验收者就有了同一把尺子，省掉反复返工。",
-    "advice": "范围已定但完成标准模糊时用它。如果连旧版本是否继续支持都没决定，先用 grilling 把范围定下来。"
+    "advice": "范围已定但完成标准模糊时用它。如果连旧版本是否继续支持都没决定，先用 grilling 把范围定下来。",
+    "origins": [
+      "poteto/pstack/skills/sharpen/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/sharpen/SKILL.md"
+    },
+    "trigger": "仅手动"
   },
-  "to-spec": {
+  "grilling": {
     "stage": "design",
     "source": "mattpocock",
-    "title": "把共识写成规格",
-    "summary": "把讨论中已确定的需求整理成用户故事、行为规则和测试方案。",
-    "use": "讨论结束，需要可核对的范围",
-    "avoid": "核心取舍仍悬而未决",
-    "input": "对话、领域语言、测试接缝",
-    "output": "包含用户故事和测试决策的规格",
-    "stop": "确认接缝后出稿，授权后才发布",
-    "example": "把刚才确认的手机银行余额查询写成规格。我们已选定账户列表页做验收，先给草稿。",
-    "required": "跟踪器约定，未配置时参考本地模板",
-    "optional": "GitHub、GitLab 模板",
-    "response": "规格草稿节选 · 查看余额\n作为手机银行客户，我想看到每个账户的余额，以便决定接下来能花多少钱。\n\n验收时，使用有两个账户的测试用户登录。列表中每笔余额都应与对应账户一致。查询失败时明确提示重试，避免把未知余额显示成 0 元。",
-    "demoRef": "skills/engineering/to-spec/SKILL.md#L31-L39",
-    "credit": "改编自上游案例",
-    "tradeoff": "一段讨论常常只记住了正常流程，失败时显示什么、哪些需求明确不做，很容易在实现时丢失。把用户故事、例外和测试放在同一份规格里，隔几天再接手也能据此判断有没有做偏。",
-    "advice": "涉及多个界面或多人协作时值得写。仅改一处提示语，工单里附上改前改后文案就够了。"
+    "title": "分轮追问关键决策",
+    "summary": "把互相牵制的设计问题分轮问清楚。每个问题都给出建议，等你决定后再往下问。",
+    "example": "两个人离线改了同一份笔记，重新联网时怎么办？",
+    "required": "入口可独立阅读",
+    "optional": "先读代码确认系统现在怎么做。把“是否允许丢掉另一人的修改”这类涉及用户利益的问题留给人决定。",
+    "response": "❓ Q1　两人改了同一段时，允许后提交的内容覆盖先前的修改吗？\n→ 建议保留两个版本，让用户对照后决定。直接覆盖会让其中一人丢掉离线期间的工作。\n\n❓ Q2　两人改了不同段落时，也需要人工确认吗？\n→ 建议自动合并互不冲突的段落，只把有冲突的部分交给用户。",
+    "demoRef": "skills/productivity/grilling/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "离线编辑能否覆盖旧内容，会决定是否需要版本记录、冲突界面和恢复入口。一次抛出整张问卷，很容易让人回答一堆最终用不上的问题。按依赖顺序追问，前一个答案就能排除后面的分支。",
+    "advice": "先读代码确认系统现在怎么做。把“是否允许丢掉另一人的修改”这类涉及用户利益的问题留给人决定。",
+    "origins": [
+      "mattpocock/skills/productivity/grilling/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/productivity/grilling/SKILL.md"
+    },
+    "trigger": "仅手动"
+  },
+  "grill-with-docs": {
+    "stage": "design",
+    "source": "mattpocock",
+    "origins": [
+      "mattpocock/skills/engineering/grill-with-docs/SKILL.md",
+      "mattpocock/skills/productivity/grilling/SKILL.md",
+      "mattpocock/skills/engineering/domain-modeling/SKILL.md",
+      "mattpocock/skills/engineering/wayfinder/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/grill-with-docs/SKILL.md"
+    },
+    "demoRef": "skills/engineering/grill-with-docs/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "追问并记录设计决定",
+    "summary": "追问设计中还没说清的部分，前提变化后找出受影响的决定。",
+    "example": "离线模式先不做了，梳理一下同步方案还有什么要确认。",
+    "response": "保留多端在线同步。离线队列与重放顺序暂时移出范围。仍需确认两台设备同时编辑时采用哪个版本。建议保留双方草稿，允许用户选择。是否接受？",
+    "tradeoff": "需求跨会话反复变化时，结论容易散落在旧记录中。把未决问题和依赖写在一起，可以避免因一个前提改变而重新讨论整份设计。",
+    "advice": "仅需一次口头讨论用 grilling。要保留术语和关键取舍时再用此项，遵循项目文档约定。",
+    "required": "入口可独立阅读",
+    "optional": "仅需一次口头讨论用 grilling。要保留术语和关键取舍时再用此项，遵循项目文档约定。"
+  },
+  "to-questionnaire": {
+    "stage": "design",
+    "source": "mattpocock",
+    "origins": [
+      "mattpocock/skills/productivity/to-questionnaire/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/productivity/to-questionnaire/SKILL.md"
+    },
+    "demoRef": "skills/productivity/to-questionnaire/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "整理一份可转发的问卷",
+    "summary": "把缺失信息按收件人整理成可异步回答的问题。",
+    "example": "把导出功能还需要产品和法务确认的事情列出来。",
+    "response": "产品团队　导出当前页还是全部命中项？请给一组期望行数。\n法务团队　哪些字段需要脱敏，管理员能否例外？请附政策依据。\n草稿尚未发送。",
+    "tradeoff": "多个决策人无法同时参与访谈时，按职责拆分比让一人代答更可靠，也避免重复追问已有文档中的事实。",
+    "advice": "同一人能直接判断时用 grilling。需要多人异步确认时再分发问卷。",
+    "required": "入口可独立阅读",
+    "optional": "同一人能直接判断时用 grilling。需要多人异步确认时再分发问卷。"
+  },
+  "research": {
+    "stage": "design",
+    "source": "mattpocock",
+    "origins": [
+      "mattpocock/skills/engineering/research/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/research/SKILL.md"
+    },
+    "demoRef": "skills/engineering/research/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "带着出处调查技术问题",
+    "summary": "逐项引用可核实材料，列出反例、适用版本和未知项。",
+    "example": "查清这个项目在哪些地方允许隐式调用技能。",
+    "response": "安装器检查包内策略，客户端负责实际加载。依据见 scripts/install.py 和各包的 agents/openai.yaml。仅靠这些文件无法证明某次会话实际触发过技能，还需宿主记录。",
+    "tradeoff": "普通查询直接查找即可。需要把结论交给别人复核时，逐条来源、证据冲突和未验证项会改变信息的可信程度。",
+    "advice": "只在你明确调用时生成报告。调查范围请指向具体项目或资料。",
+    "required": "入口可独立阅读",
+    "optional": "只在你明确调用时生成报告。调查范围请指向具体项目或资料。"
+  },
+  "prototype": {
+    "stage": "design",
+    "source": "mattpocock",
+    "origins": [
+      "mattpocock/skills/engineering/prototype/SKILL.md",
+      "poteto/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "poteto/pstack/skills/principle-experience-first/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/prototype/SKILL.md",
+      "LOGIC.md": "mattpocock/skills/engineering/prototype/LOGIC.md",
+      "UI.md": "mattpocock/skills/engineering/prototype/UI.md"
+    },
+    "demoRef": "skills/engineering/prototype/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "用原型比较交互方案",
+    "summary": "用可丢弃的演示验证一个设计假设，避免过早决定实现。",
+    "example": "比较聊天输入框里附件多了以后怎么展示。",
+    "response": "方案一横向滚动，保留更多输入空间。方案二折叠成附件计数，另开列表删除。切换方案时保持同一组附件，重点试长文件名和键盘删除。",
+    "tradeoff": "仅靠文字很难判断空间、顺序和操作成本。保留可切换方案与隔离数据，避免把实验实现直接带入生产。",
+    "advice": "要验证体验或逻辑分歧时用。验收已有实现用 verify。",
+    "required": "LOGIC.md、UI.md",
+    "optional": "要验证体验或逻辑分歧时用。验收已有实现用 verify。"
+  },
+  "architect": {
+    "stage": "design",
+    "source": "poteto",
+    "origins": [
+      "poteto/pstack/skills/architect/SKILL.md",
+      "mattpocock/skills/engineering/codebase-design/SKILL.md",
+      "poteto/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "poteto/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "poteto/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/architect/SKILL.md",
+      "references/design/DEEPENING.md": "mattpocock/skills/engineering/codebase-design/DEEPENING.md",
+      "references/design/guide.md": "mattpocock/skills/engineering/codebase-design/SKILL.md"
+    },
+    "demoRef": "pstack/skills/architect/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "比较模块边界和接口",
+    "summary": "围绕状态归属、依赖与接口对照不同的实现结构。",
+    "example": "聊天流式响应和取消请求的状态放在哪里？",
+    "response": "方案一由每个页面保存请求，切页需要额外交接。方案二让会话对象持有请求，页面只订阅。若切页后仍要接收回复，推荐第二种，并按会话隔离取消操作。",
+    "tradeoff": "界面相同的两种实现可能有完全不同的生命周期。比较接口和调用方能提前暴露多处写入或无法取消的风险。",
+    "advice": "业务含义先用 domain-modeling 核实。需要比较技术结构时才展开设计。",
+    "required": "references/design/DEEPENING.md、references/design/guide.md",
+    "optional": "业务含义先用 domain-modeling 核实。需要比较技术结构时才展开设计。"
+  },
+  "domain-modeling": {
+    "stage": "design",
+    "source": "mattpocock",
+    "origins": [
+      "mattpocock/skills/engineering/domain-modeling/SKILL.md",
+      "poteto/pstack/skills/principle-model-the-domain/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/domain-modeling/SKILL.md",
+      "model-the-domain.md": "poteto/pstack/skills/principle-model-the-domain/SKILL.md"
+    },
+    "demoRef": "skills/engineering/domain-modeling/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "条件式自动 · 业务术语或状态规则可能冲突时只读核对",
+    "title": "核对术语和业务状态",
+    "summary": "找出同名概念、状态和实际规则之间的冲突。",
+    "example": "技能已收录，是否意味着本机已经安装？",
+    "response": "收录是仓库的选择，安装是某台设备的状态。一个已收录技能可以在电脑 A 已安装、电脑 B 未安装。列表应分别表示这两个属性。",
+    "tradeoff": "跨模块时相同词语可能指向不同事实。先找出反例，可以避免把业务定义冲突写进接口。",
+    "advice": "自动仅核对现有语义，完整访谈和写入术语表需明确授权。",
+    "required": "model-the-domain.md",
+    "optional": "自动仅核对现有语义，完整访谈和写入术语表需明确授权。"
   },
   "to-tickets": {
-    "stage": "design",
+    "stage": "implementation",
     "source": "mattpocock",
     "title": "拆工单，标出先后顺序",
-    "summary": "把计划拆成可独立演示的任务，标清每项开始前必须完成的工作。",
-    "use": "一项规格跨多次交付",
-    "avoid": "一次小改就可交付",
-    "input": "规格、计划或当前讨论",
-    "output": "逐张可验收的工单与依赖",
-    "stop": "用户认可拆分后停在授权边界",
+    "summary": "按可验收的行为拆分任务，按需记录共同规格，支持续做和进度核对。",
     "example": "把邮箱验证码登录拆成可演示的工单，先别发布。",
-    "required": "跟踪器约定，未配置时参考本地模板",
-    "optional": "GitHub、GitLab 模板",
+    "required": "references/to-spec.md",
+    "optional": "一张工单最好能说明如何独立验收。数据库迁移若不能一次切换，先加兼容入口，再迁移调用方，最后清理旧实现。",
     "response": "1. 请求验证码 · 无前置工单\n输入邮箱后，能在测试邮箱收到验证码。\n\n2. 用验证码登录 · 依赖工单 1\n填入有效码后进入个人页，重复使用同一个码会被拒绝。\n\n这个粒度合适吗？过期重发需要单独拆一张吗？",
-    "demoRef": "docs/engineering/to-tickets.md",
-    "credit": "用法参考",
+    "demoRef": "skills/engineering/to-tickets/SKILL.md",
+    "credit": "参考上游方法",
     "tradeoff": "按数据库、接口、页面拆任务，三张工单可能各自完成，却没人能实际登录。按“收到验证码”“成功登录”拆，每一步都有可演示的结果，依赖关系也直接决定了谁能先开工。",
-    "advice": "一张工单最好能说明如何独立验收。数据库迁移若不能一次切换，先加兼容入口，再迁移调用方，最后清理旧实现。"
+    "advice": "一张工单最好能说明如何独立验收。数据库迁移若不能一次切换，先加兼容入口，再迁移调用方，最后清理旧实现。",
+    "origins": [
+      "mattpocock/skills/engineering/to-tickets/SKILL.md",
+      "mattpocock/skills/engineering/to-spec/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/to-tickets/SKILL.md",
+      "references/to-spec.md": "mattpocock/skills/engineering/to-spec/SKILL.md"
+    },
+    "trigger": "仅手动"
   },
-  "create-verification-skill": {
+  "arena": {
     "stage": "implementation",
     "source": "poteto",
-    "title": "写一套可重复的验证步骤",
-    "summary": "从真实应用中找出启动、操作和检查方法，写成下次可复用的项目技能。",
-    "use": "只有手工验收步骤，缺少可复用操作",
-    "avoid": "只需验证一个纯函数",
-    "input": "能运行的项目和用户路径",
-    "output": "项目验证技能、功能地图和实证",
-    "stop": "按说明跑通一个功能，清理后确认留证",
-    "example": "给笔记应用写一个验证技能，检查新建的笔记是否真的保存了。",
-    "required": "功能地图示例、目标应用运行环境",
-    "optional": "maintain-verification-skill",
-    "response": "验证步骤节选\n1. 点击 New note，标题填 Release checklist，正文填 Tag and publish。\n2. 点击 Save note，确认出现 Note saved。\n3. 回到 All notes，重新打开这条笔记，核对标题和正文。这样即使页面提示成功，也能发现内容实际没保存的问题。",
-    "demoRef": "pstack/skills/create-verification-skill/references/feature-map-example/create-note.md#L26-L30",
-    "credit": "改编自上游案例",
-    "tradeoff": "测试通过后，接手的人仍可能不知道用哪个账号、从哪里进页面、保存后去哪里查结果。把亲自走通的路径留下，下一次改动就能复用同一组检查，尤其能发现多个模块接起来才出现的问题。",
-    "advice": "挑最常回归的流程先做，例如保存笔记后刷新并重新打开。启动方式经常变时，先稳定测试环境，否则维护步骤会比验证本身更费时。"
+    "origins": [
+      "poteto/pstack/skills/arena/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/arena/SKILL.md"
+    },
+    "demoRef": "pstack/skills/arena/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "独立比较多套候选方案",
+    "summary": "把相同任务交给隔离的候选者，按统一标准交叉评审。",
+    "example": "为输入框自动保存比较两套实现，等我选完再合并。",
+    "response": "候选 A 在失焦时保存，切页有效但崩溃可能丢字。候选 B 定时保存并在退出时补写，需要防止旧写入覆盖新草稿。建议 B，等你决定后再融合。",
+    "tradeoff": "高影响设计值得让候选者独立尝试。把普通修复也并行化会造成重复成本，且不能用票数代替实际证据。",
+    "advice": "仅在可独立执行且已获授权时派发。缺少隔离能力要明确披露。",
+    "required": "入口可独立阅读",
+    "optional": "仅在可独立执行且已获授权时派发。缺少隔离能力要明确披露。"
   },
   "tdd": {
     "stage": "implementation",
     "source": "mattpocock",
-    "title": "先复现失败，再修复",
-    "summary": "从用户能观察到的错误出发，先写一条能失败的测试，再做让它通过的最小改动。",
-    "use": "行为可观察，需要新增功能或修复回归",
-    "avoid": "还不知道应该验证什么",
-    "input": "确认的行为和测试接缝",
-    "output": "行为测试及最小实现",
-    "stop": "当前切片由红转绿，重构留给审查",
+    "title": "测试先行，保护行为",
+    "summary": "新增功能先确认失败，修复缺陷先复现，重构先保留已有行为基线。",
     "example": "有效购物车也无法完成结账。已经确认从 checkout 接口测试，先复现再修。",
-    "required": "测试与模拟示例",
-    "optional": "接口未定时查 codebase-design，后续可评估 code-review",
+    "required": "mocking.md、tests.md",
+    "optional": "能通过稳定接口观察结果时最合适。偶发故障还没有复现办法时，先找稳定触发条件，避免把猜测写成测试。",
     "response": "红　往购物车加入一件商品并提交有效支付方式。预期订单状态为 confirmed，实际却是 pending。\n绿　修正支付成功后遗漏的状态更新。重跑同一条测试，订单变为 confirmed。\n测试只检查用户能看到的订单状态，换一个支付服务也能继续用。",
-    "demoRef": "skills/engineering/tdd/tests.md#L3-L15",
-    "credit": "改编自上游案例",
-    "tradeoff": "选 Matt 版是因为它既能修回归，也能逐步定义新功能的公开行为。先看到付款后订单仍为 pending，再用最小修改让同一条测试通过，就能说明这条测试确实捕获了问题。Poteto 同名版更侧重用现有测试环境快速复现缺陷。",
-    "advice": "能通过稳定接口观察结果时最合适。偶发故障还没有复现办法时，先找稳定触发条件，避免把猜测写成测试。"
+    "demoRef": "skills/engineering/tdd/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "融合两版 TDD。新功能用可观察行为驱动实现，缺陷先验证测试能抓住原错误。重构则先保护已有行为，避免为了制造失败改坏代码。",
+    "advice": "能通过稳定接口观察结果时最合适。偶发故障还没有复现办法时，先找稳定触发条件，避免把猜测写成测试。",
+    "origins": [
+      "mattpocock/skills/engineering/tdd/SKILL.md",
+      "poteto/pstack/skills/tdd/SKILL.md",
+      "poteto/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/tdd/SKILL.md",
+      "mocking.md": "mattpocock/skills/engineering/tdd/mocking.md",
+      "tests.md": "mattpocock/skills/engineering/tdd/tests.md"
+    },
+    "trigger": "条件式自动 · 授权开发且行为可测时，按成本小步回归"
   },
-  "handoff": {
-    "stage": "implementation",
+  "verify": {
+    "stage": "review",
+    "source": "poteto",
+    "origins": [
+      "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
+      "poteto/pstack/skills/benchmark-checklist/SKILL.md",
+      "poteto/pstack/skills/principle-explain-the-number/SKILL.md",
+      "poteto/pstack/skills/poteto-mode/playbooks/visual-parity.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
+      "references/measurement.md": "poteto/pstack/skills/principle-explain-the-number/SKILL.md",
+      "references/report.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
+      "references/review-dispatch.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md"
+    },
+    "demoRef": "pstack/skills/principle-prove-it-works/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "条件式自动 · 授权开发收尾，按风险补低成本检查",
+    "title": "验收这次改动",
+    "summary": "对照原始需求复用有效测试，只补影响结论的缺口。",
+    "example": "检查输入框重构后外观和发送行为有没有变化。",
+    "response": "复用已通过的重复发送回归。对照旧版 Chromium 截图，多行状态按钮下移 4 像素，保留基准并报告差异。原生键盘遮挡尚未实机验证。",
+    "tradeoff": "一条组件测试无法证明整条用户路径。按行为、版本和真实环境判断证据能否复用，减少无效重跑，也避免把替代环境说成实机。",
+    "advice": "开发收尾可按风险交接只读审查或验证维护。视觉一致性只在有要求时检查。",
+    "required": "references/measurement.md、references/report.md、references/review-dispatch.md",
+    "optional": "开发收尾可按风险交接只读审查或验证维护。视觉一致性只在有要求时检查。"
+  },
+  "verification-kit": {
+    "stage": "review",
+    "source": "poteto",
+    "origins": [
+      "poteto/pstack/skills/create-verification-skill/SKILL.md",
+      "poteto/pstack/skills/maintain-verification-skill/SKILL.md",
+      "poteto/pstack/skills/benchmark-checklist/SKILL.md",
+      "poteto/pstack/skills/principle-explain-the-number/SKILL.md",
+      "mattpocock/skills/in-progress/setup-ts-deep-modules/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/create-verification-skill/SKILL.md",
+      "references/create-verification-skill.md": "poteto/pstack/skills/create-verification-skill/SKILL.md",
+      "references/feature-map.md": "poteto/pstack/skills/create-verification-skill/SKILL.md",
+      "references/maintain-verification-skill.md": "poteto/pstack/skills/maintain-verification-skill/SKILL.md",
+      "references/measurement.md": "poteto/pstack/skills/principle-explain-the-number/SKILL.md",
+      "references/negative-control.md": "mattpocock/skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "references/workflow.md": "poteto/pstack/skills/maintain-verification-skill/SKILL.md"
+    },
+    "demoRef": "pstack/skills/create-verification-skill/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "条件式自动 · 仅由本轮 verify 交接具体验证缺口",
+    "title": "创建或维护模块验证流程",
+    "summary": "梳理功能地图，记录每项行为在哪里测、怎么测、还有哪些空白。",
+    "example": "梳理聊天输入框已有测试，补一个可重复的验证入口。",
+    "response": "已覆盖普通发送和空消息。缺口是输入法组词时按回车不应发送。建议先用可控事件做快速回归，再标明原生输入法的实机复核步骤。",
+    "tradeoff": "换模块后，端口、夹具、真实设备和验证盲区都无法从通用提示推断。把这些事实沉淀在项目里，后续验收可以直接复用。",
+    "advice": "首次建图或全面维护时手动发起。自动只接收本轮 verify 提出的具体缺口。",
+    "required": "references/create-verification-skill.md、references/feature-map.md、references/maintain-verification-skill.md、references/measurement.md、references/negative-control.md、references/workflow.md",
+    "optional": "首次建图或全面维护时手动发起。自动只接收本轮 verify 提出的具体缺口。"
+  },
+  "check-edge-cases": {
+    "stage": "review",
+    "source": "poteto",
+    "origins": [
+      "poteto/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "poteto/pstack/skills/maintain-formal-verification-skill/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/create-formal-verification-skill/SKILL.md"
+    },
+    "demoRef": "pstack/skills/create-formal-verification-skill/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "用最短反例检验业务规则",
+    "summary": "尝试乱序、重试或中断，缩小能打破关键规则的输入。",
+    "example": "断线重试能否让同一条消息发送两次？",
+    "response": "候选序列为服务端已保存、确认包丢失、客户端重试。用相同消息 ID 在隔离环境重放，检查实际写入条数。只有两次请求还不能证明重复写入。",
+    "tradeoff": "常规成功路径很难覆盖时序错误。保留反例缩小和真实重放，不强制团队维护形式化模型。",
+    "advice": "涉及重试、跨状态约束或并发写入时使用，常规回归交给 tdd。",
+    "required": "入口可独立阅读",
+    "optional": "涉及重试、跨状态约束或并发写入时使用，常规回归交给 tdd。"
+  },
+  "code-review": {
+    "stage": "review",
     "source": "mattpocock",
-    "title": "给下个会话留交接单",
-    "summary": "提取已确认事实、证据位置和下一步，生成一份可在新会话中接着用的临时文档。",
-    "use": "需要跨会话继续工作",
-    "avoid": "临时问答已经结束",
-    "input": "当前会话与下一步重点",
-    "output": "脱敏的临时交接文件",
-    "stop": "提供路径，不启动后续任务",
-    "example": "迁移脚本写完了，还没做回滚演练。给下个会话留个交接单，重点是回滚。",
-    "required": "操作系统临时目录",
-    "optional": "无",
-    "response": "交接单节选 · 2026-05-01 14:30 UTC\n开始前先核对当前分支和迁移脚本版本。脚本已写好，回滚尚未验证，设计见 docs/migration.md。\n下一步在临时库中执行迁移和回滚，对比前后记录数与字段值。不要操作生产库。\n建议使用的技能 · tdd",
-    "demoRef": "docs/productivity/handoff.md",
-    "credit": "用法参考",
-    "tradeoff": "跨会话最危险的遗漏往往是把“写好了脚本”当成“已经验证回滚”。交接单把事实、证据位置和未完成项分开，接手者能核查关键结论，也能自己决定何时继续。",
-    "advice": "在换人、换会话或长时间暂停前用。接手先比对分支和版本，代码已变就重新验证，不照搬旧结论。"
+    "origins": [
+      "mattpocock/skills/engineering/code-review/SKILL.md",
+      "poteto/pstack/skills/interrogate/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/code-review/SKILL.md",
+      "references/adversarial-review.md": "poteto/pstack/skills/interrogate/SKILL.md",
+      "references/standards.md": "mattpocock/skills/engineering/code-review/SKILL.md"
+    },
+    "demoRef": "skills/engineering/code-review/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "条件式自动 · 仅由本轮 verify 交接只读审查",
+    "title": "审查改动是否正确",
+    "summary": "根据需求、代码及项目约定指出有证据的问题。",
+    "example": "只读审查这次取消生成功能。",
+    "response": "会话切换后，旧请求的结束回调仍会清空当前会话的生成状态。建议按请求标识比对后再写入。依据是回调无条件更新共享状态，尚未运行复现。",
+    "tradeoff": "实现者容易沿用自己的假设。独立检查差异和需求可以找出遗漏，但静态推断与已复现缺陷需要分开报告。",
+    "advice": "可手动审查指定差异，也可由 verify 按需交接。默认只读。",
+    "required": "references/adversarial-review.md、references/standards.md",
+    "optional": "可手动审查指定差异，也可由 verify 按需交接。默认只读。"
   },
-  "bro": {
-    "stage": "implementation",
-    "source": "poteto",
-    "title": "把技术解释说成大白话",
-    "summary": "把上一条解释改写得更短、更容易懂，方便直接转述给同事。",
-    "use": "进度报告术语密集",
-    "avoid": "需要原始技术细节",
-    "input": "上一条回答",
-    "output": "更简洁的同义表述",
-    "stop": "解释完就停",
-    "example": "把「客户端超时触发重试，服务端缺少幂等校验」讲给客服听。",
-    "required": "无",
-    "optional": "无",
-    "response": "第一次下单其实成功了，只是手机没及时收到回复，又发了一次。系统把两次请求当成了两笔新订单，所以多下了一单。",
-    "demoRef": "pstack/docs/guide/10-recipes-and-pitfalls.md#L145-L151",
-    "credit": "调用参考",
-    "tradeoff": "讨论卡住有时只因为对方听不懂“幂等性”。把它说成“同一笔下单请求被处理了两次”，产品、客服和工程师就能讨论同一件事。只改写上一条回答，使用成本很低。",
-    "advice": "已查明原因、需要转述时使用。如果重复下单还只是推测，保留“可能”并说明缺少什么证据。"
-  },
-  "correct": {
+  "blast-radius": {
     "stage": "review",
     "source": "poteto",
-    "title": "防止同类错误再发生",
-    "summary": "找出反复出现的错误，优先改代码结构，让同一种错误更难再犯。",
-    "use": "同一错误已出现至少两次",
-    "avoid": "没有重复证据的一次失误",
-    "input": "授权范围内的提交、纠正记录和检查",
-    "output": "防线、反例及规则表",
-    "stop": "用历史错误验证新检查并列明取舍",
-    "example": "AI 助手总是添加新的配置开关，却忘了在配置结构里注册。",
-    "required": "真实错误证据",
-    "optional": "项目已有 lint、类型检查与 CI",
-    "response": "修复方案节选\n最近两次遗漏都源于同一个开关要登记两遍。把开关名称和默认值放进同一份配置定义，直接从它生成允许使用的开关列表。\n\n用旧改动验证时，未注册的开关会在编译时报错。下一位开发者就能在提交前发现遗漏。",
-    "demoRef": "pstack/docs/guide/10-recipes-and-pitfalls.md#L103-L109",
-    "credit": "提问译自上游",
-    "tradeoff": "同一种开关漏注册两次，继续提醒每位开发者记住第二张表，很难根治。把两处登记合并为一个定义，或让编译器检查遗漏，能让后来的人即使没看过这次复盘也避开错误。",
-    "advice": "拿上次出错的改动试一遍，确认新约束真的会拦住它。如果只有一次失误且原因未知，先保留复现证据。"
+    "origins": [
+      "poteto/pstack/skills/blast-radius/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/blast-radius/SKILL.md",
+      "references/impact-analysis.md": "poteto/pstack/skills/blast-radius/SKILL.md"
+    },
+    "demoRef": "pstack/skills/blast-radius/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "条件式自动 · 仅由本轮 verify 交接影响分析",
+    "title": "追踪改动影响了谁",
+    "summary": "沿调用方、持久化数据和版本差异追踪影响范围。",
+    "example": "把草稿字段 text 改成 content 会影响什么？",
+    "response": "新版本写入与读取一致，但旧设备留下的草稿只含 text。升级时可能显示为空。建议用旧版样本验证兼容读取，并检查降级路径。",
+    "tradeoff": "只读修改过的文件会漏掉看似正常的外部消费者。旧数据、时序和配置差异是独立的风险来源。",
+    "advice": "接口、存储格式或共享状态变化时使用，局部改字不必扩大检查。",
+    "required": "references/impact-analysis.md",
+    "optional": "接口、存储格式或共享状态变化时使用，局部改字不必扩大检查。"
   },
-  "retro": {
-    "stage": "review",
-    "source": "mattpocock",
-    "title": "复盘这次开发为什么卡住",
-    "summary": "回看一次开发过程，指出哪些工具、文档或自动检查能让下次少走弯路。",
-    "use": "一轮开发走了弯路",
-    "avoid": "正在定位生产故障",
-    "input": "当前或用户指定的授权会话",
-    "output": "按严重度排列的改进建议",
-    "stop": "给出建议，等待选择",
-    "example": "复盘一下，为什么这次改完价格以后，排查旧价格花了这么久？",
-    "required": "writing-for-agents",
-    "optional": "SKILL-MECHANICS.md",
-    "response": "优先处理 · 缺少缓存排查入口\n这次先查数据库，又查接口，最后才发现商品页还在读旧缓存。已有的缓存检查命令藏在部署手册里。\n建议在本地排障指南加一条链接，让接手的人先比较页面、接口和缓存中的价格。",
-    "demoRef": "docs/engineering/retro.md",
-    "credit": "用法参考",
-    "tradeoff": "一次排障绕了远路，问题可能出在工具难找、文档过期或缺少观测手段。回看当时看到了什么、在哪一步开始走偏，比直接加一条规则更容易找到最省事的改进。",
-    "advice": "在任务刚结束、过程还清楚时用。挑一条下次能验证的改进，例如把缓存检查命令放到排障指南开头，再观察能否更早定位。"
-  },
-  "no-prose": {
+  "benchmark-checklist": {
     "stage": "review",
     "source": "poteto",
-    "title": "把文字规则变成自动检查",
-    "summary": "找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。",
-    "use": "规则文件膨胀且频繁失效",
-    "avoid": "纯粹要求润色用户文案",
-    "input": "指定指令文件与真实任务",
-    "output": "约束、删减依据及适用时的评估表",
-    "stop": "满足提前停止条件或完成盲评，证据不足不删",
-    "example": "审计 AGENTS.md 里的「禁止直接使用 fetch」和「错误提示要易懂」。先别删内容。",
-    "required": "结构化原则，保留文字需盲评时查 eval.md",
-    "optional": "独立评判模型与实验环境",
-    "response": "「禁止直接使用 fetch」可以交给 lint 检查。允许请求封装模块调用它，其他文件直接调用时提示改用项目的请求函数。\n「错误提示要易懂」仍需结合用户场景判断，先保留。尚未完成对照验证，本轮不删任何规则。",
-    "demoRef": "pstack/docs/guide/09-make-it-yours.md#L52-L60",
-    "credit": "用法参考",
-    "tradeoff": "一条写在说明里的“禁止直接调用 fetch”每次都要靠人记住。把它交给静态检查后，违规改动能在提交时被发现。保留这个技能，也为了识别哪些判断仍然需要文字解释。",
-    "advice": "先用允许和禁止的两个例子验证替代检查。误报、漏报或例外处理尚未查清前，保留原说明和安全限制。"
+    "origins": [
+      "poteto/pstack/skills/benchmark-checklist/SKILL.md",
+      "poteto/pstack/skills/principle-explain-the-number/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/benchmark-checklist/SKILL.md",
+      "references/measurement.md": "poteto/pstack/skills/principle-explain-the-number/SKILL.md"
+    },
+    "demoRef": "pstack/skills/benchmark-checklist/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "核实性能改善是否成立",
+    "summary": "检查计时边界、基线、正确性和重复测量是否可比。",
+    "example": "发送请求从 800 毫秒降到 20 毫秒，这个结论靠谱吗？",
+    "response": "旧版计到回复完成，新版只计到请求发出。无法据此证明整体变快。请分开记录首字延迟和完成时间，在相同输入下比较。",
+    "tradeoff": "看起来显著的加速可能只是少做了工作。把待测边界和输出正确性先固定，才能判断数值是否值得采信。",
+    "advice": "可以只审计报告。需要实测时再确认环境和预算，不自动启动压测。",
+    "required": "references/measurement.md",
+    "optional": "可以只审计报告。需要实测时再确认环境和预算，不自动启动压测。"
   },
   "improve-codebase-architecture": {
     "stage": "review",
     "source": "mattpocock",
     "title": "找出值得重构的模块",
     "summary": "找出散落在多处的业务逻辑，用改造前后对比说明重构的收益。",
-    "use": "改一个行为要跨许多文件",
-    "avoid": "单一局部拼写错误",
-    "input": "代码、历史、领域词汇及 ADR",
-    "output": "HTML 候选报告和首选建议",
-    "stop": "出报告后等用户选定候选项再继续",
     "example": "订单导入、手工下单和补单都要改库存校验。哪里最值得重构？",
-    "required": "codebase-design、HTML 报告模板",
-    "optional": "选定后用访谈和领域建模参考，必要时设计两次",
+    "required": "references/report.md",
+    "optional": "优先看多次联动修改、反复漏改的地方。先画出候选接口和受影响调用方，收益能说清楚再动代码。",
     "response": "架构报告节选 · 优先考虑库存预留模块\n改造前　导入、下单、补单各自查库存、判断余量、扣减库存。\n改造后　三个入口都调用「预留库存」，由这个模块统一处理库存不足和重复请求。\n这样改一次规则只动一个模块，通过同一个接口就能验证三个入口共用的行为。",
-    "demoRef": "docs/engineering/improve-codebase-architecture.md",
-    "credit": "用法参考",
+    "demoRef": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "credit": "参考上游方法",
     "tradeoff": "同一条库存规则分散在下单、导入和补单里，每改一次都得找到所有入口。围绕“调用方还需要知道什么”比较改造前后，能判断新模块究竟减少了多少重复判断，避免只按文件大小拆分。",
-    "advice": "优先看多次联动修改、反复漏改的地方。先画出候选接口和受影响调用方，收益能说清楚再动代码。"
+    "advice": "优先看多次联动修改、反复漏改的地方。先画出候选接口和受影响调用方，收益能说清楚再动代码。",
+    "origins": [
+      "mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "mattpocock/skills/engineering/codebase-design/SKILL.md",
+      "poteto/pstack/skills/principle-minimize-reader-load/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "references/report.md": "mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    "trigger": "仅手动"
+  },
+  "teach": {
+    "stage": "implementation",
+    "source": "poteto",
+    "origins": [
+      "poteto/pstack/skills/teach/SKILL.md",
+      "poteto/pstack/skills/how/SKILL.md",
+      "poteto/pstack/skills/why/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/teach/SKILL.md"
+    },
+    "demoRef": "pstack/skills/teach/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "条件式自动 · 明确以学习为最终目标时只读讲解",
+    "title": "带我读懂这个模块",
+    "summary": "按学习目标梳理代码路径、状态归属与可核实的设计原因。",
+    "example": "我刚接手聊天模块，带我理解取消生成的流程。",
+    "response": "从停止按钮开始，找到请求控制器，再看流式读取如何响应中止。重点跟踪旧请求结束后谁有权修改新会话。代码能说明当前行为，历史动机还要查提交记录。",
+    "tradeoff": "学习任务需要循序解释代码证据。把所有提问都当成教学，会打断正在进行的开发或排障。",
+    "advice": "明确把理解作为最终目标时可自动讲解，先理解再修复仍继续主任务。",
+    "required": "入口可独立阅读",
+    "optional": "明确把理解作为最终目标时可自动讲解，先理解再修复仍继续主任务。"
+  },
+  "bro": {
+    "stage": "implementation",
+    "source": "poteto",
+    "title": "把技术解释说成大白话",
+    "summary": "把上一条解释改写得更短、更容易懂，方便直接转述给同事。",
+    "example": "把「客户端超时触发重试，服务端缺少幂等校验」讲给客服听。",
+    "required": "入口可独立阅读",
+    "optional": "已查明原因、需要转述时使用。如果重复下单还只是推测，保留“可能”并说明缺少什么证据。",
+    "response": "第一次下单其实成功了，只是手机没及时收到回复，又发了一次。系统把两次请求当成了两笔新订单，所以多下了一单。",
+    "demoRef": "pstack/skills/bro/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "讨论卡住有时只因为对方听不懂“幂等性”。把它说成“同一笔下单请求被处理了两次”，产品、客服和工程师就能讨论同一件事。只改写上一条回答，使用成本很低。",
+    "advice": "已查明原因、需要转述时使用。如果重复下单还只是推测，保留“可能”并说明缺少什么证据。",
+    "origins": [
+      "poteto/pstack/skills/bro/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/bro/SKILL.md"
+    },
+    "trigger": "仅手动"
+  },
+  "handoff": {
+    "stage": "implementation",
+    "source": "mattpocock",
+    "title": "给下个会话留交接单",
+    "summary": "提取已确认事实、证据位置和下一步，生成一份可在新会话中接着用的临时文档。",
+    "example": "迁移脚本写完了，还没做回滚演练。给下个会话留个交接单，重点是回滚。",
+    "required": "入口可独立阅读",
+    "optional": "在换人、换会话或长时间暂停前用。接手先比对分支和版本，代码已变就重新验证，不照搬旧结论。",
+    "response": "交接单节选 · 2026-05-01 14:30 UTC\n开始前先核对当前分支和迁移脚本版本。脚本已写好，回滚尚未验证，设计见 docs/migration.md。\n下一步在临时库中执行迁移和回滚，对比前后记录数与字段值。不要操作生产库。\n建议使用的技能 · tdd",
+    "demoRef": "skills/productivity/handoff/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "跨会话最危险的遗漏往往是把“写好了脚本”当成“已经验证回滚”。交接单把事实、证据位置和未完成项分开，接手者能核查关键结论，也能自己决定何时继续。",
+    "advice": "在换人、换会话或长时间暂停前用。接手先比对分支和版本，代码已变就重新验证，不照搬旧结论。",
+    "origins": [
+      "mattpocock/skills/productivity/handoff/SKILL.md",
+      "poteto/pstack/skills/poteto-mode/playbooks/pause-safely.md",
+      "poteto/pstack/skills/poteto-mode/playbooks/session-pickup.md",
+      "poteto/pstack/skills/show-me-your-work/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/productivity/handoff/SKILL.md"
+    },
+    "trigger": "仅手动"
+  },
+  "ketchup": {
+    "stage": "implementation",
+    "source": "poteto",
+    "origins": [
+      "poteto/pstack/skills/ketchup/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/ketchup/SKILL.md"
+    },
+    "demoRef": "pstack/skills/ketchup/SKILL.md",
+    "credit": "参考上游方法",
+    "trigger": "仅手动",
+    "title": "快速了解进度和待决事项",
+    "summary": "回到会话时先看最新变化、未完成项和真正需要你判断的事情。",
+    "example": "我回来了，刚才做到哪一步了？",
+    "response": "已补旧版草稿兼容读取，本地回归通过。设备测试仍在排队。需要你决定是否保留降级支持，这会影响新旧字段是否同时写入。",
+    "tradeoff": "交给另一个会话需要较完整的上下文。本人回来时通常只关心状态、风险和需要拍板的选择。",
+    "advice": "查看当前进度用 ketchup，跨会话交接用 handoff。",
+    "required": "入口可独立阅读",
+    "optional": "查看当前进度用 ketchup，跨会话交接用 handoff。"
+  },
+  "retro": {
+    "stage": "review",
+    "source": "mattpocock",
+    "title": "复盘这次开发为什么卡住",
+    "summary": "回看一次开发过程，指出哪些工具、文档或自动检查能让下次少走弯路。",
+    "example": "复盘一下，为什么这次改完价格以后，排查旧价格花了这么久？",
+    "required": "入口可独立阅读",
+    "optional": "在任务刚结束、过程还清楚时用。挑一条下次能验证的改进，例如把缓存检查命令放到排障指南开头，再观察能否更早定位。",
+    "response": "优先处理 · 缺少缓存排查入口\n这次先查数据库，又查接口，最后才发现商品页还在读旧缓存。已有的缓存检查命令藏在部署手册里。\n建议在本地排障指南加一条链接，让接手的人先比较页面、接口和缓存中的价格。",
+    "demoRef": "skills/engineering/retro/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "一次排障绕了远路，问题可能出在工具难找、文档过期或缺少观测手段。回看当时看到了什么、在哪一步开始走偏，比直接加一条规则更容易找到最省事的改进。",
+    "advice": "在任务刚结束、过程还清楚时用。挑一条下次能验证的改进，例如把缓存检查命令放到排障指南开头，再观察能否更早定位。",
+    "origins": [
+      "mattpocock/skills/engineering/retro/SKILL.md",
+      "mattpocock/skills/productivity/writing-for-agents/SKILL.md",
+      "poteto/pstack/skills/reflect/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/retro/SKILL.md"
+    },
+    "trigger": "条件式自动 · 收尾有明确受阻或返工信号时只读复盘"
+  },
+  "correct": {
+    "stage": "review",
+    "source": "poteto",
+    "title": "防止同类错误再发生",
+    "summary": "找出反复出现的错误，优先改代码结构，让同一种错误更难再犯。",
+    "example": "AI 助手总是添加新的配置开关，却忘了在配置结构里注册。",
+    "required": "入口可独立阅读",
+    "optional": "拿上次出错的改动试一遍，确认新约束真的会拦住它。如果只有一次失误且原因未知，先保留复现证据。",
+    "response": "修复方案节选\n最近两次遗漏都源于同一个开关要登记两遍。把开关名称和默认值放进同一份配置定义，直接从它生成允许使用的开关列表。\n\n用旧改动验证时，未注册的开关会在编译时报错。下一位开发者就能在提交前发现遗漏。",
+    "demoRef": "pstack/skills/correct/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "同一种开关漏注册两次，继续提醒每位开发者记住第二张表，很难根治。把两处登记合并为一个定义，或让编译器检查遗漏，能让后来的人即使没看过这次复盘也避开错误。",
+    "advice": "拿上次出错的改动试一遍，确认新约束真的会拦住它。如果只有一次失误且原因未知，先保留复现证据。",
+    "origins": [
+      "poteto/pstack/skills/correct/SKILL.md",
+      "poteto/pstack/skills/principle-encode-lessons-in-structure/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/correct/SKILL.md"
+    },
+    "trigger": "条件式自动 · 两个独立实例同根因，且有授权、能局部修复并验证"
+  },
+  "no-prose": {
+    "stage": "review",
+    "source": "poteto",
+    "title": "审计指令，判断哪些能删",
+    "summary": "找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。",
+    "example": "审计 AGENTS.md 里的「禁止直接使用 fetch」和「错误提示要易懂」。先别删内容。",
+    "required": "references/eval.md",
+    "optional": "先用允许和禁止的两个例子验证替代检查。误报、漏报或例外处理尚未查清前，保留原说明和安全限制。",
+    "response": "「禁止直接使用 fetch」可以交给 lint 检查。允许请求封装模块调用它，其他文件直接调用时提示改用项目的请求函数。\n「错误提示要易懂」仍需结合用户场景判断，先保留。尚未完成对照验证，本轮不删任何规则。",
+    "demoRef": "pstack/skills/no-prose/SKILL.md",
+    "credit": "参考上游方法",
+    "tradeoff": "一条写在说明里的“禁止直接调用 fetch”每次都要靠人记住。把它交给静态检查后，违规改动能在提交时被发现。保留这个技能，也为了识别哪些判断仍然需要文字解释。",
+    "advice": "先用允许和禁止的两个例子验证替代检查。误报、漏报或例外处理尚未查清前，保留原说明和安全限制。",
+    "origins": [
+      "poteto/pstack/skills/no-prose/SKILL.md",
+      "poteto/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "poteto/pstack/skills/poteto-mode/playbooks/eval.md"
+    ],
+    "documents": {
+      "SKILL.md": "poteto/pstack/skills/no-prose/SKILL.md",
+      "references/eval.md": "poteto/pstack/skills/poteto-mode/playbooks/eval.md"
+    },
+    "trigger": "仅手动"
   }
 }

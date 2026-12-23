@@ -6,7 +6,15 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from common import ROOT, catalog, digest, lockfile, verify_review, verify_source
+from common import (
+    ROOT,
+    catalog,
+    digest,
+    lockfile,
+    verify_policy,
+    verify_review,
+    verify_source,
+)
 
 MARK = ".skills-managed.json"
 OWNER = "icho648/skills@1"
@@ -84,6 +92,14 @@ def apply(target, actions):
 
 def main(remove=False):
     skills = catalog()
+    if remove:
+        # Keep v1 packages removable without silently deleting them on upgrade.
+        skills.update(
+            {
+                "to-spec": {"stage": "design"},
+                "create-verification-skill": {"stage": "implementation"},
+            }
+        )
     parser = argparse.ArgumentParser(
         description="安全卸载" if remove else "原样安装独立中文技能包"
     )
@@ -112,7 +128,9 @@ def main(remove=False):
     expected = set()
     if not remove:
         lock = lockfile()
-        for source in {skills[n]["source"] for n in names}:
+        for source in {
+            src.split("/", 1)[0] for n in names for src in skills[n]["origins"]
+        }:
             verify_source(source, lock[source])
             verify_review(lock[source])
             for item in lock[source]["files"].values():
@@ -132,12 +150,14 @@ def main(remove=False):
             files = {p[len(prefix) :] for p in expected if p.startswith(prefix)}
             if files | {policy} != {p for p, h in after.items() if h is not None}:
                 raise ValueError(f"源包缺少文件或含未登记内容 {name}")
-            config = (ROOT / "skills" / name / policy).read_text(encoding="utf-8")
-            if config.strip() != "policy:\n  allow_implicit_invocation: false":
-                raise ValueError(f"调用策略异常 {name}")
+            verify_policy(name, skills[name], ROOT / "skills" / name)
         if before == after:
             continue
-        print("卸载" if remove else "升级" if before else "安装", dest)
+        print(
+            "卸载" if remove else "升级" if before else "安装",
+            dest,
+            "" if remove else skills[name]["trigger"],
+        )
         actions.append((name, before, after))
     if not actions:
         print("无变更")

@@ -6,40 +6,23 @@
     "tradeoff": "它能把“我现在卡在哪”翻译成 Matt 仓库里的调用顺序。这里同时收录两个来源，单用它会漏掉 Poteto 的复述、验证和纠错方法，还得同步维护两份推荐路径。",
     "advice": "先在首页选场景。若团队主要用 Matt 全套技能，且经常在编辑器里找不到入口，再考虑让它推荐技能。"
   },
-  "skills/engineering/code-review/SKILL.md": {
-    "stage": "review",
-    "grade": "优先",
-    "reason": "两轮独立审查分别检查代码是否符合仓库规范，以及功能是否满足需求。",
-    "tradeoff": "测试全绿仍可能做错需求，例如规格要求失败后保留草稿，代码却在退出时清空。把规范检查和规格核对分开，有机会发现实现很整洁却漏掉用户承诺的情况，正好补上交付前的空缺。",
-    "advice": "先固定比较基线，准备可核对的规格和两份互不影响的审查上下文。小改动只有一条验收条件时，直接对照差异验证更快。"
-  },
   "skills/engineering/codebase-design/SKILL.md": {
     "stage": "design",
-    "grade": "参考",
-    "reason": "深模块词汇用于架构和 TDD，含依赖分类及替代接口设计，独立入口会重复。",
+    "grade": "融合",
+    "reason": "方法已纳入 architect、improve-codebase-architecture。深模块词汇用于架构和 TDD。",
     "tradeoff": "它给架构审查和 TDD 提供同一套判断标准。调用者越少接触缓存、存储和重试细节，接口越容易使用和测试。把这套概念放在需要它的步骤旁边，比再开一个术语入口方便。",
-    "advice": "发现测试要模拟很多内部对象时，先对照随包指南画出两个候选接口，看哪个能让调用方少知道一些细节。"
+    "advice": "按任务使用 architect、improve-codebase-architecture。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "architect",
+      "improve-codebase-architecture"
+    ]
   },
   "skills/engineering/diagnosing-bugs/SKILL.md": {
     "stage": "implementation",
-    "grade": "优先",
-    "reason": "为难复现 Bug 先建立可反复变红的反馈命令，再缩小范围、验证假设、加回归和清理。需能运行系统，人工兜底依赖 Bash 模板。",
+    "grade": "暂缓",
+    "reason": "沿用原生排障，真实复现入口与限制由项目维护。",
     "tradeoff": "难复现的问题常被“这次没再出现”误判为修好。它先要求建立能反复暴露故障的检查，再一次改变一个条件，能补上进入 TDD 前最容易靠猜的那段工作。",
-    "advice": "优先在能重复运行的测试环境试用。仅在真机出现时，先整理人工操作和日志采集步骤，确认团队能运行配套脚本。"
-  },
-  "skills/engineering/domain-modeling/SKILL.md": {
-    "stage": "design",
-    "grade": "参考",
-    "reason": "领域词汇与 ADR 已纳入架构包，避免每次讨论都改文档。",
-    "tradeoff": "“客户”在结算里可能指付款人，在物流里却指收货人。建立术语表能让这种歧义显形，但临时讨论中的每个叫法都立即落盘，会让文档很快混入未确认的约定。",
-    "advice": "先在讨论中明确两个角色。等同一歧义多次影响接口或数据模型，再用架构包中的领域指南记录术语和决策。"
-  },
-  "skills/engineering/grill-with-docs/SKILL.md": {
-    "stage": "design",
-    "grade": "别名",
-    "reason": "原入口依次加载 grilling 和 domain-modeling。需记录术语时，显式选择访谈并参阅架构包领域指南。",
-    "tradeoff": "它把追问和更新领域文档绑在同一次流程里。探索方案时，术语往往一轮就会被推翻。保留独立的 grilling，能把“问清楚”和“决定长期写下什么”分开。",
-    "advice": "需要留下记录时，先完成访谈，再把稳定术语纳入词汇表，把影响后续设计的选择写成决策记录。"
+    "advice": "先保留故障现场。能稳定复现后用 tdd 补回归，验收时说明实际环境。"
   },
   "skills/engineering/implement-spec/SKILL.md": {
     "stage": "implementation",
@@ -62,26 +45,22 @@
     "tradeoff": "它能让审查者快速找到动机和验证证据，但发挥作用的时间集中在提交 PR 的最后一步。团队已有模板时，另一套正文结构反而需要人工合并，复用模板还涉及来源核对。",
     "advice": "先在仓库模板中写明改动目的、验证结果和风险。若审查者经常反复追问同类信息，再评估这套写法。"
   },
-  "skills/engineering/prototype/SKILL.md": {
-    "stage": "design",
-    "grade": "优先",
-    "reason": "用一次性逻辑或 UI 原型解决可实验的分歧，弥补讨论无法给证据的空白。需保留两套模板并拆出临时分支提交权限。",
-    "tradeoff": "两种冲突解决界面哪种更容易理解，单靠访谈通常很难决定。做两个可丢弃的小样让人实际操作，能在接入真实后端前淘汰一个方案，这是现有需求技能缺少的证据。",
-    "advice": "先明确实验要回答的问题和淘汰条件。保留逻辑、界面两种模板，在隔离目录中试做，确认分支和提交安排后再推广。"
-  },
-  "skills/engineering/research/SKILL.md": {
-    "stage": "design",
-    "grade": "候选",
-    "reason": "一手资料逐条引证，适合技术调研。原流程需要后台 Agent 和笔记落盘。",
-    "tradeoff": "遇到“某个版本到底支持什么”时，保存带出处的一手资料能避免团队反复查证。一次简单的 API 查询却很少需要后台研究和一份长期维护的笔记。",
-    "advice": "涉及选型、兼容性或版本迁移时值得用。先约定资料版本、引用方式和笔记位置，单个参数直接查对应版本文档即可。"
-  },
   "skills/engineering/setup-matt-pocock-skills/SKILL.md": {
     "stage": "shared",
-    "grade": "参考",
-    "reason": "三类跟踪器、标签及领域约定随规格与工单提供，避免自动改规则。",
-    "tradeoff": "跟踪器和标签统一后，后续写工单更省事。但已有项目通常已经约定了标签和文档目录，运行初始化很容易引入第二套同义规则。",
-    "advice": "使用 to-spec 或 to-tickets 前先读随包的配置说明。新项目确需统一约定时，一次性核对并采用所需部分。"
+    "grade": "暂缓",
+    "reason": "项目自行决定跟踪器、标签和文档布局。",
+    "tradeoff": "自动选择工单平台和领域目录会干扰现有项目约定。保留上游配置供维护者追溯。",
+    "advice": "先读项目已有记录，按项目规则选择位置。"
+  },
+  "skills/engineering/to-spec/SKILL.md": {
+    "stage": "implementation",
+    "grade": "融合",
+    "reason": "方法已纳入 to-tickets。把讨论中已确定的需求整理成用户故事、行为规则和测试方案。",
+    "tradeoff": "一段讨论常常只记住了正常流程，失败时显示什么、哪些需求明确不做，很容易在实现时丢失。把用户故事、例外和测试放在同一份规格里，隔几天再接手也能据此判断有没有做偏。",
+    "advice": "按任务使用 to-tickets。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "to-tickets"
+    ]
   },
   "skills/engineering/triage/SKILL.md": {
     "stage": "design",
@@ -92,10 +71,13 @@
   },
   "skills/engineering/wayfinder/SKILL.md": {
     "stage": "design",
-    "grade": "暂缓",
-    "reason": "超长项目的决策地图需要长期维护工单状态，个人小项目负担大。",
+    "grade": "融合",
+    "reason": "把跨会话决策的依赖与失效复核融入 grill-with-docs。",
     "tradeoff": "大项目里，某个架构决定可能阻塞几周后的工作。把决定单独建票能让接手者追到原因，但短任务里维护决策票和执行票两套状态的成本很高。",
-    "advice": "当多次交接都要重新解释同一组选项时再采用。仅跨一次会话，用 handoff 写明待决事项即可。"
+    "advice": "前提变化时，只重新核实依赖该前提的决定。无需创建远程工单。",
+    "usedBy": [
+      "grill-with-docs"
+    ]
   },
   "skills/engineering/wizard/SKILL.md": {
     "stage": "implementation",
@@ -133,11 +115,14 @@
     "advice": "当不同页面重复解释同一个概念且版本开始不一致时，再按这套结构为每条事实指定唯一出处。"
   },
   "skills/in-progress/setup-ts-deep-modules/SKILL.md": {
-    "stage": "implementation",
-    "grade": "暂缓",
-    "reason": "通过 dependency-cruiser 约束 TypeScript 模块，限定工具链。",
+    "stage": "review",
+    "grade": "融合",
+    "reason": "只提取用已知违规和合法对照反向验证门禁的方法。",
     "tradeoff": "禁止跨包直接导入内部文件能保护模块边界。真正的成本在于先梳理现有依赖、确定公开入口，并在构建流程里长期维护 dependency-cruiser 规则。",
-    "advice": "TypeScript 项目已确定包边界且频繁出现越界导入时，先选一个包试验规则，检查误报再扩大范围。"
+    "advice": "按任务使用 verification-kit。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "verification-kit"
+    ]
   },
   "skills/in-progress/software-factory/SKILL.md": {
     "stage": "design",
@@ -202,13 +187,6 @@
     "tradeoff": "Matt 版面向长期学习，会围绕练习和进度持续安排任务。它擅长帮人逐步掌握概念，但一次代码讲解通常用不到持续保存的学习记录。",
     "advice": "准备系统学习一门技术时，在独立学习目录中使用。若只想理解刚才的回答，先试 bro，追踪代码路径则参考 Poteto 的 how。"
   },
-  "skills/productivity/to-questionnaire/SKILL.md": {
-    "stage": "design",
-    "grade": "候选",
-    "reason": "将决策缺口交给他人异步填写，适合跨团队澄清。个人场景直接访谈更短。",
-    "tradeoff": "有些决定只能由不在场的业务方回答，例如退款期限由谁批准。把待决问题整理成可转发的问卷能减少来回转述，但失去即时追问后，含糊的答案可能还要再等一轮。",
-    "advice": "负责人跨团队或跨时区时值得用。写清每个选项的后果和截止时间，能当场决定的问题直接用 grilling。"
-  },
   "skills/productivity/wait-what/SKILL.md": {
     "stage": "implementation",
     "grade": "暂缓",
@@ -218,10 +196,13 @@
   },
   "skills/productivity/writing-for-agents/SKILL.md": {
     "stage": "review",
-    "grade": "参考",
-    "reason": "复盘用其指针、完成条件和精简方法，附技能机制指南。",
+    "grade": "融合",
+    "reason": "方法已纳入 retro。复盘用其指针、完成条件和精简方法。",
     "tradeoff": "把长背景改成指向权威文件的链接，并写清完成条件，能直接改善复盘后的操作指南。这些写法在修改文档时最有用，已经随 retro 提供，单独安装会重复维护。",
-    "advice": "当接手者按文档执行仍不知道何时结束时，先参考这份指南补上一条可观察的完成条件。"
+    "advice": "按任务使用 retro。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "retro"
+    ]
   },
   "pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md": {
     "stage": "implementation",
@@ -244,20 +225,6 @@
     "tradeoff": "同一故障可能被多人在不同线程报告，查重并回到原线程答复能减少重复处理。但它需要了解频道约定和工单权限，个人项目很少有这条完整链路。",
     "advice": "Slack 已成为统一报障入口时，再用历史案例验证合并和分流规则。偶发反馈先手动核实复现条件。"
   },
-  "pstack/skills/architect/SKILL.md": {
-    "stage": "design",
-    "grade": "暂缓",
-    "reason": "先设计两组接口再选方案，架构包已含设计两次方法。",
-    "tradeoff": "从零设计模块时，并排画两套类型和接口能揭示取舍。这里的架构包已经提供比较候选接口的方法，完整的 architect 还会在实现期间持续参与设计，增加每轮沟通成本。",
-    "advice": "已有代码难维护时先用 improve-codebase-architecture。全新模块有多个团队依赖、必须先定接口时，再考虑完整流程。"
-  },
-  "pstack/skills/arena/SKILL.md": {
-    "stage": "implementation",
-    "grade": "暂缓",
-    "reason": "多模型平行竞争与交叉评判依赖特定调度和模型配置。",
-    "tradeoff": "让多个模型独立提出方案，能暴露单一解法忽略的假设。但合并不同方案的优点需要重新验证，候选越多，成本和相互矛盾的机会也越多。",
-    "advice": "在高风险、可用同一组测试比较结果的任务上再启用。先定好评分依据、模型预算和最终负责选择的人。"
-  },
   "pstack/skills/automate-me/SKILL.md": {
     "stage": "shared",
     "grade": "暂缓",
@@ -265,47 +232,52 @@
     "tradeoff": "它能把长期偏好提炼成个人工作方式，但从历史任务推断很容易把某个项目的临时例外当成通用习惯。处理工作记录也会扩大需要访问的数据范围。",
     "advice": "优先手写几条已确认的个人偏好。确需从历史提取时，先限定资料范围，逐条审阅后只保存在个人环境。"
   },
-  "pstack/skills/benchmark-checklist/SKILL.md": {
-    "stage": "review",
-    "grade": "候选",
-    "reason": "逐项验证性能数字、瓶颈、误差和实际工作量。需有可重复基准和观测条件。",
-    "tradeoff": "“快了三倍”可能只是第二次命中了缓存，甚至少处理了一半数据。它会追问实际完成的工作量、误差和瓶颈，补足功能测试无法回答的性能问题。",
-    "advice": "准备公布数字或据此选架构时值得用。先固定输入、机器和预热条件，重复运行并记录波动，再判断差异是否有意义。"
-  },
-  "pstack/skills/blast-radius/SKILL.md": {
-    "stage": "review",
-    "grade": "优先",
-    "reason": "沿隐性依赖追查改动影响，运行代码证明最关键的安全假设。大改动另依赖 arena，输出引用 unslop。",
-    "tradeoff": "改一处枚举，前端调用可能完全正常，夜间报表却仍只认旧值。它要求追到差异之外的消费者，并实际运行最关键的那条路径，能发现普通局部测试遗漏的风险。",
-    "advice": "共享协议、数据格式或权限变化时优先考虑。先确认能运行下游检查，大改动还要评估多模型审查和报告整理的依赖。"
-  },
   "pstack/skills/create-formal-verification-skill/SKILL.md": {
-    "stage": "implementation",
-    "grade": "暂缓",
-    "reason": "为并发等关键行为建立形式化验证，需专业建模工具。",
+    "stage": "review",
+    "grade": "融合",
+    "reason": "只提取关键规则、反例和模型时效的核对方法，不默认建设证明工具链。",
     "tradeoff": "并发退款可能只在极少数执行顺序下重复入账。形式化验证能系统地检查状态组合，但如果模型遗漏了重试或超时，即使证明通过也未必覆盖线上风险。",
-    "advice": "关键逻辑能写成明确约束、且有人维护模型与代码的对应关系时再采用。普通业务路径先用真实操作和回归测试。"
+    "advice": "按任务使用 check-edge-cases。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "check-edge-cases"
+    ]
+  },
+  "pstack/skills/create-verification-skill/SKILL.md": {
+    "stage": "review",
+    "grade": "融合",
+    "reason": "方法已纳入 verification-kit。从真实应用中找出启动、操作和检查方法。",
+    "tradeoff": "测试通过后，接手的人仍可能不知道用哪个账号、从哪里进页面、保存后去哪里查结果。把亲自走通的路径留下，下一次改动就能复用同一组检查，尤其能发现多个模块接起来才出现的问题。",
+    "advice": "按任务使用 verification-kit。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "verification-kit"
+    ]
   },
   "pstack/skills/figure-it-out/SKILL.md": {
     "stage": "implementation",
     "grade": "暂缓",
     "reason": "为复杂任务自行设计长流程，增加编排和上下文。",
     "tradeoff": "复杂迁移横跨多个团队时，临时设计一套可审计流程有价值。已有明确起点和验收方式的小任务再走一轮流程设计，容易把时间花在写计划和同步进度上。",
-    "advice": "先看 to-spec 和 to-tickets 能否表达工作。仍有跨阶段验收、暂停恢复或无人值守的需求时，再定制完整流程。"
+    "advice": "先看 to-tickets 的随包规格与拆单方法 能否表达工作。仍有跨阶段验收、暂停恢复或无人值守的需求时，再定制完整流程。"
   },
   "pstack/skills/how/SKILL.md": {
     "stage": "implementation",
-    "grade": "候选",
-    "reason": "面向接手者解释代码运行路径及归属，依赖只读子 Agent。",
+    "grade": "融合",
+    "reason": "方法已纳入 teach。面向接手者解释代码运行路径及归属。",
     "tradeoff": "接手陌生代码时，能说清请求经过哪些模块、谁负责写入，比只给文件列表更方便动手。它补上了 bro 无法提供的代码追踪，但原流程需要额外的只读调查能力。",
-    "advice": "新成员接手或跨模块改动前值得用。先选一条真实请求，要求每一步都能定位到代码，简单调用直接跟随定义即可。"
+    "advice": "按任务使用 teach。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "teach"
+    ]
   },
   "pstack/skills/interrogate/SKILL.md": {
     "stage": "review",
-    "grade": "暂缓",
-    "reason": "多模型对抗审查需 arena 和可执行证据，比双线审查更重。",
+    "grade": "融合",
+    "reason": "在 code-review 中保留反向质疑与独立重放，不强制使用多模型。",
     "tradeoff": "主动寻找反例能拆穿“看起来合理”的假设，尤其适合故障代价很高的改动。多个模型相互质疑也会产生相互冲突的意见，需要可执行证据才能裁决。",
-    "advice": "先做规格和规范审查。仍有关键争议且具备独立模型、运行预算和复现实验时，再进行对抗审查。"
+    "advice": "按任务使用 code-review。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "code-review"
+    ]
   },
   "pstack/skills/ketchup-video/SKILL.md": {
     "stage": "review",
@@ -314,26 +286,25 @@
     "tradeoff": "一段带字幕的进展视频适合异步演示，但生成和更新都比文字慢。接手者想复制命令或定位某个待决问题时，还得在时间轴里重新找。",
     "advice": "需要给多人演示长过程且素材已获准使用时再制作。日常进展用几行文字列出改动、证据和待确认项。"
   },
-  "pstack/skills/ketchup/SKILL.md": {
-    "stage": "implementation",
-    "grade": "暂缓",
-    "reason": "图文追赶会话进度，和 handoff、bro 部分重合。",
-    "tradeoff": "它回答的是“我离开后发生了什么”，尤其擅长列出等人拍板的事项。个人会话里，短解释已有 bro，完整交接已有 handoff，再加一层进度摘要的收益有限。",
-    "advice": "长时间离开后只想快速恢复进度时可参考它。要让新会话继续执行，则用 handoff 保存证据位置和下一步。"
-  },
   "pstack/skills/maintain-formal-verification-skill/SKILL.md": {
     "stage": "review",
-    "grade": "暂缓",
-    "reason": "维护已有形式证明，先决条件是项目已具备证明体系。",
+    "grade": "融合",
+    "reason": "只提取关键规则、反例和模型时效的核对方法，不默认建设证明工具链。",
     "tradeoff": "已验证的逻辑一旦改动，旧证明可能只对上一版代码成立。它能追到哪些提交触及了验证范围，但前提是项目已经明确哪些模型和证明对应哪些实现。",
-    "advice": "已有证明体系的项目，应在相关代码变更后复核模型和检查结果。还没有模型时，先找出值得形式化验证的关键约束。"
+    "advice": "按任务使用 check-edge-cases。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "check-edge-cases"
+    ]
   },
   "pstack/skills/maintain-verification-skill/SKILL.md": {
     "stage": "review",
-    "grade": "优先",
-    "reason": "对现有验证地图逐项读源码并串行实测，区分文档漂移与产品缺陷。依赖项目验证入口及运行环境，开 PR 另需授权。",
+    "grade": "融合",
+    "reason": "由 verification-kit 按任务增量维护，手动时可全面复核。",
     "tradeoff": "按钮改名后旧脚本点不到它，和按钮仍在但保存失败，需要完全不同的处理。这个技能能对照源码和真实操作区分两者，补足 create-verification-skill 写完步骤后的维护工作。",
-    "advice": "先让一条验证路径稳定运行并留下基线。页面、权限或导航经常变动时再定期核查，分开记录文档修正和产品缺陷。"
+    "advice": "按任务使用 verification-kit。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "verification-kit"
+    ]
   },
   "pstack/skills/make-bot-ui/SKILL.md": {
     "stage": "design",
@@ -357,11 +328,16 @@
     "advice": "在本仓库先用地图选场景，再查选型记录。准备安装完整 pstack 时，回到上游指南核对设置和调用方式。"
   },
   "pstack/skills/poteto-mode/SKILL.md": {
-    "stage": "shared",
-    "grade": "参考",
-    "reason": "仅收录 no-prose 需要的 eval 手册，完整模式会路由多条工作流。",
-    "tradeoff": "整套模式会同时影响任务分配、验证方式和回复风格。no-prose 只需要其中用于对照评估的说明，单独保留这部分就能验证规则变更，也能避免影响其他任务。",
-    "advice": "评估删除一条说明是否安全时，打开 no-prose 的随包评估资料。希望全局采用作者工作方式时，再单独审阅完整模式。"
+    "stage": "implementation",
+    "grade": "融合",
+    "reason": "提取安全暂停、恢复会话、盲评与视觉一致性四份手册中的方法。",
+    "tradeoff": "整套模式会改变日常回复和工具调度。交接需要划清未完成的边界，实验要隔离条件，视觉对照需要可信基准，这些约束只留在对应任务里。",
+    "advice": "按任务使用 handoff、no-prose、verify。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "handoff",
+      "no-prose",
+      "verify"
+    ]
   },
   "pstack/skills/principle-attack-the-premise/SKILL.md": {
     "stage": "implementation",
@@ -371,11 +347,14 @@
     "advice": "第三次修改前，先写下前两次共有的假设。直接检查请求命中的缓存实例，验证假设后再决定改哪里。"
   },
   "pstack/skills/principle-boundary-discipline/SKILL.md": {
-    "stage": "implementation",
-    "grade": "原则",
-    "reason": "入口集中校验，取决于项目边界和框架。",
+    "stage": "design",
+    "grade": "融合",
+    "reason": "方法已纳入 architect。入口集中校验。",
     "tradeoff": "每一层都重复校验同一份输入，容易出现一个入口允许空值、另一个拒绝的矛盾。集中处理有利于统一错误，但项目必须先界定哪些数据可以信任。",
-    "advice": "画出请求、配置和外部响应进入系统的位置。确认每个入口都经过校验后，再清理内部重复判断。"
+    "advice": "按任务使用 architect。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "architect"
+    ]
   },
   "pstack/skills/principle-build-the-lever/SKILL.md": {
     "stage": "shared",
@@ -386,31 +365,46 @@
   },
   "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": {
     "stage": "review",
-    "grade": "参考",
-    "reason": "将重复教训落实为结构，已收进 no-prose。",
+    "grade": "融合",
+    "reason": "方法已纳入 correct、no-prose。将重复教训落实为结构。",
     "tradeoff": "把“别忘了登记新页面”变成构建时自动核对路由，比在多个说明文件重复提醒可靠。这个判断正是 no-prose 审查规则时需要的依据，随文阅读就能用上。",
-    "advice": "发现同一提醒第二次出现时，先用 correct 找到错误入口，再查 no-prose 随包资料选择检查方式。"
+    "advice": "按任务使用 correct、no-prose。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "correct",
+      "no-prose"
+    ]
   },
   "pstack/skills/principle-exhaust-the-design-space/SKILL.md": {
     "stage": "design",
-    "grade": "原则",
-    "reason": "并排试做多套方案，适合原型场景但成本较高。",
+    "grade": "融合",
+    "reason": "方法已纳入 prototype。并排试做多套方案。",
     "tradeoff": "第一次设计拖拽排序时，单看一个样稿很难发现键盘操作也能更快。多套原型能揭示选择空间，但为成熟控件重复试做的价值很低。",
-    "advice": "没有现成范例、且选错后改造代价高时，选两三个差异明显的方案，让人完成相同任务再比较。"
+    "advice": "按任务使用 prototype。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "prototype"
+    ]
   },
   "pstack/skills/principle-experience-first/SKILL.md": {
     "stage": "design",
-    "grade": "原则",
-    "reason": "从用户体验反推实现优先级，需产品判断。",
+    "grade": "融合",
+    "reason": "方法已纳入 prototype。从用户体验反推实现优先级。",
     "tradeoff": "实现最方便的批量上传可能只返回一句“失败”，用户却得逐个猜哪份文件出了问题。这个原则能提醒人看恢复成本，最终优先级仍要结合实际用户判断。",
-    "advice": "评审时模拟一次失败，记录用户还需几步才能继续。用结果决定先补逐项提示还是增加新功能。"
+    "advice": "按任务使用 prototype。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "prototype"
+    ]
   },
   "pstack/skills/principle-explain-the-number/SKILL.md": {
     "stage": "review",
-    "grade": "原则",
-    "reason": "解释量化指标的来源，适合并入性能检查阅读。",
+    "grade": "融合",
+    "reason": "方法已纳入 verify、verification-kit、benchmark-checklist。解释量化指标的来源。",
     "tradeoff": "平均延迟降低可能同时掩盖少数请求明显变慢。数字只有连同样本、统计口径和运行条件一起出现才有解释力，最适合放进报告审查步骤。",
-    "advice": "报告“降低 30%”时附上原值、样本量、统计方法和变化原因。原因还没验证就明确标成假设。"
+    "advice": "按任务使用 verify、verification-kit、benchmark-checklist。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "verify",
+      "verification-kit",
+      "benchmark-checklist"
+    ]
   },
   "pstack/skills/principle-fix-root-causes/SKILL.md": {
     "stage": "implementation",
@@ -421,10 +415,13 @@
   },
   "pstack/skills/principle-foundational-thinking/SKILL.md": {
     "stage": "design",
-    "grade": "原则",
-    "reason": "先确定核心数据结构，适合作为设计检查项。",
+    "grade": "融合",
+    "reason": "方法已纳入 architect。先确定核心数据结构。",
     "tradeoff": "订单如果只能表示“成功或失败”，后续每加一个处理中状态都要改很多条件。先把关键状态和共享数据想清楚，能减少后续连锁修改，适合作为设计检查项。",
-    "advice": "写业务逻辑前，用一条正常路径和一条异常路径走一遍数据结构。发现某个状态无法表达时先改模型。"
+    "advice": "按任务使用 architect。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "architect"
+    ]
   },
   "pstack/skills/principle-guard-the-context-window/SKILL.md": {
     "stage": "shared",
@@ -456,17 +453,23 @@
   },
   "pstack/skills/principle-minimize-reader-load/SKILL.md": {
     "stage": "review",
-    "grade": "原则",
-    "reason": "减少阅读跳转，架构审查已关注局部性。",
+    "grade": "融合",
+    "reason": "方法已纳入 improve-codebase-architecture。减少阅读跳转。",
     "tradeoff": "为了回答“谁能退款”却要翻五个文件、记住三个隐式开关，说明阅读成本过高。这和现有架构审查关注的规则分散问题相通，适合直接作为判断依据。",
-    "advice": "请接手者从退款入口追到最终判断，记录每次跳转的原因。优先合并只转发参数、没有独立职责的层。"
+    "advice": "按任务使用 improve-codebase-architecture。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "improve-codebase-architecture"
+    ]
   },
   "pstack/skills/principle-model-the-domain/SKILL.md": {
     "stage": "design",
-    "grade": "原则",
-    "reason": "用结构表达领域状态，与领域建模资料互补。",
+    "grade": "融合",
+    "reason": "方法已纳入 domain-modeling。用结构表达领域状态。",
     "tradeoff": "用多个布尔值表达订单状态时，可能出现“已取消且正在发货”的组合。领域建模能把合法状态写清楚，但需要懂业务的人先确认哪些组合真的不允许。",
-    "advice": "先列出典型订单和异常订单，再用状态表检验转换规则。术语含义不一致时，先查随包领域建模资料。"
+    "advice": "按任务使用 domain-modeling。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "domain-modeling"
+    ]
   },
   "pstack/skills/principle-never-block-on-the-human/SKILL.md": {
     "stage": "shared",
@@ -483,11 +486,14 @@
     "advice": "在隔离分支上先写清最终要删除的接口和验收检查。需要分批上线时，额外明确每一批的兼容与回滚条件。"
   },
   "pstack/skills/principle-prove-it-works/SKILL.md": {
-    "stage": "implementation",
-    "grade": "原则",
-    "reason": "用真实产物验证，项目验证技能已覆盖主要行为。",
+    "stage": "review",
+    "grade": "融合",
+    "reason": "方法已纳入 verify。用真实产物验证。",
     "tradeoff": "构建成功只说明产物生成了，用户下载到的文件仍可能打不开。现有项目验证技能已把真实操作纳入流程，这条原则更适合作为交付前的最后一问。",
-    "advice": "交付导出功能时实际下载并打开文件，核对行数、编码和关键字段。没有运行条件就具体说明哪一步尚未验证。"
+    "advice": "按任务使用 verify。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "verify"
+    ]
   },
   "pstack/skills/principle-redesign-from-first-principles/SKILL.md": {
     "stage": "review",
@@ -497,11 +503,14 @@
     "advice": "在架构评审里对照理想接口与当前实现，找出最先能迁移的调用方，再用旧行为测试守住边界。"
   },
   "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": {
-    "stage": "implementation",
-    "grade": "原则",
-    "reason": "并发写入先隔离共享状态，多执行者场景才需要。",
+    "stage": "design",
+    "grade": "融合",
+    "reason": "方法已纳入 architect。并发写入先隔离共享状态。",
     "tradeoff": "两个并行任务写同一份临时文件，先后加锁仍然让它们互相等待。分开输出目录通常更简单，只有最终写入同一个结果时才需要协调。",
-    "advice": "并行构建偶发覆盖时，先按任务分配目录和缓存键。必须共享的最终产物指定一个合并者，并检查结果完整性。"
+    "advice": "按任务使用 architect。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "architect"
+    ]
   },
   "pstack/skills/principle-sequence-verifiable-units/SKILL.md": {
     "stage": "design",
@@ -519,10 +528,13 @@
   },
   "pstack/skills/principle-test-behavior-not-implementation/SKILL.md": {
     "stage": "implementation",
-    "grade": "原则",
-    "reason": "验证用户可观察行为，核心 TDD 已包含。",
+    "grade": "融合",
+    "reason": "方法已纳入 tdd。验证用户可观察行为。",
     "tradeoff": "测试若只断言某个内部函数恰好调用两次，换一种实现就会失败，即使用户拿到的结果完全相同。核心 tdd 已经在每轮测试中采用这条判断。",
-    "advice": "重构时先问“用户能观察到什么变化”。例如重试支付后检查只有一笔扣款，同时核对订单最终状态。"
+    "advice": "按任务使用 tdd。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "tdd"
+    ]
   },
   "pstack/skills/principle-type-system-discipline/SKILL.md": {
     "stage": "review",
@@ -540,24 +552,30 @@
   },
   "pstack/skills/reflect/SKILL.md": {
     "stage": "review",
-    "grade": "暂缓",
-    "reason": "从对话提取经验并改技能，与单向更新纪律不符。",
-    "tradeoff": "从一次纠正中提炼长期经验很有用，但当场改写共享技能，可能把某个项目的临时约束带给所有使用者，也会让上游译文偏离原件。",
-    "advice": "先用 retro 记录问题和建议。等多个案例证明规则通用后，再单独审阅变更和回归样例。"
+    "grade": "融合",
+    "reason": "在 retro 中筛选长期有效的经验，默认只给出提案。",
+    "tradeoff": "一次反馈可能仅针对当前任务。先检查已有说明和加载情况，再判断是否值得调整，避免根据单次对话重写长期规则。",
+    "advice": "按任务使用 retro。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "retro"
+    ]
   },
   "pstack/skills/setup-pstack/SKILL.md": {
     "stage": "shared",
     "grade": "暂缓",
     "reason": "写入 pstack 专属模型规则，不做客户端配置。",
     "tradeoff": "按任务角色分配模型和推理预算适合完整的 pstack 环境。本仓库允许用户独立选择方法，写入常驻模型规则会影响与这些技能无关的任务。",
-    "advice": "需要运行完整 pstack 时，在对应环境单独核对模型可用性、费用和覆盖范围。使用这 14 项技能无需先做这项设置。"
+    "advice": "需要运行完整 pstack 时，在对应环境单独核对模型可用性、费用和覆盖范围。使用这 27 项技能无需先做这项设置。"
   },
   "pstack/skills/show-me-your-work/SKILL.md": {
-    "stage": "review",
-    "grade": "暂缓",
-    "reason": "维护决策轨迹和转录审计，涉及个人记录。",
+    "stage": "implementation",
+    "grade": "融合",
+    "reason": "交接时保留关键决定和证据，不要求持续记录会话。",
     "tradeoff": "长时间无人值守的任务需要说明每个决定基于什么证据，便于事后追溯。逐项记账也会留下命令、文件位置和工作细节，普通小改动很少需要这么细的记录。",
-    "advice": "确有审计要求时，先约定保留字段、存储位置和清理周期。普通交接用 handoff 留下关键决定与验证结果即可。"
+    "advice": "按任务使用 handoff。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "handoff"
+    ]
   },
   "pstack/skills/statechart/SKILL.md": {
     "stage": "design",
@@ -575,17 +593,13 @@
   },
   "pstack/skills/tdd/SKILL.md": {
     "stage": "implementation",
-    "grade": "暂缓",
-    "reason": "两个仓库都有 tdd，本仓库只收录 Matt 版。",
-    "tradeoff": "Poteto 版适合已有测试基础、只需补一条回归测试的修复。这里选择 Matt 版作为统一入口，因为它还能从一个尚未实现的公开行为开始，按小步测试逐渐设计接口。保留两个同名命令会让调用含义不清。",
-    "advice": "修一个已有稳定复现的缺陷时，可以借用它的判断，先找最容易稳定复现问题的测试入口，再用已选的 tdd 完成修复。"
-  },
-  "pstack/skills/teach/SKILL.md": {
-    "stage": "shared",
-    "grade": "暂缓",
-    "reason": "综合 how 和 why 自动教学，依赖多个入口。",
-    "tradeoff": "Poteto 版会把代码如何运行和当初为什么这样设计合在一起讲，适合给接手者做深入讲解。它需要同时追踪当前实现和历史依据，成本高于一次简单答疑，也不同于 Matt 版的长期练习。",
-    "advice": "接手遗留模块时可先单独追一条调用链，再查关键提交。只需把刚才的技术回答说清楚时，用 bro 即可。"
+    "grade": "融合",
+    "reason": "低成本缺陷复现与 Matt 的行为驱动步骤共同纳入 tdd。",
+    "tradeoff": "修复已有缺陷时应优先使用项目现成测试入口。新能力还需要从可观察行为设计接口，两套方法共用一个名称，按实际工作区选择。",
+    "advice": "按任务使用 tdd。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "tdd"
+    ]
   },
   "pstack/skills/technical-writing/SKILL.md": {
     "stage": "shared",
@@ -609,10 +623,13 @@
     "advice": "准备对外发布的文章可单独用它精简措辞。想减少项目里反复提醒 AI 的规则时，优先用 no-prose。"
   },
   "pstack/skills/why/SKILL.md": {
-    "stage": "review",
-    "grade": "候选",
-    "reason": "从提交和讨论还原决策，区分作者说法和推断。历史缺失时须注明证据边界。",
+    "stage": "implementation",
+    "grade": "融合",
+    "reason": "方法已纳入 teach。从提交和讨论还原决策。",
     "tradeoff": "读代码能看到“超时设成三秒”，却看不出这个值来自用户实验、历史事故还是临时猜测。追到原始提交和讨论能避免重蹈覆辙，但记录缺失时很难得出可靠结论。",
-    "advice": "准备修改老规则前值得查一次。把作者明确说过的话、当前代码能证明的事实和自己的推测分开，找不到依据就标明未知。"
+    "advice": "按任务使用 teach。具体调用时机和授权边界见对应的本地入口。",
+    "usedBy": [
+      "teach"
+    ]
   }
 }

@@ -7,10 +7,20 @@ from collections import Counter
 import yaml
 from markdown_it import MarkdownIt
 
-from common import ROOT, STAGES, catalog, lockfile, read, verify_review, verify_source
+from common import (
+    CONDITIONAL,
+    verify_policy,
+    ROOT,
+    STAGES,
+    catalog,
+    lockfile,
+    read,
+    verify_review,
+    verify_source,
+)
 
 CORE = set(
-    "in-your-own-words grilling reframe sharpen to-spec to-tickets create-verification-skill tdd handoff bro correct retro no-prose improve-codebase-architecture".split()
+    "in-your-own-words reframe sharpen grilling grill-with-docs to-questionnaire research prototype architect domain-modeling to-tickets arena tdd verify verification-kit check-edge-cases code-review blast-radius benchmark-checklist improve-codebase-architecture teach bro handoff ketchup retro correct no-prose".split()
 )
 
 
@@ -36,13 +46,22 @@ def validate():
     reviews = read("catalog/selection.json")
     entries = catalog()
     require(set(entries) == CORE, "核心清单偏差")
+    regrouped = {
+        name
+        for name, item in entries.items()
+        if Path(item["demoRef"]).parent.name != name
+    }
     require(
-        sum(len(v["inventory"]) for v in lock.values()) == len(entries) + len(reviews),
+        regrouped == {"verify", "verification-kit", "check-edge-cases"}, "重组入口偏差"
+    )
+    require(
+        sum(len(v["inventory"]) for v in lock.values())
+        == len(entries) - len(regrouped) + len(reviews),
         "上游清单不完整",
     )
     require(
         Counter(s["stage"] for s in entries.values())
-        == {"design": 6, "implementation": 4, "review": 4},
+        == {"design": 10, "implementation": 7, "review": 10},
         "阶段偏差",
     )
     for key, item in [*entries.items(), *reviews.items()]:
@@ -54,7 +73,8 @@ def validate():
     for path, record in reviews.items():
         require(record.get("stage") in STAGES, f"{path} 缺少有效的选型阶段")
         require(
-            record.get("grade") in {"优先", "候选", "参考", "别名", "原则", "暂缓"}
+            record.get("grade")
+            in {"优先", "候选", "参考", "别名", "原则", "暂缓", "融合"}
             and record.get("reason", "").strip(),
             f"{path} 缺少选型结论或说明",
         )
@@ -80,7 +100,7 @@ def validate():
                 decisions.add(path)
             else:
                 require(
-                    src["files"][path]["translation"][0] == f"skills/{name}/SKILL.md",
+                    f"skills/{name}/SKILL.md" in src["files"][path]["translation"],
                     path,
                 )
         for path, entry in src["files"].items():
@@ -98,45 +118,69 @@ def validate():
                     ),
                     path,
                 )
-            elif not path.endswith(".yaml"):
-                require(targets, f"缺少译文 {path}")
+            else:
                 for local in targets:
                     content = (ROOT / local).read_text(encoding="utf-8")
                     require(
                         re.search("[一-鿿]", content)
-                        and len(content.encode())
-                        > original.stat().st_size
-                        * (0.10 if "section" in entry else 0.32),
+                        and "待翻译" not in content
+                        and "undefined" not in content,
                         local,
-                    )
-                    require(
-                        "待翻译" not in content and "undefined" not in content, local
-                    )
-                    if len(targets) > 1 and entry["skill"] != "grilling":
-                        require(
-                            content == (ROOT / targets[0]).read_text(encoding="utf-8"),
-                            local,
-                        )
-                if entry["skill"] == "grilling":
-                    require(
-                        (ROOT / targets[0])
-                        .read_text(encoding="utf-8")
-                        .split("---\n", 2)[2]
-                        in (ROOT / targets[1]).read_text(encoding="utf-8"),
-                        "访谈副本漂移",
                     )
             expected.update(targets)
     require(originals == set((ROOT / "upstream").rglob("*.orig")), "原件清单不一致")
     require(decisions == set(reviews), "选型记录缺失或过期")
-    for n in entries:
+    for path, record in reviews.items():
+        related = {
+            n
+            for n, item in entries.items()
+            if any(
+                s.split("/", 1)[1] == path
+                or s.split("/", 1)[1].startswith(
+                    path.removesuffix("SKILL.md") + "playbooks/"
+                )
+                for s in item["origins"]
+            )
+        }
+        require(
+            set(record.get("usedBy", [])) == related
+            and bool(related) == (record["grade"] == "融合"),
+            path,
+        )
+    for n, item in entries.items():
         base = packages / n
+        verify_policy(n, item, base)
+        docs = item["documents"]
+        require(
+            set(docs) == {p.relative_to(base).as_posix() for p in base.rglob("*.md")},
+            n + " 参考清单",
+        )
+        require(
+            docs["SKILL.md"]
+            == item["origins"][0]
+            == item["source"] + "/" + item["demoRef"],
+            n + " 主来源",
+        )
+        for rel, origin in [*docs.items(), *(("SKILL.md", a) for a in item["origins"])]:
+            key, path = origin.split("/", 1)
+            require(
+                f"skills/{n}/{rel}" in lock[key]["files"][path]["translation"], origin
+            )
+            lic = ("pstack/" if key == "poteto" else "") + "LICENSE"
+            require(
+                any(
+                    x.startswith(f"skills/{n}/LICENSE")
+                    for x in lock[key]["files"][lic]["translation"]
+                ),
+                n + " 许可",
+            )
         text = (base / "SKILL.md").read_text(encoding="utf-8")
         start, front, body = text.split("---\n", 2)
         meta = yaml.safe_load(front)
         require(
             not start
             and meta["name"] == n
-            and meta["disable-model-invocation"] is True,
+            and meta["disable-model-invocation"] is (n not in CONDITIONAL),
             n,
         )
         require(
@@ -147,7 +191,7 @@ def validate():
             yaml.safe_load(policy.read_text(encoding="utf-8"))["policy"][
                 "allow_implicit_invocation"
             ]
-            is False,
+            is (n in CONDITIONAL),
             n,
         )
         expected.add(policy.relative_to(ROOT).as_posix())
@@ -158,11 +202,30 @@ def validate():
         == {p.relative_to(ROOT).as_posix() for p in packages.rglob("*") if p.is_file()},
         "包清单不符",
     )
+    for n, terms in {
+        "grill-with-docs": ["跨会话", "下游决定", "不自动创建工单"],
+        "verify": ["可信旧基准", "不自行更新基准", "放宽阈值", "实机结论"],
+        "correct": ["两个独立实例", "同一根因"],
+        "retro": ["仅在任务收尾", "不扫历史"],
+        "research": ["仅在用户主动"],
+    }.items():
+        body = (packages / n / "SKILL.md").read_text(encoding="utf-8")
+        require(all(t in body for t in terms), n + " 缺失关键约束")
+    require(
+        len(
+            {
+                (packages / n / "references/measurement.md").read_bytes()
+                for n in ("verify", "verification-kit", "benchmark-checklist")
+            }
+        )
+        == 1,
+        "测量规则副本漂移",
+    )
     for doc in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
         if doc.exists():
             links(doc, ROOT)
     print(
-        f"通过 · {len(entries)} 个手动入口 · {len(originals)} 份英文原件 · {len(decisions)} 项额外评估"
+        f"通过 · {len(entries)} 个入口（{len(CONDITIONAL)} 个条件式自动） · {len(originals)} 份英文原件 · {len(decisions)} 项非独立上游记录"
     )
 
 

@@ -1,17 +1,17 @@
 # skills
 
-14 个独立的中文 AI 工程技能。遇到问题时挑一个手动使用，简单任务可以直接实现和验证。
+27 个独立的中文 AI 工程技能。全部可手动调用，其中 9 个允许在特定条件下自动介入。
 
 [在线工作流地图](https://icho648.github.io/skills/) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
 
-选择场景后，主轴会高亮建议使用的技能。点开彩色卡片，先看如何提问和可能得到的回答，再对照阅读技能原文与译文。每个示例都附有上游用法或案例链接。回复为演示，网站不会运行技能或发送提示词。
+选择场景后，主轴会高亮建议使用的技能。点开彩色卡片，先看如何提问和可能得到的回答，再对照阅读中文工作流与主要上游原文。每个示例都附有上游用法或案例链接。回复为演示，网站不会运行技能或发送提示词。
 
-两侧气泡按主要用途与中间三个阶段对齐，通用工具和原则单列为「跨阶段通用」。搜索会包含折叠项，[选型记录](https://icho648.github.io/skills/#selection)可按阶段和取舍组合筛选。点击卡片或气泡均可查看本仓库的取舍理由和使用建议。核心技能的示例下方直接展示理由，也可以点「取舍理由 ↓」跳转。星标表示优先推荐。手机上点仓库下方的「其余」按钮展开。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
+两侧气泡按主要用途与中间三个阶段对齐，通用工具和原则单列为「跨阶段通用」。搜索会包含折叠项，[选型记录](https://icho648.github.io/skills/#selection)可按阶段和取舍组合筛选。点击卡片或气泡均可查看本仓库的取舍理由和使用建议。核心技能的示例下方直接展示理由，也可以点「取舍理由 ↓」跳转。圆点表示条件式自动调用。手机上点仓库下方的「其余」按钮展开。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
 
 ```mermaid
 flowchart LR
-  A["01 需求设计 · 6<br/>确认目标 · 讨论取舍 · 写规格"] --> B["02 计划实施 · 4<br/>验证 · TDD · 交接"]
-  B --> C["03 复盘审核 · 4<br/>纠错 · 精简规则 · 深化模块"]
+  A["01 需求设计 · 10<br/>确认目标 · 讨论取舍 · 写规格"] --> B["02 计划实施 · 7<br/>验证 · TDD · 交接"]
+  B --> C["03 复盘审核 · 10<br/>纠错 · 精简规则 · 深化模块"]
   B -. 需求偏差 .-> A
   C -. 改进后重验 .-> B
   B -. 验证失败 .-> B
@@ -29,7 +29,7 @@ python3 scripts/install.py --target ~/.agents/skills --dry-run
 python3 scripts/install.py --target ~/.agents/skills
 ```
 
-只装一个或一个阶段，或卸载一个：
+也可只装一个技能或一个阶段，按名称卸载。
 
 ```bash
 python3 scripts/install.py --target ~/.agents/skills --skill grilling
@@ -37,36 +37,43 @@ python3 scripts/install.py --target ~/.agents/skills --stage design
 python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 ```
 
-按需把目标改为 `~/.claude/skills`、`~/.cursor/skills` 或 `~/.qoder/skills`。不要把同一技能重复安装到客户端同时扫描的多个目录。安装器只复制完整目录并记录摘要，不会改全局规则，也可手工复制 `skills/<名称>/`。每包的 `disable-model-invocation: true` 和 `allow_implicit_invocation: false` 分别供识别它们的客户端使用。版本兼容性和手动读取方案见[安装指南](docs/installation.md)。
+按需把目标改为 `~/.claude/skills`、`~/.cursor/skills` 或 `~/.qoder/skills`。不要把同一技能重复安装到客户端同时扫描的多个目录。安装器只复制完整目录并记录摘要，不会改全局规则，也可手工复制 `skills/<名称>/`。安装前用 `--dry-run` 查看每项策略。由旧版升级时，先阅读[旧入口迁移](docs/installation.md)。安装器不会静默删除已合并的两个旧入口。
 
 ## 三个阶段
 
-| 阶段 | 技能 | 用途 | 作者 | 核心思想 |
-|---|---|---|---|---|
-| 需求设计 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | 复述需求，确认目标 | Poteto | 让 AI 先说出它理解的目标，方便你在它动手前纠正误解。 |
-| 需求设计 | [grilling](skills/grilling/SKILL.md) | 分轮追问关键决策 | Matt | 把互相牵制的设计问题分轮问清楚。每个问题都给出建议，等你决定后再往下问。 |
-| 需求设计 | [reframe](skills/reframe/SKILL.md) | 给模糊问题找到准确叫法 | Poteto | 把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。 |
-| 需求设计 | [sharpen](skills/sharpen/SKILL.md) | 把任务写到可以验收 | Poteto | 保留原来的任务范围，补上具体方法、对照实验和验收标准。 |
-| 需求设计 | [to-spec](skills/to-spec/SKILL.md) | 把共识写成规格 | Matt | 把讨论中已确定的需求整理成用户故事、行为规则和测试方案。 |
-| 需求设计 | [to-tickets](skills/to-tickets/SKILL.md) | 拆工单，标出先后顺序 | Matt | 把计划拆成可独立演示的任务，标清每项开始前必须完成的工作。 |
-| 计划实施 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | 写一套可重复的验证步骤 | Poteto | 从真实应用中找出启动、操作和检查方法，写成下次可复用的项目技能。 |
-| 计划实施 | [tdd](skills/tdd/SKILL.md) | 先复现失败，再修复 | Matt | 从用户能观察到的错误出发，先写一条能失败的测试，再做让它通过的最小改动。 |
-| 计划实施 | [handoff](skills/handoff/SKILL.md) | 给下个会话留交接单 | Matt | 提取已确认事实、证据位置和下一步，生成一份可在新会话中接着用的临时文档。 |
-| 计划实施 | [bro](skills/bro/SKILL.md) | 把技术解释说成大白话 | Poteto | 把上一条解释改写得更短、更容易懂，方便直接转述给同事。 |
-| 复盘审核 | [correct](skills/correct/SKILL.md) | 防止同类错误再发生 | Poteto | 找出反复出现的错误，优先改代码结构，让同一种错误更难再犯。 |
-| 复盘审核 | [retro](skills/retro/SKILL.md) | 复盘这次开发为什么卡住 | Matt | 回看一次开发过程，指出哪些工具、文档或自动检查能让下次少走弯路。 |
-| 复盘审核 | [no-prose](skills/no-prose/SKILL.md) | 把文字规则变成自动检查 | Poteto | 找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。 |
-| 复盘审核 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | 找出值得重构的模块 | Matt | 找出散落在多处的业务逻辑，用改造前后对比说明重构的收益。 |
+| 阶段 | 入口 | 用途 | 调用 |
+|---|---|---|---|
+| 需求设计 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | 复述需求，确认目标 | 仅手动 |
+| 需求设计 | [reframe](skills/reframe/SKILL.md) | 给模糊问题找到准确叫法 | 仅手动 |
+| 需求设计 | [sharpen](skills/sharpen/SKILL.md) | 把任务写到可以验收 | 仅手动 |
+| 需求设计 | [grilling](skills/grilling/SKILL.md) | 分轮追问关键决策 | 仅手动 |
+| 需求设计 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | 追问并记录设计决定 | 仅手动 |
+| 需求设计 | [to-questionnaire](skills/to-questionnaire/SKILL.md) | 整理一份可转发的问卷 | 仅手动 |
+| 需求设计 | [research](skills/research/SKILL.md) | 带着出处调查技术问题 | 仅手动 |
+| 需求设计 | [prototype](skills/prototype/SKILL.md) | 用原型比较交互方案 | 仅手动 |
+| 需求设计 | [architect](skills/architect/SKILL.md) | 比较模块边界和接口 | 仅手动 |
+| 需求设计 | [domain-modeling](skills/domain-modeling/SKILL.md) | 核对术语和业务状态 | 条件式自动 · 业务术语或状态规则可能冲突时只读核对 |
+| 计划实施 | [to-tickets](skills/to-tickets/SKILL.md) | 拆工单，标出先后顺序 | 仅手动 |
+| 计划实施 | [arena](skills/arena/SKILL.md) | 独立比较多套候选方案 | 仅手动 |
+| 计划实施 | [tdd](skills/tdd/SKILL.md) | 测试先行，保护行为 | 条件式自动 · 授权开发且行为可测时，按成本小步回归 |
+| 计划实施 | [teach](skills/teach/SKILL.md) | 带我读懂这个模块 | 条件式自动 · 明确以学习为最终目标时只读讲解 |
+| 计划实施 | [bro](skills/bro/SKILL.md) | 把技术解释说成大白话 | 仅手动 |
+| 计划实施 | [handoff](skills/handoff/SKILL.md) | 给下个会话留交接单 | 仅手动 |
+| 计划实施 | [ketchup](skills/ketchup/SKILL.md) | 快速了解进度和待决事项 | 仅手动 |
+| 复盘审核 | [verify](skills/verify/SKILL.md) | 验收这次改动 | 条件式自动 · 授权开发收尾，按风险补低成本检查 |
+| 复盘审核 | [verification-kit](skills/verification-kit/SKILL.md) | 创建或维护模块验证流程 | 条件式自动 · 仅由本轮 verify 交接具体验证缺口 |
+| 复盘审核 | [check-edge-cases](skills/check-edge-cases/SKILL.md) | 用最短反例检验业务规则 | 仅手动 |
+| 复盘审核 | [code-review](skills/code-review/SKILL.md) | 审查改动是否正确 | 条件式自动 · 仅由本轮 verify 交接只读审查 |
+| 复盘审核 | [blast-radius](skills/blast-radius/SKILL.md) | 追踪改动影响了谁 | 条件式自动 · 仅由本轮 verify 交接影响分析 |
+| 复盘审核 | [benchmark-checklist](skills/benchmark-checklist/SKILL.md) | 核实性能改善是否成立 | 仅手动 |
+| 复盘审核 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | 找出值得重构的模块 | 仅手动 |
+| 复盘审核 | [retro](skills/retro/SKILL.md) | 复盘这次开发为什么卡住 | 条件式自动 · 收尾有明确受阻或返工信号时只读复盘 |
+| 复盘审核 | [correct](skills/correct/SKILL.md) | 防止同类错误再发生 | 条件式自动 · 两个独立实例同根因，且有授权、能局部修复并验证 |
+| 复盘审核 | [no-prose](skills/no-prose/SKILL.md) | 审计指令，判断哪些能删 | 仅手动 |
 
-## 选择和调用
+简短需求可以直接交给 Agent。复杂讨论可手动用 `grill-with-docs` 追踪决定和依赖。`tdd` 保护开发过程，`verify` 在收尾复用有效结果，按风险补缺口。视觉一致性只在有要求时对照可信基准。缺少实机结果就标明未验证。
 
-- 只改按钮文案，直接修改并打开页面核对。
-- 对目标没有把握，先试 `/in-your-own-words 用你的话复述导出失败的问题`。
-- 目标清楚、决策未定，在 Codex 输入 `$grilling 讨论离线编辑冲突的处理方式`，答完一轮再继续。
-- 缺少可重复的验收步骤，试 `/create-verification-skill 给这个项目建立导入与查询验证`。以后复用项目自己的验证技能。
-- 修复回归时试 `$tdd 从重复提交的失败测试开始`。验证失败返回实现，发现重复错误再考虑 `/correct`。
-
-在支持的界面用 `$名称` 或 `/名称` 选择技能。技能之间不会自动串联。每个包携带自己的参考文件，复制单一目录就可以使用。显式调用不等于授权提交、删除、发布或派发。
+支持的客户端可用 `$名称` 或 `/名称` 显式调用。允许隐式调用仅代表客户端可以选择技能，触发条件仍依赖模型判断。不会因此授予远端写入、发布、派发或读取私有历史的权限。
 
 ## 维护与验证
 

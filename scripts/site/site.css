@@ -1360,3 +1360,10 @@ summary {
 #reader + .prose {
   margin-top: 18px;
 }
+
+.tag .auto { font-size: .65em; vertical-align: .18em; }
+.trigger { display: block; font-weight: 600; margin: 8px 0; }
+.review .tag { margin: 14px 0; }
+.notes dd { overflow-wrap: anywhere; }
+.origins { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+.origins a { text-decoration: underline; text-underline-offset: 3px; }

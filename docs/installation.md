@@ -17,7 +17,20 @@ python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 py -3 scripts/install.py --target "$HOME\.agents\skills" --skill tdd
 ```
 
+## 旧入口迁移
+
+v2 包含 18 个仅手动入口和 9 个允许条件式自动调用的入口。安装预览显示每项策略。`to-spec` 已成为 `to-tickets` 的内置参考，`create-verification-skill` 已和维护方法合入 `verification-kit`。先安装新包并核对所需材料，再按需卸载旧入口。完整升级不会自动删除旧目录。
+
+```bash
+python3 scripts/uninstall.py --target ~/.agents/skills --skill to-spec --skill create-verification-skill --dry-run
+python3 scripts/uninstall.py --target ~/.agents/skills --skill to-spec --skill create-verification-skill
+```
+
+只装过其中一项时只指定该项。手工安装或已修改的目录需要单独保留和比对。全量卸载也会核对受管的旧入口。
+
 ## 目录与手动调用
+
+下表以仅手动的 grilling 为例。允许条件式自动调用的包使用相反的两个布尔值。客户端能否遵守语义边界仍需结合实际调用观察。
 
 | 客户端与官方说明 | 常见个人目录 | 示例 | 控制方式 |
 |---|---|---|---|

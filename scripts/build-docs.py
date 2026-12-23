@@ -4,7 +4,16 @@ import json
 from pathlib import Path
 
 from markdown_it import MarkdownIt
-from common import ROOT, STAGES, catalog, lockfile, read, verify_review, verify_source
+from common import (
+    verify_policy,
+    ROOT,
+    STAGES,
+    catalog,
+    lockfile,
+    read,
+    verify_review,
+    verify_source,
+)
 
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 TEMPLATES = Path(__file__).parent / "site"
@@ -37,36 +46,37 @@ def main():
             rows.append(
                 dict(**record, name=name, author=author, url=prefix + path, source=key)
             )
-        for path, f in src["files"].items():
-            if path.endswith("LICENSE"):
-                continue
-            for dest in f["translation"]:
-                _, name, rel = dest.split("/", 2)
-                item = entries[name]
-                item.update(author=author, commit=src["commit"])
-                pair = {"url": prefix + path, "path": path}
-                for lang, file in [("zh", dest), ("en", f"upstream/{key}/{path}.orig")]:
-                    raw = content(file)
-                    body = raw.split("---\n", 2)[-1] if raw.startswith("---\n") else raw
-                    if lang == "en" and "section" in f:
-                        if f["skill"] == "arena":
-                            body = body[
-                                body.index("## Phase B:") : body.index("## Phase D:")
-                            ]
-                        elif f["skill"] == "poteto-mode":
-                            body = body[
-                                body.index("## Subagents") : body.index(
-                                    "## Writing the reply"
-                                )
-                            ]
-                    pair[lang] = {"raw": raw, "html": page(body)}
-                item.setdefault("files", {})[rel] = pair
+    for name, item in entries.items():
+        verify_policy(name, item, ROOT / "skills" / name)
+        key = item["source"]
+        item.update(
+            author="Matt Pocock" if key == "mattpocock" else "Lauren Tan · Poteto",
+            commit=sources[key]["commit"],
+        )
+        for rel, origin in item["documents"].items():
+            k, path = origin.split("/", 1)
+            src = sources[k]
+            require_local = f"skills/{name}/{rel}"
+            if require_local not in src["files"][path]["translation"]:
+                raise ValueError("缺少来源映射 " + require_local)
+            pair = {
+                "path": path,
+                "url": f"https://github.com/{src['repo']}/blob/{src['commit']}/{path}",
+            }
+            for lang, file in [
+                ("zh", require_local),
+                ("en", f"upstream/{origin}.orig"),
+            ]:
+                raw = content(file)
+                body = raw.split("---\n", 2)[-1] if raw.startswith("---\n") else raw
+                pair[lang] = {"raw": raw, "html": page(body)}
+            item.setdefault("files", {})[rel] = pair
 
-    rows.sort(key=lambda r: "核心 优先 候选 参考 别名 原则 暂缓".index(r["grade"]))
+    rows.sort(key=lambda r: "核心 融合 优先 候选 参考 别名 原则 暂缓".index(r["grade"]))
     decision_doc = [
         "# 技能选型记录",
         "",
-        "本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。以三阶段地图的 14 项为核心。其他入口仅评估，参考与别名不独立注册。优先、候选表示未来推荐顺序。原始文件链接均固定到本次评估提交。",
+        "本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。本地 27 个入口中 24 个与主要来源同名，verify、verification-kit、check-edge-cases 按职责重组。融合表示只提取适用方法。原始文件链接均固定到本次评估提交。",
         "",
         "| 阶段 | 取舍 | 入口 | 作者 | 价值及限制 |",
         "|---|---|---|---|---|",
@@ -91,6 +101,7 @@ def main():
             "choices": rows,
             "stageNames": STAGES,
             "docs": docs,
+            "reposAt": {key: src["commit"] for key, src in sources.items()},
             "repos": {key: src["repo"] for key, src in sources.items()},
         },
         ensure_ascii=False,
