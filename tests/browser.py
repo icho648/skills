@@ -101,6 +101,36 @@ def check(page, mobile):
         expect(el("#drawer")).to_be_hidden()
         expect(ref).to_be_focused()
     el("#flowMethods summary").click()
+    manual = set(SKILLS) - active
+    expect(el("#autoCount")).to_have_text("9")
+    expect(el("#manualCount")).to_have_text("18")
+    expect(el("#libraryCount")).to_have_text("27")
+    el(".manualJump").click()
+    expect(el("#manualTitle")).to_be_in_viewport()
+    expect(el("#manualGroups .manualGroup")).to_have_count(5)
+    expect(el(".manualGroup h3 small")).to_have_text(["6", "4", "2", "2", "4"])
+    manual_links = el("#manualGroups a:visible")
+    expect(manual_links).to_have_count(18)
+    assert sorted(manual_links.evaluate_all("els => els.map(a => a.hash)")) == sorted(
+        "#skill/" + name for name in manual
+    )
+    for opener in manual_links.all():
+        name = opener.get_attribute("href").split("/")[-1]
+        expect(opener.locator("strong")).to_have_text(SKILLS[name]["title"])
+        expect(opener.locator("code")).to_have_text(name)
+        opener.scroll_into_view_if_needed()
+        position = page.evaluate("scrollY")
+        opener.click()
+        expect(el("#detailTitle")).to_contain_text(name)
+        expect(el("#detail .trigger")).to_have_text("仅手动")
+        page.keyboard.press("Escape")
+        expect(el("#drawer")).to_be_hidden()
+        expect(opener).to_be_focused()
+        assert abs(page.evaluate("scrollY") - position) < 2, name
+    # Fresh deep link. Reloading can restore the reader's previous scroll position.
+    page.goto("about:blank")
+    page.goto(URL + "#manual-only")
+    expect(el("#manualTitle")).to_be_in_viewport()
     el(".manualLink a").click()
     expect(el("#map")).to_be_visible()
     expect(el("#flow")).to_be_hidden()
@@ -391,7 +421,7 @@ def check(page, mobile):
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 27 bilingual skills; 102 decisions; 6 direct + 3 indirect skills; 12 method links; 5 intents; no network",
+        "reference links; 27 bilingual skills; 102 decisions; 6 direct + 3 indirect + 18 manual-only; 12 method links; 5 intents; no network",
     )
 
 

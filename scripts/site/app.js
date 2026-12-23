@@ -33,6 +33,29 @@ const esc = (s) =>
 const paint = (n) => (skills[n].source === "poteto" ? "yellow" : "blue");
 const tag = (n, on = null) =>
   `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${skills[n].trigger === "仅手动" ? "" : '<span class="auto" title="条件式自动调用">●</span> '}${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
+// Keep the homepage in sync with the library's intent groups and call policy.
+function showManualOnly() {
+  const manual = new Set(all.filter(([, s]) => s.trigger === "仅手动").map(([n]) => n));
+  $("autoCount").textContent = all.length - manual.size;
+  $("manualCount").textContent = manual.size;
+  $("libraryCount").textContent = all.length;
+  $("manualGroups").innerHTML = scenarios.slice(1).map(([label, , , names]) => {
+    const entries = names.filter((name) => manual.has(name));
+    if (!entries.length) return "";
+    return `<section class="manualGroup">
+      <h3>${esc(label)} <small>${entries.length}</small></h3>
+      <ul>${entries.map((name) => `<li>
+        <a href="#skill/${name}">
+          <strong>${esc(skills[name].title)}</strong>
+          <code>${esc(name)}</code>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </li>`).join("")}</ul>
+    </section>`;
+  }).join("");
+}
+showManualOnly();
+
 const select = (target, items) =>
   Object.entries(items).forEach(([k, v]) => $(target).add(new Option(v, k)));
 select("stage", stages);
@@ -605,7 +628,12 @@ function route() {
   document
     .querySelectorAll("nav a")
     .forEach((el) => el.classList.toggle("active", el.hash === "#" + id));
-  window.scrollTo(0, 0);
+  if (location.hash === "#manual-only") {
+    $("manual-only").focus({ preventScroll: true });
+    $("manual-only").scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 window.addEventListener("hashchange", route);
 route();

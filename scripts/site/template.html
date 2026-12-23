@@ -19,7 +19,7 @@
     <div>
       <div class="eyebrow"><i></i>AI ENGINEERING &nbsp;/&nbsp; WORKFLOW</div>
       <h1 id="flowTitle">从一句需求到交付<span>.</span></h1>
-      <p>6 个技能可由任务直接触发，另有 3 个只在验收时由 verify 间接调用。</p>
+      <p><strong><span id="autoCount"></span> 个技能可按条件自动介入</strong>，其中 6 个由任务直接触发，3 个由 verify 间接调用。<a class="manualJump" href="#manual-only">另有 <span id="manualCount"></span> 个仅手动技能 ↓</a></p>
     </div>
     <div class="legend"><span>开发流程</span><span>直接触发</span><span class="handoffKey">间接调用</span></div>
   </div>
@@ -104,16 +104,23 @@
     <div><h2>只想了解代码？</h2><p>当学习是最终目标时，Agent 可以直接讲解。要求“读懂后修复”仍会继续开发。</p></div>
     <a href="#skill/teach">只读讲解 <code>teach</code> ↗</a>
   </div>
-  <div class="manualLink">
-    <div><h2>哪些事需要主动发起？</h2><p>需求访谈、专项调研、原型、架构设计和性能评估等需要你点名。所有技能都可以手动使用。</p></div>
-    <a href="#map">浏览手动技能库 →</a>
-  </div>
+  <section id="manual-only" aria-labelledby="manualTitle" tabindex="-1">
+    <div class="manualLink">
+      <div>
+        <div class="eyebrow"><i></i>MANUAL ONLY</div>
+        <h2 id="manualTitle">需要你点名的技能</h2>
+        <p>Agent 在验收时可以核对已有性能数据。要启动专项性能评测，需点名 <code>benchmark-checklist</code>。</p>
+      </div>
+      <a href="#map">浏览全部 <span id="libraryCount"></span> 个技能 →</a>
+    </div>
+    <div id="manualGroups"></div>
+  </section>
 </section>
 <section id="map" hidden>
 <div class="hero">
 <div><div class="eyebrow"><i></i> AI ENGINEERING &nbsp;/&nbsp; FIELD GUIDE</div>
 <h1>手动技能库<span>.</span></h1>
-<p>从两个仓库的 <b id="total"></b> 个入口中整理出 <b id="count"></b> 个技能。点击卡片查看用法。</p></div>
+<p>从两个仓库的 <b id="total"></b> 个入口中整理出 <b id="count"></b> 个技能。全部可手动调用，带圆点的也可按条件自动介入。</p></div>
 <svg aria-hidden="true" class="figure" viewBox="0 0 370 150" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
 <defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r=".85" cx="2" cy="2" fill="currentColor" stroke="none"/></pattern>
 <g id="sheet"><path d="M0 0 67 -32 134 0 67 32Z" fill="inherit"/><path d="M0 0V9L67 41 134 9V0L67 32Z" fill="var(--paper)"/><path d="M67 32V41L134 9V0Z" fill="url(#dots)"/></g></defs>
@@ -154,7 +161,7 @@
   </div>
   <div id="detail"></div>
 </dialog>
-<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.1.1</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
+<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.1.2</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
 <script type="application/json" id="data">/* DATA */</script>
 <script>/* APP */</script>
 </body></html>
