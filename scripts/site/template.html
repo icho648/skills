@@ -9,16 +9,80 @@
 </head>
 <body>
 <header><div class="wrap bar">
-<a href="#map" class="brand" aria-label="skills 首页"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 21 18 13 34 21 18 30Z" fill="#538bff"/><path d="M2 15 18 7 34 15 18 24Z" fill="#fff"/><path d="M2 9 18 1 34 9 18 18Z" fill="#ffcf43"/></svg>skills</a>
-<nav aria-label="主导航"><a class="active" href="#map">工作流地图</a><a href="#catalog">技能目录</a><a href="#graph">依赖关系</a><a href="#selection">选型记录</a><a href="#guide">使用指南</a></nav>
+<a href="#flow" class="brand" aria-label="skills 首页"><svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 21 18 13 34 21 18 30Z" fill="#538bff"/><path d="M2 15 18 7 34 15 18 24Z" fill="#fff"/><path d="M2 9 18 1 34 9 18 18Z" fill="#ffcf43"/></svg>skills</a>
+<nav aria-label="主导航"><a class="active" href="#flow">自动工作流</a><a href="#map">手动技能库</a><a href="#selection">选型记录</a><a href="#guide">使用指南</a></nav>
 <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button>
 </div></header>
 <main class="wrap">
-<section id="map">
+<section id="flow" aria-labelledby="flowTitle">
+  <div class="flowIntro">
+    <div>
+      <div class="eyebrow"><i></i>AI ENGINEERING &nbsp;/&nbsp; WORKFLOW</div>
+      <h1 id="flowTitle">从一句需求到交付<span>.</span></h1>
+      <p>直接描述要做的事，附上已有文档。Agent 可按需调用以下 9 个技能。</p>
+    </div>
+    <div class="legend"><span>开发流程</span><span>按需介入</span></div>
+  </div>
+  <div class="pipeline" aria-label="开发与验收路径">
+    <div class="lane">
+      <div class="step">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5h28v32H6z" fill="#fffef9"/><path d="M12 12h16M12 19h10M12 26h5"/><circle cx="30" cy="29" r="10" fill="#c4dcff"/><path d="m37 36 7 7M26 29h8m-4-4v8"/></svg>
+        <small>01 / INPUT</small><h2>理解需求</h2><p>提取目标、约束和验收条件</p>
+      </div>
+      <div class="branches">
+        <a href="#skill/domain-modeling"><b>核对业务概念</b><code>domain-modeling</code><p>术语或状态有冲突时，只读核对代码和业务定义。</p></a>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="step">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="34" rx="4" fill="#fffef9"/><path d="M3 16h42M9 12h1m4 0h1m4 0h1M16 23l-6 5 6 5m16-10 6 5-6 5m-6-12-4 14"/></svg>
+        <small>02 / BUILD</small><h2>编码实施</h2><p>选定改动范围，小步实现</p>
+      </div>
+      <div class="branches">
+        <a href="#skill/tdd"><b>测试先行</b><code>tdd</code><p>行为可测时先写失败测试。重构先保留原有行为基线。</p></a>
+        <a href="#skill/correct"><b>防止错误重演</b><code>correct</code><p>同一根因有两个独立实例，且能在授权内安全修复并验证。</p></a>
+      </div>
+    </div>
+    <div class="lane">
+      <a class="step" href="#skill/verify">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="32" height="37" rx="3" fill="#fffef9"/><rect x="16" y="4" width="16" height="8" rx="2" fill="#ffe182"/><path d="m14 22 3 3 5-6m-8 13 3 3 5-6m4-6h8m-8 10h8"/></svg>
+        <small>03 / VERIFY ↗︎</small><h2>交付验收</h2><p>复用测试证据，按缺口补验</p>
+      </a>
+      <div class="branches">
+        <a href="#skill/code-review"><b>审查代码</b><code>code-review</code><p>实现可能偏离需求或项目规范时，只读核对差异。</p></a>
+        <a href="#skill/blast-radius"><b>追踪影响范围</b><code>blast-radius</code><p>兼容性存疑时，追查调用方、旧数据和运行环境。</p></a>
+        <a href="#skill/verification-kit"><b>完善验证流程</b><code>verification-kit</code><p>发现可复用的验证缺口时，按权限补充或维护验证入口。</p></a>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="step">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m4 14 20-10 20 10v21L24 45 4 35Z" fill="#fffef9"/><path d="m4 14 20 10 20-10M24 24v21M14 9l20 10v8"/><path d="m9 28 4 5 6-4"/></svg>
+        <small>04 / DELIVERY</small><h2>交付结果</h2><p>说明改动、实测环境和缺口</p>
+      </div>
+      <div class="branches">
+        <a href="#skill/retro"><b>复盘开发过程</b><code>retro</code><p>明显返工、验证错位或反复受阻时，只读复盘本轮工作。</p></a>
+      </div>
+    </div>
+  </div>
+  <div class="flowNote">
+    <p><strong>↶ 验收未通过</strong>　在授权范围内回到实施，复测受影响的部分。主 Agent 汇总结果，列明未验证项。</p>
+    <small>这是协作规则示意。技能是否触发取决于客户端、模型和授权，点击带箭头的技能查看示例。</small>
+  </div>
+  <div class="learn">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 6q8-3 14 2 6-5 14-2v20q-8-3-14 2-6-5-14-2ZM16 8v20"/></svg>
+    <div><h2>只想了解代码？</h2><p>当学习是最终目标时，Agent 可以直接讲解。要求“读懂后修复”仍会继续开发。</p></div>
+    <a href="#skill/teach">只读讲解 <code>teach</code> ↗</a>
+  </div>
+  <div class="manualLink">
+    <div><h2>哪些事需要主动发起？</h2><p>需求访谈、专项调研、原型、架构设计和性能评估等需要你点名。所有技能都可以手动使用。</p></div>
+    <a href="#map">浏览手动技能库 →</a>
+  </div>
+</section>
+<section id="map" hidden>
 <div class="hero">
 <div><div class="eyebrow"><i></i> AI ENGINEERING &nbsp;/&nbsp; FIELD GUIDE</div>
-<h1>工程工作流地图<span>.</span></h1>
-<p>从两个仓库的 <b id="total"></b> 个入口中精选 <b id="count"></b> 个技能。</p></div>
+<h1>手动技能库<span>.</span></h1>
+<p>从两个仓库的 <b id="total"></b> 个入口中整理出 <b id="count"></b> 个技能。点击卡片查看用法。</p></div>
 <svg aria-hidden="true" class="figure" viewBox="0 0 370 150" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
 <defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r=".85" cx="2" cy="2" fill="currentColor" stroke="none"/></pattern>
 <g id="sheet"><path d="M0 0 67 -32 134 0 67 32Z" fill="inherit"/><path d="M0 0V9L67 41 134 9V0L67 32Z" fill="var(--paper)"/><path d="M67 32V41L134 9V0Z" fill="url(#dots)"/></g></defs>
@@ -29,7 +93,8 @@
 <path d="M20 38h14m-7-7v14M335 100h14m-7-7v14M173 18h10m-5-5v10"/>
 </svg>
 </div>
-<div class="scenario"><b>选择场景</b><div id="options" role="group" aria-label="场景"></div></div>
+<div class="scenario"><b>我想</b><div id="options" role="group" aria-label="场景"></div></div>
+<div class="controls"><input id="search" type="search" placeholder="搜索技能名称、场景或正文…" aria-label="搜索技能"><select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select><select id="source" aria-label="按来源筛选"><option value="">全部作者</option><option value="mattpocock">Matt Pocock</option><option value="poteto">Poteto</option></select><button id="clearFilters" type="button" hidden>清空筛选</button></div><div id="results" aria-live="polite" hidden></div>
 <div id="atlas">
 <aside id="mattpocock" class="origin blue"></aside>
 <div id="axis">
@@ -42,8 +107,8 @@
 </div>
 <div id="path" aria-live="polite"></div>
 </section>
-<section id="catalog" hidden><h2>技能目录</h2><div class="controls"><input id="search" type="search" placeholder="搜索名称、场景或正文…" aria-label="搜索技能"><select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select><select id="source" aria-label="按来源筛选"><option value="">全部作者</option><option value="mattpocock">Matt Pocock</option><option value="poteto">Poteto</option></select></div><div id="results"></div></section>
-<section id="graph" hidden><h2>依赖关系</h2><p>实线连接包内材料。虚线表示可选方法或外部条件，点击文件即可对照原文。</p><div id="edges"></div></section>
+
+
 <section id="selection" hidden><h2>选型记录</h2><p>102 个上游入口 · 同名收录和方法融合分别标注。27 个本地技能中有 3 个按验证职责重组。</p>
 <div class="controls"><input id="find" type="search" placeholder="查找上游技能或取舍理由…" aria-label="查找上游技能"><select id="choiceStage" aria-label="按主要阶段筛选"><option value="">全部阶段</option></select><select id="grade" aria-label="按取舍筛选"><option value="">全部取舍</option></select></div><div id="choices"></div></section>
 <section id="guide" hidden><h2>使用指南</h2><div id="chapters" class="controls"></div><article id="manual" class="prose"></article></section>
@@ -58,7 +123,7 @@
   </div>
   <div id="detail"></div>
 </dialog>
-<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.0.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
+<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.1.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
 <script type="application/json" id="data">/* DATA */</script>
 <script>/* APP */</script>
 </body></html>

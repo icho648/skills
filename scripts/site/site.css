@@ -679,7 +679,6 @@ input {
 .card,
 .prose,
 .pair,
-.edge,
 .choice,
 .intro {
   background: var(--bg);
@@ -693,7 +692,6 @@ input {
   margin: 14px 0 0;
   font-size: 14px;
 }
-.edge,
 .choice {
   margin-top: 10px;
   display: grid;
@@ -701,26 +699,12 @@ input {
   align-items: center;
   gap: 22px;
 }
-.edge > div {
-  border-left: 2px solid var(--line);
-  padding-left: 16px;
-  font-size: 14px;
-}
-.edge > div:last-child {
-  border-left-style: dashed;
-}
-.edge a:not(.tag),
 .choice a,
 .prose a,
 .out {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.edge a:not(.tag) {
-  display: block;
-  font-family: var(--mono);
-  font-size: 13px;
 }
 .choice {
   grid-template-columns: 60px 26% 1fr;
@@ -1269,7 +1253,6 @@ summary {
   dl {
     grid-template-columns: 5em 1fr;
   }
-  .edge,
   .choice {
     grid-template-columns: 1fr;
   }
@@ -1315,7 +1298,6 @@ summary {
     flex-wrap: wrap;
   }
   .intro,
-  .edge,
   .card {
     padding: 14px;
   }
@@ -1367,3 +1349,219 @@ summary {
 .notes dd { overflow-wrap: anywhere; }
 .origins { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
 .origins a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Workflow. Solid arrows are phases, dashed branches are conditional skills. */
+[hidden] { display: none !important; }
+#flow { --wire: var(--muted); }
+.flowIntro, .flowNote, .legend, .legend span, .learn, .manualLink {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.flowIntro, .flowNote, .manualLink { justify-content: space-between; }
+.flowIntro { align-items: flex-end; padding: 8px 0 28px; }
+.flowIntro p { font-size: 16px; }
+.legend { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.legend span { gap: 9px; }
+.legend span::before { content: ""; border-top: 2px solid; width: 32px; }
+.legend span + span::before { border-top-style: dashed; }
+.pipeline {
+  --gap: clamp(26px, 3vw, 48px);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr 1fr;
+  gap: var(--gap);
+  border-top: 1px solid var(--line);
+  padding: 30px 0 25px;
+}
+.lane { min-width: 0; --fill: #e8e6dd; }
+.lane:nth-child(2) { --fill: var(--blue); }
+.lane:nth-child(3) { --fill: var(--gold); }
+.lane:nth-child(4) { --fill: #bde8d2; }
+.step {
+  position: relative;
+  display: block;
+  padding: 18px 16px;
+  color: #18232f;
+  background: var(--fill);
+  border: 1px solid #18232f;
+  box-shadow: 0 3px #18232f;
+  border-radius: 12px;
+}
+.step small {
+  font: bold 12px/1.5 var(--mono);
+  letter-spacing: 1px;
+  color: inherit;
+}
+.step svg, .learn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.step svg {
+  width: 42px;
+  position: absolute;
+  top: 16px;
+  right: 15px;
+}
+.step h2 {
+  font-size: clamp(19px, 1.7vw, 24px);
+  margin: 10px 0 3px;
+}
+.step p { color: #364450; font-size: 13px; }
+.lane:not(:last-child) .step::before,
+.lane:not(:last-child) .step::after {
+  content: "";
+  position: absolute;
+  color: var(--ink);
+  top: 50%;
+  left: calc(100% + 1px);
+  width: var(--gap);
+  border-top: 1.5px solid;
+}
+.lane:not(:last-child) .step::after {
+  width: 7px;
+  height: 7px;
+  left: calc(100% + var(--gap) - 10px);
+  border-right: 1.5px solid;
+  transform: translateY(-45%) rotate(45deg);
+}
+.branches {
+  --branch: 20px;
+  padding-left: var(--branch);
+}
+.branches a {
+  display: block;
+  position: relative;
+  padding: 11px 14px;
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.branches a::before {
+  content: "";
+  position: absolute;
+  width: var(--branch);
+  left: calc(-1 * var(--branch) - 1px);
+  top: -18px;
+  bottom: -1px;
+  border-left: 1px dashed var(--wire);
+}
+.branches a:last-child::before { bottom: 50%; }
+.branches a::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--branch) - 1px);
+  width: var(--branch);
+  top: 50%;
+  border-top: 1px dashed var(--wire);
+}
+.branches b { display: block; font-size: 16px; }
+.branches b::after { content: "↗"; float: right; font-weight: 400; }
+.branches code, .learn code {
+  color: var(--accent);
+  font: 13px/1.4 var(--mono);
+}
+.branches p { font-size: 13px; line-height: 1.55; margin-top: 5px; }
+.branches a:hover, .learn a:hover {
+  border-color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
+.flowNote {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.flowNote strong { color: var(--ink); white-space: nowrap; }
+.flowNote small { max-width: 34%; font-size: 13px; }
+.learn { padding: 22px; border-radius: 14px; background: var(--bg); border: 1px dashed var(--muted); margin-top: 24px; }
+.learn svg { width: 34px; flex: none; color: var(--accent); }
+.learn a, .manualLink a {
+  margin-left: auto;
+  flex: none;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.learn code { margin: 0 10px; }
+.manualLink { padding: 28px 0 0; }
+.manualLink a { color: var(--paper); background: var(--ink); }
+.manualLink a:hover { background: var(--accent); }
+.learn h2, .manualLink h2 { font-size: 20px; margin: 0 0 3px; }
+.learn p, .manualLink p { font-size: 14px; }
+#references { margin-top: 14px; font-size: 14px; overflow-wrap: anywhere; }
+#references strong { margin-right: 12px; }
+#references a { display: block; color: var(--accent); font: 14px/2 var(--mono); }
+#references a:hover { text-decoration: underline; }
+#map .controls { margin: 16px 0; }
+@media (min-width: 961px) and (max-width: 1150px) {
+  .step { padding: 14px 10px; }
+  .step svg { right: 9px; width: 32px; }
+  .step p { font-size: 12px; }
+  .branches { --branch: 12px; }
+  .branches a { padding: 10px; }
+}
+@media (max-width: 960px) {
+  .flowIntro, .learn, .manualLink, .flowNote { flex-wrap: wrap; gap: 14px; }
+  .flowIntro { padding: 0 0 20px; }
+  .pipeline { display: block; padding: 20px 0; }
+  .lane { position: relative; padding-left: 22px; }
+  .lane:not(:last-child) { padding-bottom: 24px; }
+  .lane:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 52px;
+    height: 100%;
+    border-left: 1px solid var(--ink);
+  }
+  .step { padding: 12px 16px; }
+  .step h2 { display: inline; font-size: 19px; margin-left: 8px; }
+  .step small { font-size: 11px; }
+  .step svg { top: 50%; transform: translateY(-50%); width: 32px; right: 12px; }
+  .step p { padding-right: 28px; }
+  .lane .step::before, .lane:not(:last-child) .step::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    left: -17px;
+    top: 51px;
+    border-top: 1px solid var(--ink);
+  }
+  .lane .step::after, .lane:not(:last-child) .step::after {
+    content: "";
+    position: absolute;
+    background: var(--fill);
+    border: 1px solid #18232f;
+    border-radius: 50%;
+    width: 9px;
+    height: 9px;
+    top: 46px;
+    left: -22px;
+    transform: none;
+  }
+  .branches { --branch: 18px; }
+  .branches a { padding: 10px 12px; }
+  .branches b { font-size: 15px; }
+  .flowNote small { max-width: 100%; }
+  .learn { padding: 16px; }
+  .learn > div { flex: 1 1 65%; }
+  .learn a, .manualLink a { margin-left: 0; }
+  #map .stage:has(.hot) .dim, #map:has(.hot) .stage:not(:has(.hot)) { display: none; }
+}
+@media (max-width: 500px) {
+  #flow { padding-top: 24px; }
+  .flowIntro h1 { font-size: clamp(29px, 8.7vw, 37px); }
+  .flowIntro p { font-size: 14px; }
+  .learn svg { display: none; }
+  .step p { font-size: 12px; }
+  .step svg { width: 26px; }
+  #map .controls select { flex: 1; }
+}
+.relation { margin-top: 12px; }
+.relation a { color: var(--accent); font-family: var(--mono); text-decoration: underline; }

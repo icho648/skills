@@ -37,6 +37,36 @@ def check(page, mobile):
     def shot(name):
         page.screenshot(path=OUT / (name + ".png"), full_page=True)
 
+    expect(el("#flow")).to_be_visible()
+    expect(el("#map")).to_be_hidden()
+    expect(el("nav a")).to_have_count(4)
+    expect(el("#flow .step")).to_have_count(4)
+    active = {n for n, item in SKILLS.items() if item["trigger"] != "仅手动"}
+    links = el('#flow a[href^="#skill/"]').evaluate_all("els => els.map(a => a.hash)")
+    assert sorted(links) == sorted("#skill/" + name for name in active)
+    assert el(".lane:has(.step[href='#skill/verify']) .branches a").evaluate_all(
+        "els=>els.map(a=>a.hash)"
+    ) == ["#skill/code-review", "#skill/blast-radius", "#skill/verification-kit"]
+    expect(el('.learn a[href="#skill/teach"]')).to_be_visible()
+    fits()
+    shot("flow-mobile" if mobile else "flow")
+    for url in links:
+        name = url.split("/")[-1]
+        opener = el(f'#flow a[href="{url}"]')
+        opener.click()
+        expect(el("#detailTitle")).to_contain_text(name)
+        expect(el("#detail .trigger")).to_have_text(SKILLS[name]["trigger"])
+        if name == "verify":
+            el(".notes summary").click()
+            expect(el(".relation a")).to_have_count(4)
+            el('.relation a[href="#skill/blast-radius"]').click()
+            expect(el("#detailTitle")).to_contain_text("blast-radius")
+        page.keyboard.press("Escape")
+        expect(el("#drawer")).to_be_hidden()
+        expect(opener).to_be_focused()
+    el(".manualLink a").click()
+    expect(el("#map")).to_be_visible()
+    expect(el("#flow")).to_be_hidden()
     expect(el("#stages .tag")).to_have_count(27)
     expect(el("#stages .auto")).to_have_count(9)
     fits()
@@ -126,13 +156,19 @@ def check(page, mobile):
                 page.screenshot(path=OUT / "mobile-bubbles.png")
                 box.locator(".expand").click()
         fits()
-    for i, count in enumerate([0, 1, 3, 2, 6, 3, 4, 2, 3]):
+    groups = []
+    expect(el("#options button")).to_have_count(6)
+    for i, count in enumerate([0, 6, 5, 3, 6, 7]):
         el("#options button").nth(i).click()
         expect(el("#stages .hot")).to_have_count(count)
         expect(el("#stages .dim")).to_have_count(27 - count if i else 0)
         fits()
+        groups.extend(el("#stages .hot").evaluate_all("els=>els.map(a=>a.hash)"))
+        if mobile and i:
+            expect(el("#stages .tag:visible")).to_have_count(count)
         if i == 4 and not mobile:
             shot("workflow")
+    assert sorted(groups) == sorted("#skill/" + n for n in SKILLS)
     opener = el('#stages a[href="#skill/retro"]')
     opener.scroll_into_view_if_needed()
     pos = page.evaluate("scrollY")
@@ -144,8 +180,9 @@ def check(page, mobile):
     expect(opener).to_be_focused()
     assert abs(page.evaluate("scrollY") - pos) < 2
     expect(el("#options button").last).to_have_attribute("aria-pressed", "true")
-    expect(el("#stages .hot")).to_have_count(3)
+    expect(el("#stages .hot")).to_have_count(7)
     el("#options button").first.click()
+    urls = []
     for n in SKILLS:
         el('#map a[href="#skill/' + n + '"]').click()
         expect(el("#detail .intro h2")).to_contain_text(n)
@@ -155,6 +192,9 @@ def check(page, mobile):
         expect(el("#message")).to_have_text("/" + n + " " + item["example"])
         expect(el("#response")).to_have_text(item["response"])
         check_decision(item)
+        refs = el("#references a").evaluate_all("els=>els.map(a=>a.hash)")
+        assert len(refs) == len(item["documents"]) - 1
+        urls.extend(refs)
         expect(el(".origins a")).to_have_count(len(item["origins"]))
         expect(el("#detail .trigger")).to_have_text(item["trigger"])
         expect(el(".reply a")).to_have_attribute(
@@ -194,7 +234,11 @@ def check(page, mobile):
         assert el("#drawer").evaluate("d => d.scrollWidth <= d.clientWidth")
         el("#close").click()
         expect(el("#drawer")).to_be_hidden()
-    el('nav a[href="#catalog"]').click()
+    el("#options button").nth(1).click()
+    el("#search").fill("verification-kit")
+    expect(el("#results .tag")).to_have_count(0)
+    el("#clearFilters").click()
+    expect(el("#atlas")).to_be_visible()
     el("#search").fill("grilling")
     expect(el("#results .tag").first).to_contain_text("grilling")
     el("#results .tag").first.click()
@@ -242,10 +286,9 @@ def check(page, mobile):
         el("#chapters button").nth(idx).click()
         expect(el("#manual h1").first).to_be_visible()
         fits()
-    el('nav a[href="#graph"]').click()
-    expect(el(".edge")).to_have_count(27)
+    el('nav a[href="#map"]').click()
+    el("#clearFilters").click()
     fits()
-    urls = el(".edge a:not(.tag)").evaluate_all("els=>els.map(e=>e.hash)")
     assert len(urls) == sum(
         1 for path in (ROOT / "skills").rglob("*.md") if path.name != "SKILL.md"
     )
@@ -263,18 +306,23 @@ def check(page, mobile):
         })""")
     el("#close").click()
     expect(el("#drawer")).to_be_hidden()
-    expect(el("#graph")).to_be_visible()
-    el(".edge a:not(.tag)").first.click()
-    expect(el("#drawer")).to_be_visible()
+    expect(el("#map")).to_be_visible()
+    el('#stages a[href="#skill/to-tickets"]').click()
+    el(".notes summary").click()
+    el("#references a").first.click()
+    expect(el("#file")).to_have_value("references/to-spec.md")
     el("#file").select_option("SKILL.md")
     expect(el("#file")).to_have_value("SKILL.md")
     el("#close").click()
     expect(el("#drawer")).to_be_hidden()
-    expect(el("#graph")).to_be_visible()
+    expect(el("#map")).to_be_visible()
+    for alias in ("catalog", "graph"):
+        page.goto(URL + "#" + alias)
+        expect(el("#map")).to_be_visible()
     el("#theme").click()
     expect(el("html")).to_have_class("dark")
-    el('nav a[href="#map"]').click()
-    expect(el("#atlas")).to_be_visible()
+    el('nav a[href="#flow"]').click()
+    expect(el("#flow")).to_be_visible()
     fits()
     if not mobile:
         shot("dark")
@@ -283,7 +331,7 @@ def check(page, mobile):
     expect(el("#detailTitle")).to_contain_text("tdd")
     el("#close").click()
     expect(el("#drawer")).to_be_hidden()
-    expect(el("#map")).to_be_visible()
+    expect(el("#flow")).to_be_visible()
     for key, src in sources.items():
         for path in src["inventory"]:
             if path in decisions:
@@ -306,7 +354,7 @@ def check(page, mobile):
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 27 bilingual skills; 102 decisions; 8 paths; no network",
+        "reference links; 27 bilingual skills; 102 decisions; 9 conditional skills; 5 intents; no network",
     )
 
 

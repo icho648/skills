@@ -4,21 +4,26 @@
 
 [在线工作流地图](https://icho648.github.io/skills/) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
 
-选择场景后，主轴会高亮建议使用的技能。点开彩色卡片，先看如何提问和可能得到的回答，再对照阅读中文工作流与主要上游原文。每个示例都附有上游用法或案例链接。回复为演示，网站不会运行技能或发送提示词。
-
-两侧气泡按主要用途与中间三个阶段对齐，通用工具和原则单列为「跨阶段通用」。搜索会包含折叠项，[选型记录](https://icho648.github.io/skills/#selection)可按阶段和取舍组合筛选。点击卡片或气泡均可查看本仓库的取舍理由和使用建议。核心技能的示例下方直接展示理由，也可以点「取舍理由 ↓」跳转。圆点表示条件式自动调用。手机上点仓库下方的「其余」按钮展开。需要离线使用时，下载仓库并双击 [`docs/index.html`](docs/index.html) 即可，无需启动服务器。
+[自动工作流](https://icho648.github.io/skills/#flow)展示从需求到交付的主线。虚线表示按需介入。只有验收发现对应风险或缺口时，verify 才会自动交接审查或验证流程维护。图中展示设计规则，实际调用由客户端、模型和授权决定。
 
 ```mermaid
 flowchart LR
-  A["01 需求设计 · 10<br/>确认目标 · 讨论取舍 · 写规格"] --> B["02 计划实施 · 7<br/>验证 · TDD · 交接"]
-  B --> C["03 复盘审核 · 10<br/>纠错 · 精简规则 · 深化模块"]
-  B -. 需求偏差 .-> A
-  C -. 改进后重验 .-> B
-  B -. 验证失败 .-> B
-  style A fill:#ffe182,color:#152132
-  style B fill:#c4dcff,color:#152132
-  style C fill:#fff7dd,color:#152132
+  A["理解需求"] --> B["编码实施"] --> C["verify · 交付验收"] --> D["交付结果"]
+  A -. 术语冲突 .-> M["domain-modeling"]
+  B -. 行为可测 .-> T["tdd"]
+  B -. 同根因重复错误 .-> R["correct"]
+  T -. 复用证据 .-> C
+  C -. 实现疑点 .-> V["code-review"]
+  C -. 兼容性风险 .-> X["blast-radius"]
+  C -. 验证缺口 .-> K["verification-kit"]
+  C -- 需要修复 --> B
+  D -. 明显返工 .-> P["retro"]
+  Q["明确以学习为目标"] --> U["teach"]
 ```
+
+[手动技能库](https://icho648.github.io/skills/#map)按五种意图推荐入口。可以直接搜索名称、用途、正文或配套资料，按阶段和主要来源缩小范围。点击中间的技能查看调用示例、使用条件、随包资料、中文工作流及上游原文。两侧气泡展示其他上游方法的取舍，包括已经融合的部分。手机上点仓库下方的「其余」按钮展开。
+
+[选型记录](https://icho648.github.io/skills/#selection)保留两方全部 102 个入口的评估。下载仓库后双击 [docs/index.html](docs/index.html) 即可离线使用。示例仅用于说明，网页不会运行技能或发送提示词。
 
 ## 快速安装
 

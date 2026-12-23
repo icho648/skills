@@ -14,62 +14,16 @@ const chapters = {
   maintenance: "上游管理",
   changes: "版本与致谢",
 };
+// These are manual intents. Membership does not affect runtime invocation.
 const scenarios = [
-  [
-    "全景",
-    "自由选择",
-    "点击场景查看建议路径。彩色卡片可查看双语详情，气泡可查看选型理由。● 表示允许条件式自动调用。",
-    null,
-  ],
-  [
-    "清楚 · 简单",
-    "直接实现 → 验证 → 完成",
-    "无需手动选技能。已有证据有效就复用。",
-    ["verify"],
-  ],
-  [
-    "清楚 · 复杂",
-    "确认验收 → 按需成稿 → 拆分工单 → 实现与验证 → 交付",
-    "验收标准有歧义时回到设计。已有项目验证能力就直接复用。",
-    ["to-tickets", "tdd", "verify"],
-  ],
-  [
-    "不清楚 · 简单",
-    "复述目标 → 补充必要信息 → 实现 → 验证",
-    "理解有误时先修正复述，无需展开完整访谈。",
-    ["in-your-own-words", "verify"],
-  ],
-  [
-    "不清楚 · 复杂",
-    "重新定义 → 分轮决策 → 必要时实验 → 规格 → 工单 → 实现与验证",
-    "实验若推翻假设，回到决策。跨会话决策可由 grill-with-docs 记录。",
-    ["reframe", "grill-with-docs", "prototype", "to-tickets", "tdd", "verify"],
-  ],
-  [
-    "Bug 修复",
-    "复现 → 确认失败路径 → 修复 → 回归",
-    "复现不稳定就先改进反馈手段。回归失败返回实现，重复错误再考虑工程约束。",
-    ["tdd", "verify", "correct"],
-  ],
-  [
-    "架构重构",
-    "寻找问题 → 对比候选项 → 深入讨论 → 验证设计",
-    "方案成本超过收益时重新选择候选项，行为验证失败时返回实现。",
-    ["improve-codebase-architecture", "architect", "tdd", "verify"],
-  ],
-  [
-    "跨会话交接",
-    "整理上下文 → 生成交接 → 新会话复核 → 继续",
-    "状态变化时重读原始证据，需求理解错误时回到设计。",
-    ["handoff", "ketchup"],
-  ],
-  [
-    "复盘改进",
-    "实际错误 → 复盘或纠错 → 工程约束 → 再次验证",
-    "问题重复出现就回到结构和类型。规则精简后重新验证，证据不足时保留护栏。",
-    ["retro", "correct", "no-prose"],
-  ],
+  ["全部", "按需选择", "点击中间的技能查看示例和正文，点击两侧的气泡了解取舍。", null],
+  ["想清楚需求", "从模糊想法到明确约定", "先复述目标，再决定是否需要追问、记录决定或整理问卷。", ["in-your-own-words", "reframe", "sharpen", "grilling", "grill-with-docs", "to-questionnaire"]],
+  ["调研与设计", "查依据，试方案", "需要证据时调研，需要比较体验时做原型，技术结构和业务概念可分开讨论。", ["research", "prototype", "architect", "domain-modeling", "arena"]],
+  ["规划与开发", "拆任务、写测试或诊断架构", "to-tickets 只在多项任务缺少共同约束时补充规格，已有 PRD 可直接引用。", ["to-tickets", "tdd", "improve-codebase-architecture"]],
+  ["验证与审查", "验收结果或开展专项检查", "verify 汇总本次证据。需要反例、性能评估或系统梳理验证流程时，可单独点名。", ["verify", "verification-kit", "check-edge-cases", "code-review", "blast-radius", "benchmark-checklist"]],
+  ["理解、交接与改进", "读懂代码、接续工作或改进方法", "用 teach 学习模块，用 handoff 移交任务。针对重复错误、工作过程和指令质量分别复核。", ["teach", "bro", "handoff", "ketchup", "retro", "correct", "no-prose"]],
 ];
+let intent = 0;
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -208,6 +162,7 @@ function sourceCloud(source) {
 Object.keys(repos).forEach(sourceCloud);
 
 function showMap(idx) {
+  intent = idx;
   const [, path, help, on] = scenarios[idx];
   if (idx) document.querySelector(".scenario").after($("path"));
   else $("atlas").after($("path"));
@@ -234,16 +189,27 @@ function showMap(idx) {
     )
     .join("");
   $("path").innerHTML =
-    `<b>${idx ? "建议路径" : "使用提示"}</b>${path}<p>${help}</p>`;
+    `<b>${idx ? "推荐用法" : "使用提示"}</b>${path}<p>${help}</p>`;
+  search();
 }
 showMap(0);
 
 function search() {
   const q = $("search").value.trim().toLowerCase();
+  const active = !!(q || $("stage").value || $("source").value);
+  const on = scenarios[intent][3];
+  $("atlas").hidden = active;
+  $("results").hidden = !active;
+  $("clearFilters").hidden = !active && !intent;
+  if (!active) {
+    $("results").replaceChildren();
+    return;
+  }
   $("results").innerHTML =
     all
       .filter(
         ([n, s]) =>
+          (!on || on.includes(n)) &&
           (!$("stage").value || $("stage").value === s.stage) &&
           (!$("source").value || $("source").value === s.source) &&
           [
@@ -252,11 +218,12 @@ function search() {
             s.author,
             s.summary,
             s.trigger,
+            ...Object.values(s.files).map(f => f.zh.raw),
             s.example,
             s.response,
             s.tradeoff,
             s.advice,
-            s.files["SKILL.md"].zh.raw,
+            ...Object.keys(s.files),
             s.files["SKILL.md"].en.raw,
           ]
             .join(" ")
@@ -270,6 +237,11 @@ function search() {
       .join("") || "<p>没有匹配的技能，试试清空条件。</p>";
 }
 ["search", "stage", "source"].forEach((k) => ($(k).oninput = search));
+$("clearFilters").onclick = () => {
+  for (const id of ["search", "stage", "source"]) $(id).value = "";
+  showMap(0);
+  $("search").focus();
+};
 function list() {
   const q = $("find").value.trim().toLowerCase();
   $("choices").innerHTML =
@@ -298,21 +270,6 @@ function list() {
 }
 $("find").oninput = $("grade").oninput = $("choiceStage").oninput = list;
 const link = (n, p) => "#skill/" + n + "/" + encodeURIComponent(p);
-function graph() {
-  $("edges").innerHTML = all
-    .map(
-      ([n, s]) =>
-        `<div class="edge">${tag(n)}<div><b>随包资料与前提</b><p>${esc(s.required)}</p>${Object.keys(
-          s.files,
-        )
-          .filter((p) => p !== "SKILL.md")
-          .map((p) => `<a href="${link(n, p)}">${esc(p)}</a>`)
-          .join(
-            "",
-          )}</div><div><b>可选</b><p>${esc(s.optional)}</p></div></div>`,
-    )
-    .join("");
-}
 const decisionLabels = {
   融合: "已融合 · 不单独安装",
   核心: "核心 · 已收录",
@@ -332,6 +289,15 @@ function decision({ source, grade = "核心", tradeoff, advice }) {
   </section>`;
 }
 
+// A relationship explains how evidence moves. Only verify can dispatch its branches.
+const handoffs = ["code-review", "blast-radius", "verification-kit"];
+function related(n) {
+  const skillLink = (name) => `<a href="#skill/${name}">${name}</a>`;
+  if (n === "verify") return `复用 ${skillLink("tdd")} 的有效结果。按风险交接 ${handoffs.map(skillLink).join("、")}，已有证据足够时跳过。`;
+  if (handoffs.includes(n)) return `可直接点名。自动介入时只接收本轮 ${skillLink("verify")} 的明确交接，不递归派发。`;
+  if (n === "tdd") return `开发结果可供 ${skillLink("verify")} 验收时复用，无需重复运行同一检查。`;
+  return "";
+}
 let mode = "zh";
 let prefix = "/";
 function detail(n, file) {
@@ -339,9 +305,9 @@ function detail(n, file) {
     pair = s.files[file];
   const fields = {
     调用方式: s.trigger,
-    配套材料: s.required,
-
+    使用建议: s.optional,
   };
+  const relation = related(n);
   const sourceURL = repoLink(s.source) + "/blob/" + s.commit + "/" + s.demoRef;
   $("detail").innerHTML = `
     <div class="intro example">
@@ -365,7 +331,14 @@ function detail(n, file) {
       </div>
       ${decision(s)}
       <details class="notes">
-        <summary>调用方式、配套材料与上游来源</summary>
+        <summary>调用条件、依赖与来源</summary>
+        ${relation ? `<p class="relation">${relation}</p>` : ""}
+        <div id="references"><strong>随包资料</strong>
+          ${Object.keys(s.files).length === 1 ? "入口可独立阅读" : Object.keys(s.files)
+            .filter(path => path !== "SKILL.md")
+            .map(path => `<a href="${link(n, path)}">${esc(path)} ↗</a>`).join("")}
+        </div>
+
         <dl>${Object.entries(fields)
           .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
           .join("")}</dl>
@@ -474,7 +447,7 @@ $("jump").onclick = () => {
     tools.offsetHeight;
   $("file").focus({ preventScroll: true });
 };
-let originHash = "#map";
+let originHash = "#flow";
 let scrollYBeforeOpen = 0;
 let trigger;
 function openDrawer(title, source) {
@@ -598,15 +571,15 @@ function route() {
   if (drawer.open) {
     drawer.close();
     $("detail").replaceChildren();
-    if ((location.hash || "#map") === originHash) {
+    if ((location.hash || "#flow") === originHash) {
       window.scrollTo(0, scrollYBeforeOpen);
       trigger?.focus({ preventScroll: true });
       return;
     }
   }
-  if (!["map", "catalog", "graph", "selection", "guide"].includes(id))
-    id = "map";
-  originHash = location.hash || "#map";
+  if (id === "catalog" || id === "graph") id = "map";
+  if (!["flow", "map", "selection", "guide"].includes(id)) id = "flow";
+  originHash = location.hash || "#flow";
   if (id === "guide") {
     if (!Object.hasOwn(chapters, name)) name = "installation";
     $("chapters").innerHTML = Object.entries(chapters)
@@ -622,8 +595,7 @@ function route() {
       );
     $("manual").innerHTML = docs[name];
   }
-  if (id === "graph") graph();
-  if (id === "catalog") search();
+  if (id === "map") search();
   if (id === "selection") list();
   document
     .querySelectorAll("main>section")
