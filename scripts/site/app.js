@@ -290,11 +290,13 @@ function decision({ source, grade = "核心", tradeoff, advice }) {
 }
 
 // A relationship explains how evidence moves. Only verify can dispatch its branches.
-const handoffs = ["code-review", "blast-radius", "verification-kit"];
+const handoffs = [...document.querySelectorAll(".delegated .branches a")].map(
+  (link) => link.hash.slice("#skill/".length),
+);
 function related(n) {
   const skillLink = (name) => `<a href="#skill/${name}">${name}</a>`;
-  if (n === "verify") return `复用 ${skillLink("tdd")} 的有效结果。按风险交接 ${handoffs.map(skillLink).join("、")}，已有证据足够时跳过。`;
-  if (handoffs.includes(n)) return `可直接点名。自动介入时只接收本轮 ${skillLink("verify")} 的明确交接，不递归派发。`;
+  if (n === "verify") return `复用 ${skillLink("tdd")} 的有效结果。可按需间接调用 ${handoffs.map(skillLink).join("、")}，已有证据足够时跳过。`;
+  if (handoffs.includes(n)) return `可手动点名。自动流程中仅由本轮 ${skillLink("verify")} 间接调用，结果交回主 Agent，不再派发。`;
   if (n === "tdd") return `开发结果可供 ${skillLink("verify")} 验收时复用，无需重复运行同一检查。`;
   return "";
 }

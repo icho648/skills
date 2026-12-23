@@ -42,11 +42,28 @@ def check(page, mobile):
     expect(el("nav a")).to_have_count(4)
     expect(el("#flow .step")).to_have_count(4)
     active = {n for n, item in SKILLS.items() if item["trigger"] != "仅手动"}
-    links = el('#flow a[href^="#skill/"]').evaluate_all("els => els.map(a => a.hash)")
+    links = el('.pipeline a[href^="#skill/"], .learn a[href^="#skill/"]').evaluate_all(
+        "els => els.map(a => a.hash)"
+    )
     assert sorted(links) == sorted("#skill/" + name for name in active)
-    assert el(".lane:has(.step[href='#skill/verify']) .branches a").evaluate_all(
-        "els=>els.map(a=>a.hash)"
-    ) == ["#skill/code-review", "#skill/blast-radius", "#skill/verification-kit"]
+    indirect = el(
+        ".lane:has(.step[href='#skill/verify']) .delegated .branches a"
+    ).evaluate_all("els=>els.map(a=>a.hash)")
+    assert indirect == [
+        "#skill/code-review",
+        "#skill/blast-radius",
+        "#skill/verification-kit",
+    ]
+    assert set(indirect) == {
+        "#skill/" + n
+        for n, item in SKILLS.items()
+        if "仅由本轮 verify" in item["trigger"]
+    }
+    assert len(set(links) - set(indirect)) == 6
+    expect(el("#handoffTitle")).to_have_text("verify 按需间接调用")
+    expect(el(".returnLine")).to_contain_text("不再派发")
+    expect(el(".evidenceLine")).to_contain_text("证据")
+    expect(el(".handoffExample div")).to_have_text("verify → blast-radius")
     expect(el('.learn a[href="#skill/teach"]')).to_be_visible()
     fits()
     shot("flow-mobile" if mobile else "flow")
@@ -64,6 +81,26 @@ def check(page, mobile):
         page.keyboard.press("Escape")
         expect(el("#drawer")).to_be_hidden()
         expect(opener).to_be_focused()
+    el("#flowMethods summary").click()
+    expect(el(".methodGrid")).to_be_visible()
+    expect(el(".methodGrid")).to_contain_text("仍需手动发起")
+    fits()
+    method_links = el("#flowMethods a")
+    expect(method_links).to_have_count(12)
+    for ref in method_links.all():
+        hash_value = ref.get_attribute("href")
+        prefix, name, path = hash_value.split("/")
+        ref.click()
+        expect(el("#drawer")).to_be_visible()
+        if prefix == "#skill":
+            expect(el("#detailTitle")).to_contain_text(name)
+            expect(el("#file")).to_have_value(path.replace("%2F", "/"))
+        else:
+            expect(el(".review #detailTitle")).to_have_text(path)
+        page.keyboard.press("Escape")
+        expect(el("#drawer")).to_be_hidden()
+        expect(ref).to_be_focused()
+    el("#flowMethods summary").click()
     el(".manualLink a").click()
     expect(el("#map")).to_be_visible()
     expect(el("#flow")).to_be_hidden()
@@ -354,7 +391,7 @@ def check(page, mobile):
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 27 bilingual skills; 102 decisions; 9 conditional skills; 5 intents; no network",
+        "reference links; 27 bilingual skills; 102 decisions; 6 direct + 3 indirect skills; 12 method links; 5 intents; no network",
     )
 
 

@@ -1565,3 +1565,89 @@ a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
 }
 .relation { margin-top: 12px; }
 .relation a { color: var(--accent); font-family: var(--mono); text-decoration: underline; }
+
+/* Only the three children of verify are indirect calls. */
+#flow { --handoff: #96620c; }
+.dark #flow { --handoff: #ffcf59; }
+.legend .handoffKey::before {
+  height: 8px;
+  width: 23px;
+  border: solid var(--handoff);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-2px);
+}
+.evidenceLine {
+  display: block;
+  margin-top: 7px;
+  color: var(--accent);
+}
+.delegated {
+  --wire: var(--handoff);
+  padding-top: 16px;
+  margin-left: 10px;
+  border-left: 2px solid var(--wire);
+  position: relative;
+}
+.delegated h3, .returnLine {
+  padding-left: 17px;
+  font-size: 13px;
+  color: var(--handoff);
+}
+.delegated h3 code { background: transparent; font-size: inherit; padding: 0; }
+.delegated .branches a { margin-top: 10px; border-left: 3px solid var(--wire); }
+.delegated .branches a::before { display: none; }
+.delegated .branches a::after {
+  left: calc(-1 * var(--branch) - 3px);
+  border-top: 2px solid var(--wire);
+}
+.returnLine {
+  font-weight: 600;
+  margin: 12px 0 0;
+}
+.handoffExample {
+  margin: 26px 0 0 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 13px;
+}
+.handoffExample h3 { font-size: 13px; color: var(--handoff); margin-bottom: 7px; }
+.handoffExample strong { font-size: 15px; }
+.handoffExample p { margin: 6px 0; }
+.handoffExample div { margin: 10px 0; color: var(--handoff); overflow-wrap: anywhere; }
+.handoffExample code { font: bold 13px var(--mono); }
+#flowMethods { border-top: 1px solid var(--line); }
+#flowMethods summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+}
+#flowMethods summary::-webkit-details-marker { display: none; }
+#flowMethods summary:hover { color: var(--accent); }
+#flowMethods summary::before { content: "+"; font: bold 20px var(--mono); }
+#flowMethods[open] summary::before { content: "−"; }
+#flowMethods small { font-weight: 400; }
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 26px;
+  padding: 6px 0 20px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.methodGrid h3 { font-size: 16px; }
+.methodGrid p { margin: 8px 0; line-height: 1.75; }
+.methodGrid a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) {
+  .legend { flex-wrap: wrap; gap: 10px 16px; }
+  .legend span::before { width: 18px; }
+  .legend .handoffKey::before { width: 15px; }
+  .delegated { margin-left: 16px; }
+  .handoffExample { margin: 18px 0 0 18px; }
+  .methodGrid { grid-template-columns: 1fr; gap: 10px; }
+  #flowMethods summary { gap: 2px 8px; }
+}

@@ -19,9 +19,9 @@
     <div>
       <div class="eyebrow"><i></i>AI ENGINEERING &nbsp;/&nbsp; WORKFLOW</div>
       <h1 id="flowTitle">从一句需求到交付<span>.</span></h1>
-      <p>直接描述要做的事，附上已有文档。Agent 可按需调用以下 9 个技能。</p>
+      <p>6 个技能可由任务直接触发，另有 3 个只在验收时由 verify 间接调用。</p>
     </div>
-    <div class="legend"><span>开发流程</span><span>按需介入</span></div>
+    <div class="legend"><span>开发流程</span><span>直接触发</span><span class="handoffKey">间接调用</span></div>
   </div>
   <div class="pipeline" aria-label="开发与验收路径">
     <div class="lane">
@@ -39,19 +39,23 @@
         <small>02 / BUILD</small><h2>编码实施</h2><p>选定改动范围，小步实现</p>
       </div>
       <div class="branches">
-        <a href="#skill/tdd"><b>测试先行</b><code>tdd</code><p>行为可测时先写失败测试。重构先保留原有行为基线。</p></a>
+        <a href="#skill/tdd"><b>测试先行</b><code>tdd</code><p>行为可测时先写失败测试。重构先保留原有行为基线。</p><small class="evidenceLine">测试证据 → verify 复用</small></a>
         <a href="#skill/correct"><b>防止错误重演</b><code>correct</code><p>同一根因有两个独立实例，且能在授权内安全修复并验证。</p></a>
       </div>
     </div>
     <div class="lane">
       <a class="step" href="#skill/verify">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="32" height="37" rx="3" fill="#fffef9"/><rect x="16" y="4" width="16" height="8" rx="2" fill="#ffe182"/><path d="m14 22 3 3 5-6m-8 13 3 3 5-6m4-6h8m-8 10h8"/></svg>
-        <small>03 / VERIFY ↗︎</small><h2>交付验收</h2><p>复用测试证据，按缺口补验</p>
+        <small>03 / VERIFY ↗︎</small><h2>交付验收</h2><p>复用有效证据，按风险补验</p>
       </a>
-      <div class="branches">
-        <a href="#skill/code-review"><b>审查代码</b><code>code-review</code><p>实现可能偏离需求或项目规范时，只读核对差异。</p></a>
-        <a href="#skill/blast-radius"><b>追踪影响范围</b><code>blast-radius</code><p>兼容性存疑时，追查调用方、旧数据和运行环境。</p></a>
-        <a href="#skill/verification-kit"><b>完善验证流程</b><code>verification-kit</code><p>发现可复用的验证缺口时，按权限补充或维护验证入口。</p></a>
+      <div class="delegated" role="group" aria-labelledby="handoffTitle">
+        <h3 id="handoffTitle"><code>verify</code> 按需间接调用</h3>
+        <div class="branches">
+          <a href="#skill/code-review"><b>审查代码</b><code>code-review</code><p>实现可能偏离需求或项目规范时，只读核对差异。</p></a>
+          <a href="#skill/blast-radius"><b>追踪影响范围</b><code>blast-radius</code><p>兼容性存疑时，只读追查调用方、旧数据和运行环境。</p></a>
+          <a href="#skill/verification-kit"><b>完善验证流程</b><code>verification-kit</code><p>验证入口缺失或失效时，合并缺口，每轮最多交接一次。</p></a>
+        </div>
+        <p class="returnLine">↳ 结果交回主 Agent，不再派发</p>
       </div>
     </div>
     <div class="lane">
@@ -62,8 +66,35 @@
       <div class="branches">
         <a href="#skill/retro"><b>复盘开发过程</b><code>retro</code><p>明显返工、验证错位或反复受阻时，只读复盘本轮工作。</p></a>
       </div>
+      <aside class="handoffExample">
+        <h3>一次间接调用</h3>
+        <strong>“把聊天草稿字段改名”</strong>
+        <p>新建草稿已测通过，旧版草稿能否读回还不确定。</p>
+        <div><code>verify</code> → <code>blast-radius</code></div>
+        <p>只追查旧数据的读取路径。若已有同版本的兼容性证据，这一步也可跳过。</p>
+      </aside>
     </div>
   </div>
+  <details id="flowMethods">
+    <summary>哪些方法会被一起用到？<small>随包参考与已融合方法，不增加调用次数</small></summary>
+    <div class="methodGrid">
+      <div>
+        <h3>验收与审查</h3>
+        <p><code>verify</code> 依据<a href="#skill/verify/references%2Freview-dispatch.md">审查分工</a>决定是否交接。两个只读审查可以单选、同时选或都跳过。使用独立子 Agent 还需要宿主支持和授权。</p>
+        <p><code>code-review</code> 可参考<a href="#skill/code-review/references%2Fadversarial-review.md">对抗审查</a>，<code>blast-radius</code> 可参考<a href="#skill/blast-radius/references%2Fimpact-analysis.md">影响分析</a>。两者都不互相调用。</p>
+      </div>
+      <div>
+        <h3>验证维护与性能</h3>
+        <p><code>verification-kit</code> 可核对<a href="#skill/verification-kit/references%2Ffeature-map.md">功能地图</a>，变更检查时做<a href="#skill/verification-kit/references%2Fnegative-control.md">反向验证</a>。普通产品缺陷不会触发维护。只读任务仅诊断。</p>
+        <p>涉及性能时，验收与维护共用<a href="#skill/verify/references%2Fmeasurement.md">测量规则</a>。专项评测 <code>benchmark-checklist</code> 和反例探索 <code>check-edge-cases</code> 仍需手动发起。</p>
+      </div>
+      <div>
+        <h3>开发、讲解与复盘</h3>
+        <p><code>domain-modeling</code> 可查<a href="#skill/domain-modeling/model-the-domain.md">业务约束</a>。<code>tdd</code> 可查<a href="#skill/tdd/tests.md">测试正反例</a>和<a href="#skill/tdd/mocking.md">边界模拟</a>。验收复用测试结果，无需再启动 tdd。</p>
+        <p><code>teach</code> 已融合 <a href="#review/poteto/how">how</a> 和 <a href="#review/poteto/why">why</a>。<code>retro</code> 已融合 <a href="#review/poteto/reflect">reflect</a> 的方法，不会再调用 <code>correct</code>。</p>
+      </div>
+    </div>
+  </details>
   <div class="flowNote">
     <p><strong>↶ 验收未通过</strong>　在授权范围内回到实施，复测受影响的部分。主 Agent 汇总结果，列明未验证项。</p>
     <small>这是协作规则示意。技能是否触发取决于客户端、模型和授权，点击带箭头的技能查看示例。</small>
@@ -123,7 +154,7 @@
   </div>
   <div id="detail"></div>
 </dialog>
-<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.1.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
+<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.1.1</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
 <script type="application/json" id="data">/* DATA */</script>
 <script>/* APP */</script>
 </body></html>
