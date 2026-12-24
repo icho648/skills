@@ -84,13 +84,34 @@ def verify_review(src):
 
 
 # An allowlist protects manual skills even if both package metadata files drift.
-CONDITIONAL = frozenset(
-    "domain-modeling teach tdd verify verification-kit code-review blast-radius retro correct".split()
+WORKFLOW = frozenset(
+    "domain-modeling prototype architect tdd verify retro correct".split()
 )
+HANDOFF = frozenset(
+    "verification-kit code-review blast-radius check-edge-cases".split()
+)
+INTENT = frozenset(
+    (
+        "in-your-own-words reframe sharpen grilling grill-with-docs to-questionnaire "
+        "to-tickets teach bro handoff ketchup benchmark-checklist improve-codebase-architecture no-prose"
+    ).split()
+)
+MANUAL = frozenset({"research", "arena"})
+CONDITIONAL = WORKFLOW | HANDOFF | INTENT
+POLICIES = {
+    "workflow": (WORKFLOW, "工作流介入 · "),
+    "handoff": (HANDOFF, "验收交接 · 仅由本轮 verify 交接"),
+    "intent": (INTENT, "意图匹配 · "),
+    "manual": (MANUAL, "仅手动"),
+}
 
 
 def verify_policy(name, item, folder):
+    kind = item.get("invocation")
+    if kind not in POLICIES or name not in POLICIES[kind][0]:
+        raise ValueError(f"调用类别异常 {name}")
     enabled = name in CONDITIONAL
+    label = POLICIES[kind][1]
     yaml = (folder / "agents/openai.yaml").read_text(encoding="utf-8")
     text = (folder / "SKILL.md").read_text(encoding="utf-8")
     header = text.split("---\n", 2)
@@ -103,10 +124,15 @@ def verify_policy(name, item, folder):
         .count("disable-model-invocation: " + str(not enabled).lower())
         != 1
         or header[1].splitlines().count("name: " + name) != 1
+        or not item["trigger"].startswith(label)
+        or (not enabled and item["trigger"] != label)
         or (
-            not item["trigger"].startswith("条件式自动 · ")
-            if enabled
-            else item["trigger"] != "仅手动"
+            kind == "intent"
+            and (
+                not item.get("utterance")
+                or item["trigger"] != label + item["utterance"]
+            )
         )
+        or (enabled and "仅手动调用" in header[1])
     ):
         raise ValueError(f"调用策略异常 {name}")

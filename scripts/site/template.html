@@ -19,7 +19,8 @@
     <div>
       <div class="eyebrow"><i></i>AI ENGINEERING &nbsp;/&nbsp; WORKFLOW</div>
       <h1 id="flowTitle">从一句需求到交付<span>.</span></h1>
-      <p><strong><span id="autoCount"></span> 个技能可按条件自动介入</strong>，其中 6 个由任务直接触发，3 个由 verify 间接调用。<a class="manualJump" href="#manual-only">另有 <span id="manualCount"></span> 个仅手动技能 ↓</a></p>
+      <p><strong><span id="autoCount"></span> 个技能可按条件自动调用</strong>。其中 7 个随任务介入，4 个由 verify 交接。</p>
+      <p><a class="manualJump" href="#intents"><span id="intentCount"></span> 个按意图匹配 ↓</a>　<a class="manualJump" href="#manual-only"><span id="manualCount"></span> 个需要点名 ↓</a></p>
     </div>
     <div class="legend"><span>开发流程</span><span>直接触发</span><span class="handoffKey">间接调用</span></div>
   </div>
@@ -31,6 +32,7 @@
       </div>
       <div class="branches">
         <a href="#skill/domain-modeling"><b>核对业务概念</b><code>domain-modeling</code><p>术语或状态有冲突时，只读核对代码和业务定义。</p></a>
+        <a href="#skill/prototype"><b>试出关键差异</b><code>prototype</code><p>交互取舍难以判断时，用低成本、隔离的演示验证。</p></a>
       </div>
     </div>
     <div class="lane">
@@ -39,6 +41,7 @@
         <small>02 / BUILD</small><h2>编码实施</h2><p>选定改动范围，小步实现</p>
       </div>
       <div class="branches">
+        <a href="#skill/architect"><b>确定模块边界</b><code>architect</code><p>跨模块职责、共享状态或并发协调有重要分歧时，比较方案。</p></a>
         <a href="#skill/tdd"><b>测试先行</b><code>tdd</code><p>行为可测时先写失败测试。重构先保留原有行为基线。</p><small class="evidenceLine">测试证据 → verify 复用</small></a>
         <a href="#skill/correct"><b>防止错误重演</b><code>correct</code><p>同一根因有两个独立实例，且能在授权内安全修复并验证。</p></a>
       </div>
@@ -53,6 +56,7 @@
         <div class="branches">
           <a href="#skill/code-review"><b>审查代码</b><code>code-review</code><p>实现可能偏离需求或项目规范时，只读核对差异。</p></a>
           <a href="#skill/blast-radius"><b>追踪影响范围</b><code>blast-radius</code><p>兼容性存疑时，只读追查调用方、旧数据和运行环境。</p></a>
+          <a href="#skill/check-edge-cases"><b>寻找最小反例</b><code>check-edge-cases</code><p>已有测试漏掉关键时序时，在隔离环境低成本重放。</p></a>
           <a href="#skill/verification-kit"><b>完善验证流程</b><code>verification-kit</code><p>验证入口缺失或失效时，合并缺口，每轮最多交接一次。</p></a>
         </div>
         <p class="returnLine">↳ 结果交回主 Agent，不再派发</p>
@@ -86,7 +90,7 @@
       <div>
         <h3>验证维护与性能</h3>
         <p><code>verification-kit</code> 可核对<a href="#skill/verification-kit/references%2Ffeature-map.md">功能地图</a>，变更检查时做<a href="#skill/verification-kit/references%2Fnegative-control.md">反向验证</a>。普通产品缺陷不会触发维护。只读任务仅诊断。</p>
-        <p>涉及性能时，验收与维护共用<a href="#skill/verify/references%2Fmeasurement.md">测量规则</a>。专项评测 <code>benchmark-checklist</code> 和反例探索 <code>check-edge-cases</code> 仍需手动发起。</p>
+        <p>涉及性能时，验收与维护共用<a href="#skill/verify/references%2Fmeasurement.md">测量规则</a>。明确要求专项评测才匹配 <code>benchmark-checklist</code>。验收发现具体反例风险，可交给 <code>check-edge-cases</code>，已有证据直接复用。</p>
       </div>
       <div>
         <h3>开发、讲解与复盘</h3>
@@ -99,21 +103,26 @@
     <p><strong>↶ 验收未通过</strong>　在授权范围内回到实施，复测受影响的部分。主 Agent 汇总结果，列明未验证项。</p>
     <small>这是协作规则示意。技能是否触发取决于客户端、模型和授权，点击带箭头的技能查看示例。</small>
   </div>
-  <div class="learn">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 6q8-3 14 2 6-5 14-2v20q-8-3-14 2-6-5-14-2ZM16 8v20"/></svg>
-    <div><h2>只想了解代码？</h2><p>当学习是最终目标时，Agent 可以直接讲解。要求“读懂后修复”仍会继续开发。</p></div>
-    <a href="#skill/teach">只读讲解 <code>teach</code> ↗</a>
-  </div>
+  <section id="intents" aria-labelledby="intentTitle" tabindex="-1">
+    <div class="manualLink">
+      <div>
+        <div class="eyebrow"><i></i>BY REQUEST</div>
+        <h2 id="intentTitle">说出你想要的结果</h2>
+        <p>这些技能只匹配你明确表达的目标。比如“带我读懂模块”可以触发讲解，“先读懂再修复”会继续开发。</p>
+      </div>
+    </div>
+    <ul class="requestList" id="intentList"></ul>
+  </section>
   <section id="manual-only" aria-labelledby="manualTitle" tabindex="-1">
     <div class="manualLink">
       <div>
         <div class="eyebrow"><i></i>MANUAL ONLY</div>
         <h2 id="manualTitle">需要你点名的技能</h2>
-        <p>Agent 在验收时可以核对已有性能数据。要启动专项性能评测，需点名 <code>benchmark-checklist</code>。</p>
+        <p>普通搜索和方案讨论不会启动以下专项流程。请在客户端选中技能或输入对应命令。</p>
       </div>
       <a href="#map">浏览全部 <span id="libraryCount"></span> 个技能 →</a>
     </div>
-    <div id="manualGroups"></div>
+    <ul class="requestList" id="manualList"></ul>
   </section>
 </section>
 <section id="map" hidden>
@@ -161,7 +170,7 @@
   </div>
   <div id="detail"></div>
 </dialog>
-<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.1.2</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
+<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.2.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
 <script type="application/json" id="data">/* DATA */</script>
 <script>/* APP */</script>
 </body></html>

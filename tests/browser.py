@@ -41,8 +41,10 @@ def check(page, mobile):
     expect(el("#map")).to_be_hidden()
     expect(el("nav a")).to_have_count(4)
     expect(el("#flow .step")).to_have_count(4)
-    active = {n for n, item in SKILLS.items() if item["trigger"] != "仅手动"}
-    links = el('.pipeline a[href^="#skill/"], .learn a[href^="#skill/"]').evaluate_all(
+    active = {
+        n for n, item in SKILLS.items() if item["invocation"] in {"workflow", "handoff"}
+    }
+    links = el('.pipeline a[href^="#skill/"]').evaluate_all(
         "els => els.map(a => a.hash)"
     )
     assert sorted(links) == sorted("#skill/" + name for name in active)
@@ -52,19 +54,17 @@ def check(page, mobile):
     assert indirect == [
         "#skill/code-review",
         "#skill/blast-radius",
+        "#skill/check-edge-cases",
         "#skill/verification-kit",
     ]
     assert set(indirect) == {
-        "#skill/" + n
-        for n, item in SKILLS.items()
-        if "仅由本轮 verify" in item["trigger"]
+        "#skill/" + n for n, item in SKILLS.items() if item["invocation"] == "handoff"
     }
-    assert len(set(links) - set(indirect)) == 6
+    assert len(set(links) - set(indirect)) == 7
     expect(el("#handoffTitle")).to_have_text("verify 按需间接调用")
     expect(el(".returnLine")).to_contain_text("不再派发")
     expect(el(".evidenceLine")).to_contain_text("证据")
     expect(el(".handoffExample div")).to_have_text("verify → blast-radius")
-    expect(el('.learn a[href="#skill/teach"]')).to_be_visible()
     fits()
     shot("flow-mobile" if mobile else "flow")
     for url in links:
@@ -75,7 +75,7 @@ def check(page, mobile):
         expect(el("#detail .trigger")).to_have_text(SKILLS[name]["trigger"])
         if name == "verify":
             el(".notes summary").click()
-            expect(el(".relation a")).to_have_count(4)
+            expect(el(".relation a")).to_have_count(5)
             el('.relation a[href="#skill/blast-radius"]').click()
             expect(el("#detailTitle")).to_contain_text("blast-radius")
         page.keyboard.press("Escape")
@@ -83,7 +83,7 @@ def check(page, mobile):
         expect(opener).to_be_focused()
     el("#flowMethods summary").click()
     expect(el(".methodGrid")).to_be_visible()
-    expect(el(".methodGrid")).to_contain_text("仍需手动发起")
+    expect(el(".methodGrid")).to_contain_text("明确要求专项评测")
     fits()
     method_links = el("#flowMethods a")
     expect(method_links).to_have_count(12)
@@ -101,41 +101,42 @@ def check(page, mobile):
         expect(el("#drawer")).to_be_hidden()
         expect(ref).to_be_focused()
     el("#flowMethods summary").click()
-    manual = set(SKILLS) - active
-    expect(el("#autoCount")).to_have_text("9")
-    expect(el("#manualCount")).to_have_text("18")
+    expect(el("#autoCount")).to_have_text("25")
+    expect(el("#intentCount")).to_have_text("14")
+    expect(el("#manualCount")).to_have_text("2")
     expect(el("#libraryCount")).to_have_text("27")
-    el(".manualJump").click()
-    expect(el("#manualTitle")).to_be_in_viewport()
-    expect(el("#manualGroups .manualGroup")).to_have_count(5)
-    expect(el(".manualGroup h3 small")).to_have_text(["6", "4", "2", "2", "4"])
-    manual_links = el("#manualGroups a:visible")
-    expect(manual_links).to_have_count(18)
-    assert sorted(manual_links.evaluate_all("els => els.map(a => a.hash)")) == sorted(
-        "#skill/" + name for name in manual
-    )
-    for opener in manual_links.all():
-        name = opener.get_attribute("href").split("/")[-1]
-        expect(opener.locator("strong")).to_have_text(SKILLS[name]["title"])
-        expect(opener.locator("code")).to_have_text(name)
-        opener.scroll_into_view_if_needed()
-        position = page.evaluate("scrollY")
-        opener.click()
-        expect(el("#detailTitle")).to_contain_text(name)
-        expect(el("#detail .trigger")).to_have_text("仅手动")
-        page.keyboard.press("Escape")
-        expect(el("#drawer")).to_be_hidden()
-        expect(opener).to_be_focused()
-        assert abs(page.evaluate("scrollY") - position) < 2, name
-    # Fresh deep link. Reloading can restore the reader's previous scroll position.
-    page.goto("about:blank")
-    page.goto(URL + "#manual-only")
-    expect(el("#manualTitle")).to_be_in_viewport()
+    seen = list(links)
+    for kind, anchor in (("intent", "intents"), ("manual", "manual-only")):
+        el(f'.manualJump[href="#{anchor}"]').click()
+        expect(el(f"#{kind}Title")).to_be_in_viewport()
+        for opener in el(f"#{kind}List a:visible").all():
+            url = opener.get_attribute("href")
+            seen.append(url)
+            name = url.split("/")[-1]
+            item = SKILLS[name]
+            assert item["invocation"] == kind
+            expect(opener.locator("strong")).to_have_text(
+                item.get("utterance", item["title"])
+            )
+            expect(opener.locator("code")).to_have_text(name)
+            opener.scroll_into_view_if_needed()
+            position = page.evaluate("scrollY")
+            opener.click()
+            expect(el("#detailTitle")).to_contain_text(name)
+            expect(el("#detail .trigger")).to_have_text(item["trigger"])
+            page.keyboard.press("Escape")
+            expect(el("#drawer")).to_be_hidden()
+            expect(opener).to_be_focused()
+            assert abs(page.evaluate("scrollY") - position) < 2, name
+        page.goto("about:blank")
+        page.goto(URL + "#" + anchor)
+        expect(el(f"#{kind}Title")).to_be_in_viewport()
+    assert sorted(seen) == sorted("#skill/" + name for name in SKILLS)
     el(".manualLink a").click()
     expect(el("#map")).to_be_visible()
     expect(el("#flow")).to_be_hidden()
     expect(el("#stages .tag")).to_have_count(27)
-    expect(el("#stages .auto")).to_have_count(9)
+    expect(el("#stages .auto")).to_have_count(25)
     fits()
     shot("mobile" if mobile else "desktop")
     sources = json.loads(
@@ -349,7 +350,7 @@ def check(page, mobile):
     expect(el(".choice")).to_have_count(27)
     fits()
     el('nav a[href="#guide"]').click()
-    for idx in range(5):
+    for idx in range(6):
         el("#chapters button").nth(idx).click()
         expect(el("#manual h1").first).to_be_visible()
         fits()
@@ -421,7 +422,7 @@ def check(page, mobile):
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 27 bilingual skills; 102 decisions; 6 direct + 3 indirect + 18 manual-only; 12 method links; 5 intents; no network",
+        "reference links; 27 bilingual skills; 102 decisions; 7 workflow + 4 indirect + 14 intent + 2 manual-only; 12 method links; 5 intents; no network",
     )
 
 

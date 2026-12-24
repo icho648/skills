@@ -186,6 +186,21 @@ def validate():
         require(
             re.search("[一-鿿]", meta["description"]) and re.search("[一-鿿]", body), n
         )
+        if n in CONDITIONAL:
+            require(
+                not any(
+                    t in body
+                    for t in (
+                        "仅显式调用",
+                        "只有用户点名",
+                        "仅在用户点名",
+                        "仅在用户明确点名",
+                        "仅在用户显式调用本技能时执行",
+                        "仅在用户明确调用时执行",
+                    )
+                ),
+                n + " 仍要求显式点名",
+            )
         policy = base / "agents/openai.yaml"
         require(
             yaml.safe_load(policy.read_text(encoding="utf-8"))["policy"][
@@ -204,7 +219,17 @@ def validate():
     )
     for n, terms in {
         "grill-with-docs": ["跨会话", "下游决定", "不自动创建工单"],
-        "verify": ["可信旧基准", "不自行更新基准", "放宽阈值", "实机结论"],
+        "verify": [
+            "可信旧基准",
+            "不自行更新基准",
+            "放宽阈值",
+            "实机结论",
+            "check-edge-cases",
+            "已有审查证据",
+        ],
+        "check-edge-cases": ["本轮 `verify`", "不递归派发", "最小反例", "已有等价验证"],
+        "prototype": ["隔离运行", "关键分歧"],
+        "architect": ["有实质分歧", "无需强凑"],
         "correct": ["两个独立实例", "同一根因"],
         "retro": ["仅在任务收尾", "不扫历史"],
         "research": ["仅在用户主动"],

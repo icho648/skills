@@ -54,6 +54,16 @@ class Packages(unittest.TestCase):
     def test_contents_and_links(self):
         validate.validate()
 
+    def test_review_and_readme_match_catalog(self):
+        guide = (ROOT / "docs/evolution.md").read_text(encoding="utf-8")
+        overview = (ROOT / "README.md").read_text(encoding="utf-8")
+        for name, item in common.catalog().items():
+            self.assertEqual(guide.count("| " + name + " |"), 1, name)
+            row = next(
+                line for line in overview.splitlines() if f"[{name}](skills/" in line
+            )
+            self.assertTrue(row.endswith("| " + item["trigger"] + " |"), name)
+
     def test_dry_run(self):
         self.assertEqual(len(self.run_cli("--dry-run").splitlines()), 27)
         self.assertFalse(self.target.exists())
@@ -80,28 +90,50 @@ class Packages(unittest.TestCase):
         self.assertEqual(rules.read_text(), "untouched")
 
     def test_policy_and_old_entries(self):
+        entries = common.catalog()
+        self.assertEqual(set(entries) - common.CONDITIONAL, {"research", "arena"})
         self.assertEqual(
-            common.CONDITIONAL,
-            {
-                "teach",
-                "tdd",
-                "domain-modeling",
-                "verify",
-                "verification-kit",
-                "code-review",
-                "blast-radius",
-                "retro",
-                "correct",
-            },
+            common.WORKFLOW,
+            set("domain-modeling prototype architect tdd verify correct retro".split()),
         )
+        self.assertEqual(
+            common.HANDOFF,
+            set("code-review blast-radius verification-kit check-edge-cases".split()),
+        )
+        self.assertEqual(len(common.INTENT), 14)
+        self.assertEqual(
+            sum(len(names) for names, _ in common.POLICIES.values()), len(entries)
+        )
+        preview = self.run_cli("--dry-run")
+        for name, item in entries.items():
+            self.assertIn(item["trigger"], preview)
+            folder = ROOT / "skills" / name
+            for kind in common.POLICIES:
+                if kind != item["invocation"]:
+                    with self.assertRaises(ValueError):
+                        common.verify_policy(name, dict(item, invocation=kind), folder)
         self.run_cli()
-        for name in ("research", "verify", "no-prose", "correct"):
+        for name in entries:
             folder = self.target / name
             rule = folder / "agents/openai.yaml"
+            original = rule.read_bytes()
             wrong = "false" if name in common.CONDITIONAL else "true"
             rule.write_text("policy:\n  allow_implicit_invocation: " + wrong + "\n")
             with self.assertRaises(ValueError):
                 common.verify_policy(name, common.catalog()[name], folder)
+            rule.write_bytes(original)
+            doc = folder / "SKILL.md"
+            body = doc.read_text(encoding="utf-8")
+            doc.write_text(
+                body.replace(
+                    "disable-model-invocation: " + wrong,
+                    "disable-model-invocation: "
+                    + ("true" if wrong == "false" else "false"),
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                common.verify_policy(name, entries[name], folder)
         for name in ("to-spec", "create-verification-skill"):
             legacy = self.target / name
             legacy.mkdir()

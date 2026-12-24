@@ -1,7 +1,7 @@
 ---
 name: improve-codebase-architecture
-description: "仅手动调用。接手陌生模块、排查反复改动的根源或决定是否值得重构时，从变更历史、状态归属和已有决策找出候选，给出改造前后对照与建议，等用户选择。"
-disable-model-invocation: true
+description: "要求诊断既有结构的维护成本、定位反复联动修改的原因或挑选重构候选时只读分析。新方案设计、单纯读代码、直接实施重构不触发。"
+disable-model-invocation: false
 ---
 
 # 找到值得投入的重构

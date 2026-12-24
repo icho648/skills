@@ -1,7 +1,7 @@
 ---
 name: to-questionnaire
-description: "仅手动调用。把需要他人补充的事实和决定整理成一份可异步填写或开会使用的 Markdown 问卷。"
-disable-model-invocation: true
+description: "要求整理给他人填写或会上使用的问题清单、问卷时使用。普通追问或直接向用户访谈不触发。不代发。"
+disable-model-invocation: false
 ---
 
 # 向知情人补齐信息

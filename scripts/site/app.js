@@ -12,6 +12,7 @@ const chapters = {
   architecture: "作者与方法",
   translation: "翻译说明",
   maintenance: "上游管理",
+  evolution: "技能复审",
   changes: "版本与致谢",
 };
 // These are manual intents. Membership does not affect runtime invocation.
@@ -32,29 +33,23 @@ const esc = (s) =>
     .replaceAll('"', "&quot;");
 const paint = (n) => (skills[n].source === "poteto" ? "yellow" : "blue");
 const tag = (n, on = null) =>
-  `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${skills[n].trigger === "仅手动" ? "" : '<span class="auto" title="条件式自动调用">●</span> '}${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
-// Keep the homepage in sync with the library's intent groups and call policy.
-function showManualOnly() {
-  const manual = new Set(all.filter(([, s]) => s.trigger === "仅手动").map(([n]) => n));
-  $("autoCount").textContent = all.length - manual.size;
-  $("manualCount").textContent = manual.size;
-  $("libraryCount").textContent = all.length;
-  $("manualGroups").innerHTML = scenarios.slice(1).map(([label, , , names]) => {
-    const entries = names.filter((name) => manual.has(name));
-    if (!entries.length) return "";
-    return `<section class="manualGroup">
-      <h3>${esc(label)} <small>${entries.length}</small></h3>
-      <ul>${entries.map((name) => `<li>
-        <a href="#skill/${name}">
-          <strong>${esc(skills[name].title)}</strong>
-          <code>${esc(name)}</code>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </li>`).join("")}</ul>
-    </section>`;
-  }).join("");
+  `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${skills[n].invocation === "manual" ? "" : '<span class="auto" title="${esc(skills[n].trigger)}">●</span> '}${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
+// Each entry appears once on the homepage. The library also includes workflow skills.
+function showRequests(kind) {
+  const items = all.filter(([, skill]) => skill.invocation === kind);
+  $(kind + "Count").textContent = items.length;
+  $(kind + "List").innerHTML = items.map(([name, skill]) => `<li>
+    <a href="#skill/${name}">
+      <strong>${esc(skill.utterance || skill.title)}</strong>
+      <code>${esc(name)}</code>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </li>`).join("");
 }
-showManualOnly();
+showRequests("intent");
+showRequests("manual");
+$("autoCount").textContent = all.filter(([, s]) => s.invocation !== "manual").length;
+$("libraryCount").textContent = all.length;
 
 const select = (target, items) =>
   Object.entries(items).forEach(([k, v]) => $(target).add(new Option(v, k)));
@@ -341,7 +336,7 @@ function detail(n, file) {
       <div class="exchange">
         <div class="prompt">
           <div class="speaker">
-            <b>你输入</b>
+            <b>手动调用示例</b>
             <button id="prefix" type="button" title="切换调用格式"></button>
             <button id="copy" type="button" aria-live="polite">复制</button>
           </div>
@@ -628,9 +623,10 @@ function route() {
   document
     .querySelectorAll("nav a")
     .forEach((el) => el.classList.toggle("active", el.hash === "#" + id));
-  if (location.hash === "#manual-only") {
-    $("manual-only").focus({ preventScroll: true });
-    $("manual-only").scrollIntoView();
+  if (location.hash === "#manual-only" || location.hash === "#intents") {
+    const target = $(location.hash.slice(1));
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
   } else {
     window.scrollTo(0, 0);
   }

@@ -1,7 +1,7 @@
 ---
 name: grill-with-docs
-description: "仅手动调用。围绕设计分轮访谈，同步梳理领域概念，按授权记录词汇和架构决策。"
-disable-model-invocation: true
+description: "用户同时要求分轮讨论和记录设计决定、业务词汇或决策依赖时使用。单纯访谈、总结会议或更新文档不触发。默认给草稿，写入需授权。"
+disable-model-invocation: false
 ---
 
 # 追问并整理领域记录

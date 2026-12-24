@@ -90,7 +90,13 @@ def main():
     )
     docs = {
         p: page(content("docs/" + p + ".md"))
-        for p in ("installation", "architecture", "translation", "maintenance")
+        for p in (
+            "installation",
+            "architecture",
+            "translation",
+            "maintenance",
+            "evolution",
+        )
     }
     docs["changes"] = page(
         content("CHANGELOG.md") + "\n" + content("THIRD_PARTY_NOTICES.md")

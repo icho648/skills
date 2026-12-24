@@ -131,9 +131,9 @@
           "skills/improve-codebase-architecture/SKILL.md"
         ],
         "local_sha256": {
-          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2",
+          "skills/architect/SKILL.md": "ac9b14f300391e21cac06b062eaa6908bb585eb2253c9fca4e943d556dce9019",
           "skills/architect/references/design/guide.md": "4917c6dcef7c6be6f52fe269af7f0a783cc82a67860fbd67a49a83d287405a4b",
-          "skills/improve-codebase-architecture/SKILL.md": "5c818e0688f6660cb925f2dec5422773981936fd2dbb3c2457648f79f564d41b"
+          "skills/improve-codebase-architecture/SKILL.md": "e3b54725856cbbd381c3501a21375e2c32fff4e63631949c5aa86938f08d9c3b"
         }
       },
       "skills/engineering/codebase-design/agents/openai.yaml": {
@@ -166,7 +166,7 @@
           "skills/domain-modeling/SKILL.md"
         ],
         "local_sha256": {
-          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b",
+          "skills/grill-with-docs/SKILL.md": "0c53e1bb27055c4f5c8ef48fe182eafff5da909e5c29df561d82f76eb6082c7f",
           "skills/domain-modeling/SKILL.md": "d8e6fa274e7b429c91865cb142f189c01c6b359f0612eac35fed9028220fb3c7"
         }
       },
@@ -185,7 +185,7 @@
           "skills/grill-with-docs/SKILL.md"
         ],
         "local_sha256": {
-          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b"
+          "skills/grill-with-docs/SKILL.md": "0c53e1bb27055c4f5c8ef48fe182eafff5da909e5c29df561d82f76eb6082c7f"
         }
       },
       "skills/engineering/grill-with-docs/agents/openai.yaml": {
@@ -211,7 +211,7 @@
           "skills/improve-codebase-architecture/references/report.md"
         ],
         "local_sha256": {
-          "skills/improve-codebase-architecture/SKILL.md": "5c818e0688f6660cb925f2dec5422773981936fd2dbb3c2457648f79f564d41b",
+          "skills/improve-codebase-architecture/SKILL.md": "e3b54725856cbbd381c3501a21375e2c32fff4e63631949c5aa86938f08d9c3b",
           "skills/improve-codebase-architecture/references/report.md": "59462a5f7142a555ec376fd2172de5cab0c4a24fc49da4ffb74d253309bf6f0e"
         }
       },
@@ -241,7 +241,7 @@
           "skills/prototype/SKILL.md"
         ],
         "local_sha256": {
-          "skills/prototype/SKILL.md": "1b08967aab534a965602f3b21ec22c5cdf77d564c86397532b839fab8714f104"
+          "skills/prototype/SKILL.md": "710e05484d47eefa22b5361380dfa635fa0a3f3e2cc8985a1b151cad493c43ac"
         }
       },
       "skills/engineering/prototype/UI.md": {
@@ -396,7 +396,7 @@
           "skills/to-tickets/references/to-spec.md"
         ],
         "local_sha256": {
-          "skills/to-tickets/SKILL.md": "0d222252a015348784061585a0c2a6b6662181c4518604acb3badb5bbc0e62f7",
+          "skills/to-tickets/SKILL.md": "ad2fc6129fbb34adb552459e06bf0c0d53239a8b198aace29fe56b49dcf39c1c",
           "skills/to-tickets/references/to-spec.md": "cf83a10f38cd192e10906cab2e15701f75a3a7e8547b591f50b75b36170ee55d"
         }
       },
@@ -415,7 +415,7 @@
           "skills/to-tickets/SKILL.md"
         ],
         "local_sha256": {
-          "skills/to-tickets/SKILL.md": "0d222252a015348784061585a0c2a6b6662181c4518604acb3badb5bbc0e62f7"
+          "skills/to-tickets/SKILL.md": "ad2fc6129fbb34adb552459e06bf0c0d53239a8b198aace29fe56b49dcf39c1c"
         }
       },
       "skills/engineering/to-tickets/agents/openai.yaml": {
@@ -433,7 +433,7 @@
           "skills/grill-with-docs/SKILL.md"
         ],
         "local_sha256": {
-          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b"
+          "skills/grill-with-docs/SKILL.md": "0c53e1bb27055c4f5c8ef48fe182eafff5da909e5c29df561d82f76eb6082c7f"
         }
       },
       "skills/engineering/wayfinder/agents/openai.yaml": {
@@ -479,8 +479,8 @@
           "skills/grill-with-docs/SKILL.md"
         ],
         "local_sha256": {
-          "skills/grilling/SKILL.md": "70ee78fcd827c6043fbf8c81fcda44c49a271515e413bee721a5367d55488755",
-          "skills/grill-with-docs/SKILL.md": "fcd8e585ee867c562dfbb7c7ce9b6bdb01f11b3862fd684c2f8a23865497060b"
+          "skills/grilling/SKILL.md": "ae193e85799bf64f8d973aaa11b141ed30e6589853ffef949c46c2f65581663d",
+          "skills/grill-with-docs/SKILL.md": "0c53e1bb27055c4f5c8ef48fe182eafff5da909e5c29df561d82f76eb6082c7f"
         }
       },
       "skills/productivity/grilling/agents/openai.yaml": {
@@ -498,7 +498,7 @@
           "skills/handoff/SKILL.md"
         ],
         "local_sha256": {
-          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+          "skills/handoff/SKILL.md": "46f4f774611cc0be6bfd2dcd02ea5bae02fdf47bdf38588c0bc06cfa827fcbd6"
         }
       },
       "skills/productivity/handoff/agents/openai.yaml": {
@@ -516,7 +516,7 @@
           "skills/to-questionnaire/SKILL.md"
         ],
         "local_sha256": {
-          "skills/to-questionnaire/SKILL.md": "bce901e4e4313ee1849f91abedec6c750a83d50dafb5e4ac35f69bef5c5ed82b"
+          "skills/to-questionnaire/SKILL.md": "da26e27005a19b4b3e71fe0429bc46740baf46354e32d16fa789dc641f72d7df"
         }
       },
       "skills/productivity/to-questionnaire/agents/openai.yaml": {
@@ -685,7 +685,7 @@
           "skills/architect/SKILL.md"
         ],
         "local_sha256": {
-          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+          "skills/architect/SKILL.md": "ac9b14f300391e21cac06b062eaa6908bb585eb2253c9fca4e943d556dce9019"
         }
       },
       "pstack/skills/arena/SKILL.md": {
@@ -709,9 +709,9 @@
           "skills/benchmark-checklist/SKILL.md"
         ],
         "local_sha256": {
-          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1",
+          "skills/verify/SKILL.md": "9d10ea54d8db48df09564eb2aff160538873ee6d224b97933236eaa313b5621e",
           "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
-          "skills/benchmark-checklist/SKILL.md": "1a38d31d57fac516774d3fdc4ad8a2353fe594cfbef235abe81dd3eb26d61d6a"
+          "skills/benchmark-checklist/SKILL.md": "1d8cbd56f199179e5f81aee497d7947d01b608b6f428cd9ffd5a35bba0b954a9"
         }
       },
       "pstack/skills/blast-radius/SKILL.md": {
@@ -735,7 +735,7 @@
           "skills/bro/SKILL.md"
         ],
         "local_sha256": {
-          "skills/bro/SKILL.md": "ab6e2fe2a10bad6091165e44772ee14e0f7a202c62f3a4090d745360a4bca979"
+          "skills/bro/SKILL.md": "93f962451f8832c18f7b2e231344f2d1e93d7c3b3c87c04c7fb349052450a2f8"
         }
       },
       "pstack/skills/correct/SKILL.md": {
@@ -757,7 +757,7 @@
           "skills/check-edge-cases/SKILL.md"
         ],
         "local_sha256": {
-          "skills/check-edge-cases/SKILL.md": "c74f4d6ec401311fbe66eefe7260bdd0e8ae452365a0b8df173ae1a0d94654a8"
+          "skills/check-edge-cases/SKILL.md": "afb88c825ad1419a1b852d0c01da486bf6d746adff9ae960b4b8cc53cd1cf214"
         }
       },
       "pstack/skills/create-verification-skill/SKILL.md": {
@@ -815,7 +815,7 @@
           "skills/in-your-own-words/SKILL.md"
         ],
         "local_sha256": {
-          "skills/in-your-own-words/SKILL.md": "444c67ebc92f558d5e8c98a5460c42731380e03ee247fde5fc9569651a0929a1"
+          "skills/in-your-own-words/SKILL.md": "fb68b948690367dd410d48fc6eaa8292214fb4026578d168192772cad1987e3b"
         }
       },
       "pstack/skills/interrogate/SKILL.md": {
@@ -839,7 +839,7 @@
           "skills/ketchup/SKILL.md"
         ],
         "local_sha256": {
-          "skills/ketchup/SKILL.md": "7fb2c6a7239754f4e8cf36feea78566e9b3ff8d8ce3a902014129521b625a48b"
+          "skills/ketchup/SKILL.md": "2c37619e9da587be0e3a581f296e25ec1bb4c7b74cd5be6a8720b38aac543e80"
         }
       },
       "pstack/skills/maintain-formal-verification-skill/SKILL.md": {
@@ -850,7 +850,7 @@
           "skills/check-edge-cases/SKILL.md"
         ],
         "local_sha256": {
-          "skills/check-edge-cases/SKILL.md": "c74f4d6ec401311fbe66eefe7260bdd0e8ae452365a0b8df173ae1a0d94654a8"
+          "skills/check-edge-cases/SKILL.md": "afb88c825ad1419a1b852d0c01da486bf6d746adff9ae960b4b8cc53cd1cf214"
         }
       },
       "pstack/skills/maintain-verification-skill/SKILL.md": {
@@ -876,7 +876,7 @@
           "skills/no-prose/SKILL.md"
         ],
         "local_sha256": {
-          "skills/no-prose/SKILL.md": "f41535589a8ae256146e2e225ddc7a1d59df87e97539dc83c04998ae43f24356"
+          "skills/no-prose/SKILL.md": "a892debc10f6b6e58baf2cce7f65c6646772f63612d76f30565a627d3d2b2ad1"
         }
       },
       "pstack/skills/poteto-mode/SKILL.md": {
@@ -896,7 +896,7 @@
           "skills/no-prose/references/eval.md"
         ],
         "local_sha256": {
-          "skills/no-prose/SKILL.md": "f41535589a8ae256146e2e225ddc7a1d59df87e97539dc83c04998ae43f24356",
+          "skills/no-prose/SKILL.md": "a892debc10f6b6e58baf2cce7f65c6646772f63612d76f30565a627d3d2b2ad1",
           "skills/no-prose/references/eval.md": "23479fa552629222dd7d75c7f5ca5e6e8923fad2591c0ca1f257ef2603d126f4"
         }
       },
@@ -908,7 +908,7 @@
           "skills/handoff/SKILL.md"
         ],
         "local_sha256": {
-          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+          "skills/handoff/SKILL.md": "46f4f774611cc0be6bfd2dcd02ea5bae02fdf47bdf38588c0bc06cfa827fcbd6"
         }
       },
       "pstack/skills/poteto-mode/playbooks/session-pickup.md": {
@@ -919,7 +919,7 @@
           "skills/handoff/SKILL.md"
         ],
         "local_sha256": {
-          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+          "skills/handoff/SKILL.md": "46f4f774611cc0be6bfd2dcd02ea5bae02fdf47bdf38588c0bc06cfa827fcbd6"
         }
       },
       "pstack/skills/poteto-mode/playbooks/visual-parity.md": {
@@ -930,7 +930,7 @@
           "skills/verify/SKILL.md"
         ],
         "local_sha256": {
-          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1"
+          "skills/verify/SKILL.md": "9d10ea54d8db48df09564eb2aff160538873ee6d224b97933236eaa313b5621e"
         }
       },
       "pstack/skills/principle-boundary-discipline/SKILL.md": {
@@ -941,7 +941,7 @@
           "skills/architect/SKILL.md"
         ],
         "local_sha256": {
-          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+          "skills/architect/SKILL.md": "ac9b14f300391e21cac06b062eaa6908bb585eb2253c9fca4e943d556dce9019"
         }
       },
       "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": {
@@ -954,7 +954,7 @@
         ],
         "local_sha256": {
           "skills/correct/SKILL.md": "0adba9bb09763e78bb888ab24b34cbe55c7d4aad791963ca1a6ebb6c4566249d",
-          "skills/no-prose/SKILL.md": "f41535589a8ae256146e2e225ddc7a1d59df87e97539dc83c04998ae43f24356"
+          "skills/no-prose/SKILL.md": "a892debc10f6b6e58baf2cce7f65c6646772f63612d76f30565a627d3d2b2ad1"
         }
       },
       "pstack/skills/principle-exhaust-the-design-space/SKILL.md": {
@@ -965,7 +965,7 @@
           "skills/prototype/SKILL.md"
         ],
         "local_sha256": {
-          "skills/prototype/SKILL.md": "1b08967aab534a965602f3b21ec22c5cdf77d564c86397532b839fab8714f104"
+          "skills/prototype/SKILL.md": "710e05484d47eefa22b5361380dfa635fa0a3f3e2cc8985a1b151cad493c43ac"
         }
       },
       "pstack/skills/principle-experience-first/SKILL.md": {
@@ -976,7 +976,7 @@
           "skills/prototype/SKILL.md"
         ],
         "local_sha256": {
-          "skills/prototype/SKILL.md": "1b08967aab534a965602f3b21ec22c5cdf77d564c86397532b839fab8714f104"
+          "skills/prototype/SKILL.md": "710e05484d47eefa22b5361380dfa635fa0a3f3e2cc8985a1b151cad493c43ac"
         }
       },
       "pstack/skills/principle-explain-the-number/SKILL.md": {
@@ -992,11 +992,11 @@
           "skills/benchmark-checklist/references/measurement.md"
         ],
         "local_sha256": {
-          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1",
+          "skills/verify/SKILL.md": "9d10ea54d8db48df09564eb2aff160538873ee6d224b97933236eaa313b5621e",
           "skills/verify/references/measurement.md": "67f63e2c6374658f5ad9411830a0fc164c2d8b58442aa24310fb5f974707935f",
           "skills/verification-kit/SKILL.md": "2af83cccc9ca3851b392188c0499b5ba35297df14940d5c8f3d9f8a7d8669086",
           "skills/verification-kit/references/measurement.md": "67f63e2c6374658f5ad9411830a0fc164c2d8b58442aa24310fb5f974707935f",
-          "skills/benchmark-checklist/SKILL.md": "1a38d31d57fac516774d3fdc4ad8a2353fe594cfbef235abe81dd3eb26d61d6a",
+          "skills/benchmark-checklist/SKILL.md": "1d8cbd56f199179e5f81aee497d7947d01b608b6f428cd9ffd5a35bba0b954a9",
           "skills/benchmark-checklist/references/measurement.md": "67f63e2c6374658f5ad9411830a0fc164c2d8b58442aa24310fb5f974707935f"
         }
       },
@@ -1008,7 +1008,7 @@
           "skills/architect/SKILL.md"
         ],
         "local_sha256": {
-          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+          "skills/architect/SKILL.md": "ac9b14f300391e21cac06b062eaa6908bb585eb2253c9fca4e943d556dce9019"
         }
       },
       "pstack/skills/principle-minimize-reader-load/SKILL.md": {
@@ -1019,7 +1019,7 @@
           "skills/improve-codebase-architecture/SKILL.md"
         ],
         "local_sha256": {
-          "skills/improve-codebase-architecture/SKILL.md": "5c818e0688f6660cb925f2dec5422773981936fd2dbb3c2457648f79f564d41b"
+          "skills/improve-codebase-architecture/SKILL.md": "e3b54725856cbbd381c3501a21375e2c32fff4e63631949c5aa86938f08d9c3b"
         }
       },
       "pstack/skills/principle-model-the-domain/SKILL.md": {
@@ -1045,9 +1045,9 @@
           "skills/verify/references/review-dispatch.md"
         ],
         "local_sha256": {
-          "skills/verify/SKILL.md": "36ecec63bd8362ba1d6460f28d19c229b6b52fd43888a4cf4a57231055791ac1",
+          "skills/verify/SKILL.md": "9d10ea54d8db48df09564eb2aff160538873ee6d224b97933236eaa313b5621e",
           "skills/verify/references/report.md": "dbe4039e2c4880d936408860138e046682caa214a2fd496dddbe2eb1d97e3d16",
-          "skills/verify/references/review-dispatch.md": "03a841cb70d3ed2d91f521f5eff0d09259280f36db10236e45c659f867aefb86"
+          "skills/verify/references/review-dispatch.md": "ba1e5c870aaea51b240e81e97324fcdff8d7b4c7879c018b3ea96fa7b4a0852b"
         }
       },
       "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": {
@@ -1058,7 +1058,7 @@
           "skills/architect/SKILL.md"
         ],
         "local_sha256": {
-          "skills/architect/SKILL.md": "fa4047dda7bd10a4c9536a24c22e9043f3961daed73691a2826972758734c2b2"
+          "skills/architect/SKILL.md": "ac9b14f300391e21cac06b062eaa6908bb585eb2253c9fca4e943d556dce9019"
         }
       },
       "pstack/skills/principle-test-behavior-not-implementation/SKILL.md": {
@@ -1091,7 +1091,7 @@
           "skills/reframe/SKILL.md"
         ],
         "local_sha256": {
-          "skills/reframe/SKILL.md": "0b7f36a43687ff219ba0572910fd0fb6471b1666450ce39c64a4327884660b84"
+          "skills/reframe/SKILL.md": "c07b220f93984959958e23a49f9a4028b7f999084d64c370ef7321cf752a309c"
         }
       },
       "pstack/skills/sharpen/SKILL.md": {
@@ -1102,7 +1102,7 @@
           "skills/sharpen/SKILL.md"
         ],
         "local_sha256": {
-          "skills/sharpen/SKILL.md": "18de5978e70326cc1b9a742812128f239854d4236abe244ace3ccb2c6c3596f9"
+          "skills/sharpen/SKILL.md": "b8a3fb99cb0dca236e61701d33650cc171cf4fcad038dec4e7a501cdad73bd88"
         }
       },
       "pstack/skills/show-me-your-work/SKILL.md": {
@@ -1113,7 +1113,7 @@
           "skills/handoff/SKILL.md"
         ],
         "local_sha256": {
-          "skills/handoff/SKILL.md": "911d8594080a00e4c95b902e657bd7e621a5aa342f8286149626e57dd49b81eb"
+          "skills/handoff/SKILL.md": "46f4f774611cc0be6bfd2dcd02ea5bae02fdf47bdf38588c0bc06cfa827fcbd6"
         }
       },
       "pstack/skills/show-me-your-work/references/decision-log-template.tsv": {

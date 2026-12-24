@@ -1,10 +1,12 @@
 ---
 name: grilling
-description: "围绕计划、决策或想法持续追问。需要检验思路或明确发起 grill 访谈时使用。"
-disable-model-invocation: true
+description: "要求通过多轮追问推敲方案时使用。普通澄清、直接开发、异步问卷不触发。明确要边谈边记录决定时优先 grill-with-docs。"
+disable-model-invocation: false
 ---
 
 # 检验计划和设计
+
+只有明确要求互动访谈时才启动。普通开发遇到一个阻塞点，直接澄清即可。要求边谈边留存决定时用带记录的访谈，避免重复询问。
 
 从目标开始列出待决定的分支与依赖。先读现有资料和代码查清事实，查不到才问。把真正需要用户判断的取舍留给用户。
 
