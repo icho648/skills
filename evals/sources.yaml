@@ -1,0 +1,28 @@
+poly:
+  host: huggingface
+  repo: AmazonScience/SWE-PolyBench
+  purpose: 真实项目修复，按组件库、编译器、三维引擎各抽一组
+  projects:
+  - mui/material-ui
+  - sveltejs/svelte
+  - mrdoob/three.js
+sb:
+  host: github
+  repo: benchflow-ai/skillsbench
+  purpose: 公开 Web 题，浏览器验收功能、视觉与性能
+multi:
+  host: huggingface
+  repo: SWE-bench/SWE-bench_Multimodal
+  purpose: Multimodal 开发集，按真实问题与附件验收
+together:
+  host: huggingface
+  repo: yfwu/SWE-Together
+  purpose: swerebench 评分层中至少两个用户意图的任务
+review:
+  host: github
+  repo: review-bench/ReviewBench
+  purpose: JavaScript 和 TypeScript 的 PR，分别看漏报与误报
+handoff:
+  host: huggingface
+  repo: kc-academy/handoff-debt
+  purpose: 每个 Issue 仅取 Qwen 首次验证后的交接节点

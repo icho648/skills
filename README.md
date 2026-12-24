@@ -1,12 +1,22 @@
 # skills
 
-27 个独立的中文 AI 工程技能。全部可手动调用，其中 25 个允许按条件自动调用，research 和 arena 仅手动。
+28 个独立的中文 AI 工程技能。全部可手动调用，其中 25 个允许按条件自动调用，research、arena 和 skills-help 仅手动。
 
 [在线工作流地图](https://icho648.github.io/skills/) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
 
-[自动工作流](https://icho648.github.io/skills/#flow)展示 7 个可随任务介入的技能和 4 个由本轮 verify 按需交接的技能。另有 [14 个按明确意图匹配的技能](https://icho648.github.io/skills/#intents)，例如“把这份 PRD 拆成工单”。[2 个需要点名](https://icho648.github.io/skills/#manual-only)的技能保留显式调用。所有入口都能独立安装和手动使用。
+[自动工作流](https://icho648.github.io/skills/#flow)展示 7 个可随任务介入的技能和 4 个由本轮 verify 按需交接的技能。另有 [14 个按明确意图匹配的技能](https://icho648.github.io/skills/#intents)，例如“把这份 PRD 拆成工单”。[3 个需要点名](https://icho648.github.io/skills/#manual-only)的技能保留显式调用。所有入口都能独立安装和手动使用。
 
-[模型升级时如何复审 27 个技能](docs/evolution.md)逐项区分通用能力、项目事实和个人约定，并给出正反例。评估不改变收录范围。
+[手动技能库](https://icho648.github.io/skills/#map)可按工程保障、项目认知、专项能力和个人工作习惯筛选。每个技能都说明它解决的具体问题。主要价值与调用方式相互独立。
+
+不确定用什么时，试试 [skills-help](https://icho648.github.io/skills/#skill/skills-help)。例如 `$skills-help 刚接手聊天模块，想读懂发送流程，先用哪个？` 支持斜杠命令的客户端可用 `/skills-help`。它只给建议，已明确要做什么时直接提出即可。
+
+[工程模式](docs/engineering-mode.md)提供可选的交付约定。日常按需自动介入，要让同事复跑时可把约定附在需求后。
+
+[开源评测](docs/evaluation.md) · [28 项评测分工](docs/findings.md) · [维护协议](evals/README.md) · [外部来源](evals/sources.yaml) · [固定基准](evals/baseline.yaml)
+
+仅供本仓库维护的 [`$eval-skills`](.agents/skills/eval-skills/SKILL.md) 支持按维护意图自动调用，也能手动点名，不随安装器分发。例如“看看 tdd 能不能用一句话替代”先给去留建议、依据、最强反例和未知项，“为 tdd 选题”只准备清单。要求实测才在已授权条件下执行。
+
+[模型升级时如何复审 28 个技能](docs/evolution.md)逐项区分通用能力、项目事实和个人约定，并给出正反例。评估不改变收录范围。
 
 ```mermaid
 flowchart LR
@@ -59,7 +69,7 @@ python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 
 按需把目标改为 `~/.claude/skills`、`~/.cursor/skills` 或 `~/.qoder/skills`。不要把同一技能重复安装到客户端同时扫描的多个目录。安装器只复制完整目录并记录摘要，不会改全局规则，也可手工复制 `skills/<名称>/`。安装前用 `--dry-run` 查看每项策略。由旧版升级时，先阅读[旧入口迁移](docs/installation.md)。安装器不会静默删除已合并的两个旧入口。
 
-## 三个阶段
+## 三个阶段与跨阶段帮助
 
 | 阶段 | 入口 | 用途 | 调用 |
 |---|---|---|---|
@@ -80,7 +90,7 @@ python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 | 计划实施 | [bro](skills/bro/SKILL.md) | 把技术解释说成大白话 | 意图匹配 · 上一段说得太专业，换成大白话。 |
 | 计划实施 | [handoff](skills/handoff/SKILL.md) | 给下个会话留交接单 | 意图匹配 · 整理一份给下个会话的交接单。 |
 | 计划实施 | [ketchup](skills/ketchup/SKILL.md) | 快速了解进度和待决事项 | 意图匹配 · 我回来了，进展如何，哪些事等我定？ |
-| 复盘审核 | [verify](skills/verify/SKILL.md) | 验收这次改动 | 工作流介入 · 授权开发收尾，按风险补低成本检查 |
+| 复盘审核 | [verify](skills/verify/SKILL.md) | 验收这次改动 | 工作流介入 · 授权开发收尾，纯文字无额外影响和必测项时直接核对 |
 | 复盘审核 | [verification-kit](skills/verification-kit/SKILL.md) | 创建或维护模块验证流程 | 验收交接 · 仅由本轮 verify 交接具体验证缺口 |
 | 复盘审核 | [check-edge-cases](skills/check-edge-cases/SKILL.md) | 用最短反例检验业务规则 | 验收交接 · 仅由本轮 verify 交接，关键规则有未覆盖的时序或边界风险 |
 | 复盘审核 | [code-review](skills/code-review/SKILL.md) | 审查改动是否正确 | 验收交接 · 仅由本轮 verify 交接只读审查 |
@@ -90,6 +100,7 @@ python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 | 复盘审核 | [retro](skills/retro/SKILL.md) | 复盘这次开发为什么卡住 | 工作流介入 · 收尾有明确受阻或返工信号时只读复盘 |
 | 复盘审核 | [correct](skills/correct/SKILL.md) | 防止同类错误再发生 | 工作流介入 · 两个独立实例同根因，且有授权、能局部修复并验证 |
 | 复盘审核 | [no-prose](skills/no-prose/SKILL.md) | 审计指令，判断哪些能删 | 意图匹配 · 审一下这些 Agent 指令哪些可以省。 |
+| 跨阶段通用 | [skills-help](skills/skills-help/SKILL.md) | 推荐最小下一步，给出可直接使用的请求 | 仅手动 |
 
 简短需求可以直接交给 Agent。复杂讨论可手动用 `grill-with-docs` 追踪决定和依赖。`tdd` 保护开发过程，`verify` 在收尾复用有效结果，按风险补缺口。视觉一致性只在有要求时对照可信基准。缺少实机结果就标明未验证。
 

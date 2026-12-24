@@ -6,12 +6,13 @@
 python3 scripts/install.py --target ~/.agents/skills --dry-run
 python3 scripts/install.py --target ~/.agents/skills
 python3 scripts/install.py --target ~/.agents/skills --skill grilling
+python3 scripts/install.py --target ~/.agents/skills --skill skills-help
 python3 scripts/install.py --target ~/.agents/skills --stage design
 python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling --dry-run
 python3 scripts/uninstall.py --target ~/.agents/skills --skill grilling
 ```
 
-省略选择器表示全部。`--skill` 可重复，与 `--stage` 互斥。阶段名为 `design`、`implementation` 和 `review`。路径中有空格时加引号，Windows PowerShell 例如：
+省略选择器表示全部。`--skill` 可重复，与 `--stage` 互斥。阶段名为 `design`、`implementation`、`review` 和 `shared`（跨阶段，目前仅 skills-help）。路径中有空格时加引号，Windows PowerShell 例如：
 
 ```powershell
 py -3 scripts/install.py --target "$HOME\.agents\skills" --skill tdd
@@ -19,7 +20,7 @@ py -3 scripts/install.py --target "$HOME\.agents\skills" --skill tdd
 
 ## 旧入口迁移
 
-v2.2 包含 7 个工作流入口、4 个验收交接入口、14 个按明确意图匹配的入口。只有 research 和 arena 仅手动。旧版已安装的副本不会随网页更新，请从新版仓库重新运行安装命令，先预览再升级。安装预览显示每项策略。`to-spec` 已成为 `to-tickets` 的内置参考，`create-verification-skill` 已和维护方法合入 `verification-kit`。先安装新包并核对所需材料，再按需卸载旧入口。完整升级不会自动删除旧目录。
+v2.5 包含 7 个工作流入口、4 个验收交接入口、14 个按明确意图匹配的入口。只有 research、arena 和 skills-help 仅手动。旧版已安装的副本不会随网页更新，请从新版仓库重新运行安装命令，先预览再升级。安装预览显示每项策略。`to-spec` 已成为 `to-tickets` 的内置参考，`create-verification-skill` 已和维护方法合入 `verification-kit`。先安装新包并核对所需材料，再按需卸载旧入口。完整升级不会自动删除旧目录。
 
 ```bash
 python3 scripts/uninstall.py --target ~/.agents/skills --skill to-spec --skill create-verification-skill --dry-run

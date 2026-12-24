@@ -20,7 +20,7 @@ from common import (
 )
 
 CORE = set(
-    "in-your-own-words reframe sharpen grilling grill-with-docs to-questionnaire research prototype architect domain-modeling to-tickets arena tdd verify verification-kit check-edge-cases code-review blast-radius benchmark-checklist improve-codebase-architecture teach bro handoff ketchup retro correct no-prose".split()
+    "in-your-own-words reframe sharpen grilling grill-with-docs to-questionnaire research prototype architect domain-modeling to-tickets arena tdd verify verification-kit check-edge-cases code-review blast-radius benchmark-checklist improve-codebase-architecture teach bro handoff ketchup retro correct no-prose skills-help".split()
 )
 
 
@@ -52,7 +52,8 @@ def validate():
         if Path(item["demoRef"]).parent.name != name
     }
     require(
-        regrouped == {"verify", "verification-kit", "check-edge-cases"}, "重组入口偏差"
+        regrouped == {"skills-help", "verify", "verification-kit", "check-edge-cases"},
+        "重组入口偏差",
     )
     require(
         sum(len(v["inventory"]) for v in lock.values())
@@ -61,13 +62,19 @@ def validate():
     )
     require(
         Counter(s["stage"] for s in entries.values())
-        == {"design": 10, "implementation": 7, "review": 10},
+        == {"design": 10, "implementation": 7, "review": 10, "shared": 1},
         "阶段偏差",
     )
     for key, item in [*entries.items(), *reviews.items()]:
         for field in ("tradeoff", "advice"):
             require(item.get(field, "").strip(), f"{key} 缺少取舍说明 {field}")
+    require(
+        {item.get("value") for item in entries.values()}
+        == {"工程保障", "项目认知", "专项能力", "个人工作习惯"},
+        "技能价值分类不完整",
+    )
     for name, item in entries.items():
+        require(item.get("valueReason", "").strip(), f"{name} 缺少价值说明")
         for field in ("title", "summary", "example", "response", "demoRef", "credit"):
             require(item.get(field, "").strip(), f"{name} 缺少展示内容 {field}")
     for path, record in reviews.items():
@@ -79,13 +86,29 @@ def validate():
             f"{path} 缺少选型结论或说明",
         )
     packages = ROOT / "skills"
+    maintainer = ROOT / ".agents/skills/eval-skills"
+    header = (maintainer / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)
+    require(len(header) == 3 and not header[0], "维护入口头部异常")
+    meta = yaml.safe_load(header[1])
+    policy = yaml.safe_load(
+        (maintainer / "agents/openai.yaml").read_text(encoding="utf-8")
+    )
+    require(
+        meta.get("name") == "eval-skills"
+        and meta.get("disable-model-invocation") is False
+        and policy["policy"]["allow_implicit_invocation"] is True
+        and all(s in meta["description"] for s in ("本仓库", "不触发", "技能"))
+        and "eval-skills" not in entries,
+        "维护入口必须隔离且按本仓库维护意图匹配",
+    )
     require(
         {
             p.relative_to(ROOT).as_posix()
             for p in ROOT.rglob("SKILL.md")
             if ".venv" not in p.parts
         }
-        == {"skills/" + n + "/SKILL.md" for n in entries},
+        == {"skills/" + n + "/SKILL.md" for n in entries}
+        | {".agents/skills/eval-skills/SKILL.md"},
         "入口缺失或重复",
     )
     expected = set()
@@ -217,9 +240,24 @@ def validate():
         == {p.relative_to(ROOT).as_posix() for p in packages.rglob("*") if p.is_file()},
         "包清单不符",
     )
+    guide = (packages / "skills-help/SKILL.md").read_text(encoding="utf-8")
+    for n in CORE - {"skills-help"}:
+        require(f"`{n}`" in guide, f"skills-help 未覆盖 {n}")
     for n, terms in {
+        "skills-help": [
+            "仅手动调用",
+            "不切换模型",
+            "不派发任务",
+            "不需要专门技能",
+            "不代表全部已安装",
+        ],
         "grill-with-docs": ["跨会话", "下游决定", "不自动创建工单"],
         "verify": [
+            "直接核对最终内容",
+            "强制门禁",
+            "零匹配",
+            "references/edge-cases.md",
+            "references/verification-gaps.md",
             "可信旧基准",
             "不自行更新基准",
             "放宽阈值",
@@ -246,11 +284,18 @@ def validate():
         == 1,
         "测量规则副本漂移",
     )
-    for doc in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
+    for doc in [
+        ROOT / "README.md",
+        ROOT / "evals/README.md",
+        ROOT / "evals/adapters/README.md",
+        maintainer / "SKILL.md",
+        *(maintainer / "references").glob("*.md"),
+        *(ROOT / "docs").glob("*.md"),
+    ]:
         if doc.exists():
             links(doc, ROOT)
     print(
-        f"通过 · {len(entries)} 个入口（{len(CONDITIONAL)} 个条件式自动） · {len(originals)} 份英文原件 · {len(decisions)} 项非独立上游记录"
+        f"通过 · {len(entries)} 个入口（{len(CONDITIONAL)} 个条件式自动） · 1 个仓库维护入口（条件自动） · {len(originals)} 份英文原件 · {len(decisions)} 项非独立上游记录"
     )
 
 

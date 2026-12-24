@@ -1,4 +1,29 @@
 {
+  "skills-help": {
+    "stage": "shared",
+    "source": "mattpocock",
+    "title": "帮我选下一步用什么技能",
+    "summary": "结合当前目标和已安装的技能给出建议。只推荐，不开工。",
+    "example": "我刚接手聊天模块，想先弄清消息的流转过程，之后可能要加重新生成。先用哪个？",
+    "required": "可独立使用",
+    "optional": "只想知道下一步时点名。已经明确要开发时，直接说明目标即可。",
+    "response": "先用 teach。你现在需要看懂现有消息的归属，还没到选择新接口的时候。\n\n可以这样说：“带我沿一次发送，读懂消息从输入到渲染的完整路径，先不改代码。”\n\n等你要决定重新生成是覆盖还是新建分支时，再讨论业务规则。",
+    "demoRef": "skills/engineering/ask-matt/SKILL.md",
+    "credit": "参考 Matt 与 Poteto 的技能选择方法",
+    "tradeoff": "网站方便浏览全部入口。对话中只想知道下一步时，手动咨询可以结合已有决定和现场，避免让每个请求都先走一遍选择流程。",
+    "advice": "选择与执行分开。先给最小建议和一句可直接发送的请求，不需要专门技能时直接说明。",
+    "origins": [
+      "mattpocock/skills/engineering/ask-matt/SKILL.md",
+      "poteto/pstack/skills/poteto-help/SKILL.md"
+    ],
+    "documents": {
+      "SKILL.md": "mattpocock/skills/engineering/ask-matt/SKILL.md"
+    },
+    "trigger": "仅手动",
+    "invocation": "manual",
+    "value": "个人工作习惯",
+    "valueReason": "不熟悉技能名也能选出当前最省事的下一步。"
+  },
   "in-your-own-words": {
     "stage": "design",
     "source": "poteto",
@@ -20,17 +45,19 @@
     },
     "trigger": "意图匹配 · 先复述一下你理解的需求。",
     "invocation": "intent",
-    "utterance": "先复述一下你理解的需求。"
+    "utterance": "先复述一下你理解的需求。",
+    "value": "个人工作习惯",
+    "valueReason": "先听一遍对方理解的目标，开工前就能纠偏。"
   },
   "reframe": {
     "stage": "design",
     "source": "poteto",
     "title": "给模糊问题找到准确叫法",
-    "summary": "把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。",
-    "example": "设置页有些字段改完就保存，有些必须点提交。用户经常丢失修改。",
+    "summary": "只问叫法时先给术语和辨别依据。需要重述时再借鉴相邻领域，核实用法并改写。",
+    "example": "设置页的开关改完就保存，昵称却要点提交。这两种行为怎么称呼？",
     "required": "入口可独立阅读",
     "optional": "把改写后的术语放回原场景核对。若用户已经明确要求“离开前提醒未保存的表单”，直接讨论验收条件即可。",
-    "response": "需求改写节选\n这个页面混用了「即时保存」和「显式提交」。用户改完昵称后直接离开，是因为上面的通知开关刚才已经自动保存了。\n\n请逐项标出哪些修改还未保存。离开页面时只要仍有未提交的修改，就提示用户保存或放弃。",
+    "response": "开关是「即时保存」，改动后就会写入。昵称是「显式提交」，要点提交才写入。判断时看修改何时真正持久化，别只看界面何时更新。",
     "demoRef": "pstack/skills/reframe/SKILL.md",
     "credit": "参考上游方法",
     "tradeoff": "用户说“保存很怪”，直接优化按钮文案容易漏掉真正的矛盾。把问题描述成“即时保存和显式提交混用”，就能查到相应的交互模式，也知道要比较哪些方案。这是开始设计前很有价值的一步。",
@@ -43,14 +70,16 @@
     },
     "trigger": "意图匹配 · 这种保存行为专业上怎么描述？",
     "invocation": "intent",
-    "utterance": "这种保存行为专业上怎么描述？"
+    "utterance": "这种保存行为专业上怎么描述？",
+    "value": "个人工作习惯",
+    "valueReason": "把模糊的现象换成便于检索、讨论的词。"
   },
   "sharpen": {
     "stage": "design",
     "source": "poteto",
     "title": "把任务写到可以验收",
-    "summary": "保留原来的任务范围，补上具体方法、对照实验和验收标准。",
-    "example": "为 v2 配置格式写一份迁移指南。",
+    "summary": "直接给出能验收的提示词，保留原任务范围和限制。",
+    "example": "把“为 v2 配置格式写一份迁移指南”改得更容易验收。",
     "required": "入口可独立阅读",
     "optional": "范围已定但完成标准模糊时用它。如果连旧版本是否继续支持都没决定，先用 grilling 把范围定下来。",
     "response": "改写后的提示词节选\n对照 v1 和 v2 的配置定义，找出改名、删除和默认值变化的字段。用一份能运行的 v1 配置演示迁移，逐步列出修改前后的差异。最后用 v2 的校验器实际加载迁移结果，附上验证命令和预期输出。",
@@ -66,7 +95,9 @@
     },
     "trigger": "意图匹配 · 把这个提示词改得更容易验收。",
     "invocation": "intent",
-    "utterance": "把这个提示词改得更容易验收。"
+    "utterance": "把这个提示词改得更容易验收。",
+    "value": "个人工作习惯",
+    "valueReason": "把脑中的完成标准写成能直接交给别人执行的请求。"
   },
   "grilling": {
     "stage": "design",
@@ -89,7 +120,9 @@
     },
     "trigger": "意图匹配 · 逐项追问我，把方案定下来。",
     "invocation": "intent",
-    "utterance": "逐项追问我，把方案定下来。"
+    "utterance": "逐项追问我，把方案定下来。",
+    "value": "个人工作习惯",
+    "valueReason": "按一轮一个关键决定的节奏想清取舍。"
   },
   "grill-with-docs": {
     "stage": "design",
@@ -115,7 +148,9 @@
     "required": "入口可独立阅读",
     "optional": "仅需一次口头讨论用 grilling。要保留术语和关键取舍时再用此项，遵循项目文档约定。",
     "invocation": "intent",
-    "utterance": "边讨论边把设计决定记下来。"
+    "utterance": "边讨论边把设计决定记下来。",
+    "value": "项目认知",
+    "valueReason": "让后续讨论能区分已经拍板的决定和仍待确认的假设。"
   },
   "to-questionnaire": {
     "stage": "design",
@@ -138,7 +173,9 @@
     "required": "入口可独立阅读",
     "optional": "同一人能直接判断时用 grilling。需要多人异步确认时再分发问卷。",
     "invocation": "intent",
-    "utterance": "把待确认的事整理成给产品的问卷。"
+    "utterance": "把待确认的事整理成给产品的问卷。",
+    "value": "个人工作习惯",
+    "valueReason": "把未决事项整理成方便转交给知情人的问题。"
   },
   "research": {
     "stage": "design",
@@ -160,7 +197,9 @@
     "advice": "只在你明确调用时生成报告。调查范围请指向具体项目或资料。",
     "required": "入口可独立阅读",
     "optional": "只在你明确调用时生成报告。调查范围请指向具体项目或资料。",
-    "invocation": "manual"
+    "invocation": "manual",
+    "value": "专项能力",
+    "valueReason": "用可回查的原始资料支撑版本或技术选择。"
   },
   "prototype": {
     "stage": "design",
@@ -186,7 +225,9 @@
     "advice": "要验证体验或逻辑分歧时用。验收已有实现用 verify。",
     "required": "LOGIC.md、UI.md",
     "optional": "要验证体验或逻辑分歧时用。验收已有实现用 verify。",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "专项能力",
+    "valueReason": "把影响选择的分歧做成能实际操作的对照。"
   },
   "architect": {
     "stage": "design",
@@ -214,7 +255,9 @@
     "advice": "业务含义先用 domain-modeling 核实。需要比较技术结构时才展开设计。",
     "required": "references/design/DEEPENING.md、references/design/guide.md",
     "optional": "业务含义先用 domain-modeling 核实。需要比较技术结构时才展开设计。",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "项目认知",
+    "valueReason": "把模块职责与接口取舍建立在当前调用关系上。"
   },
   "domain-modeling": {
     "stage": "design",
@@ -238,7 +281,9 @@
     "advice": "自动仅核对现有语义，完整访谈和写入术语表需明确授权。",
     "required": "model-the-domain.md",
     "optional": "自动仅核对现有语义，完整访谈和写入术语表需明确授权。",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "项目认知",
+    "valueReason": "查清本项目里同名概念、业务状态和例外的实际含义。"
   },
   "to-tickets": {
     "stage": "implementation",
@@ -263,7 +308,9 @@
     },
     "trigger": "意图匹配 · 把这份 PRD 拆成可验收的工单。",
     "invocation": "intent",
-    "utterance": "把这份 PRD 拆成可验收的工单。"
+    "utterance": "把这份 PRD 拆成可验收的工单。",
+    "value": "专项能力",
+    "valueReason": "把依赖和验收条件带进每张可独立交付的工单。"
   },
   "arena": {
     "stage": "implementation",
@@ -285,7 +332,9 @@
     "advice": "仅在可独立执行且已获授权时派发。缺少隔离能力要明确披露。",
     "required": "入口可独立阅读",
     "optional": "仅在可独立执行且已获授权时派发。缺少隔离能力要明确披露。",
-    "invocation": "manual"
+    "invocation": "manual",
+    "value": "专项能力",
+    "valueReason": "在相同约束下比较独立方案，降低先看到的答案对选择的影响。"
   },
   "tdd": {
     "stage": "implementation",
@@ -311,7 +360,9 @@
       "tests.md": "mattpocock/skills/engineering/tdd/tests.md"
     },
     "trigger": "工作流介入 · 授权开发且行为可测时，按成本小步回归",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "工程保障",
+    "valueReason": "先让测试抓住错误，后续改动才有可复跑的保护。"
   },
   "verify": {
     "stage": "review",
@@ -326,20 +377,24 @@
       "SKILL.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
       "references/measurement.md": "poteto/pstack/skills/principle-explain-the-number/SKILL.md",
       "references/report.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
-      "references/review-dispatch.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md"
+      "references/review-dispatch.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
+      "references/edge-cases.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md",
+      "references/verification-gaps.md": "poteto/pstack/skills/principle-prove-it-works/SKILL.md"
     },
     "demoRef": "pstack/skills/principle-prove-it-works/SKILL.md",
     "credit": "参考上游方法",
-    "trigger": "工作流介入 · 授权开发收尾，按风险补低成本检查",
+    "trigger": "工作流介入 · 授权开发收尾，纯文字无额外影响和必测项时直接核对",
     "title": "验收这次改动",
-    "summary": "对照原始需求复用有效测试，只补影响结论的缺口。",
+    "summary": "先核对改动和必测项。复用有效证据，只补影响交付结论的缺口。",
     "example": "检查输入框重构后外观和发送行为有没有变化。",
     "response": "复用已通过的重复发送回归。对照旧版 Chromium 截图，多行状态按钮下移 4 像素，保留基准并报告差异。原生键盘遮挡尚未实机验证。",
     "tradeoff": "一条组件测试无法证明整条用户路径。按行为、版本和真实环境判断证据能否复用，减少无效重跑，也避免把替代环境说成实机。",
     "advice": "复用 TDD 证据，按缺口交接审查、影响分析、反例探索或验证维护。视觉一致性只在有要求时检查。",
-    "required": "references/measurement.md、references/report.md、references/review-dispatch.md",
+    "required": "references/measurement.md、references/report.md、references/review-dispatch.md、references/edge-cases.md、references/verification-gaps.md",
     "optional": "复用 TDD 证据，按缺口交接审查、影响分析、反例探索或验证维护。视觉一致性只在有要求时检查。",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "工程保障",
+    "valueReason": "分清哪些行为已经证实，哪些环境仍缺证据。"
   },
   "verification-kit": {
     "stage": "review",
@@ -371,7 +426,9 @@
     "advice": "首次建图或全面维护时手动发起。自动只接收本轮 verify 提出的具体缺口。",
     "required": "references/create-verification-skill.md、references/feature-map.md、references/maintain-verification-skill.md、references/measurement.md、references/negative-control.md、references/workflow.md",
     "optional": "首次建图或全面维护时手动发起。自动只接收本轮 verify 提出的具体缺口。",
-    "invocation": "handoff"
+    "invocation": "handoff",
+    "value": "工程保障",
+    "valueReason": "把反复手测的关键路径变成下次能找到、能复跑的检查。"
   },
   "check-edge-cases": {
     "stage": "review",
@@ -394,7 +451,9 @@
     "advice": "可以明确要求找反例。验收中仅按本轮 verify 的具体交接探索未覆盖路径，已有回归证据直接复用。",
     "required": "入口可独立阅读",
     "optional": "可以明确要求找反例。验收中仅按本轮 verify 的具体交接探索未覆盖路径，已有回归证据直接复用。",
-    "invocation": "handoff"
+    "invocation": "handoff",
+    "value": "工程保障",
+    "valueReason": "用可重放的事件顺序暴露普通成功路径遗漏的错误。"
   },
   "code-review": {
     "stage": "review",
@@ -419,7 +478,9 @@
     "advice": "可手动审查指定差异，也可由 verify 按需交接。默认只读。",
     "required": "references/adversarial-review.md、references/standards.md",
     "optional": "可手动审查指定差异，也可由 verify 按需交接。默认只读。",
-    "invocation": "handoff"
+    "invocation": "handoff",
+    "value": "工程保障",
+    "valueReason": "对照原始要求和实现差异，找出会影响交付的具体缺陷。"
   },
   "blast-radius": {
     "stage": "review",
@@ -442,7 +503,9 @@
     "advice": "接口、存储格式或共享状态变化时使用，局部改字不必扩大检查。",
     "required": "references/impact-analysis.md",
     "optional": "接口、存储格式或共享状态变化时使用，局部改字不必扩大检查。",
-    "invocation": "handoff"
+    "invocation": "handoff",
+    "value": "工程保障",
+    "valueReason": "追到调用方、旧数据和运行环境，避免局部通过却破坏下游。"
   },
   "benchmark-checklist": {
     "stage": "review",
@@ -459,7 +522,7 @@
     "credit": "参考上游方法",
     "trigger": "意图匹配 · 这份数据能证明提速了 30% 吗？",
     "title": "核实性能改善是否成立",
-    "summary": "检查计时边界、基线、正确性和重复测量是否可比。",
+    "summary": "审计性能、模型或技能评测数字，检查样本、基线和实际完成的工作是否可比。",
     "example": "发送请求从 800 毫秒降到 20 毫秒，这个结论靠谱吗？",
     "response": "旧版计到回复完成，新版只计到请求发出。无法据此证明整体变快。请分开记录首字延迟和完成时间，在相同输入下比较。",
     "tradeoff": "看起来显著的加速可能只是少做了工作。把待测边界和输出正确性先固定，才能判断数值是否值得采信。",
@@ -467,7 +530,9 @@
     "required": "references/measurement.md",
     "optional": "可以只审计报告。需要实测时再确认环境和预算，不自动启动压测。",
     "invocation": "intent",
-    "utterance": "这份数据能证明提速了 30% 吗？"
+    "utterance": "这份数据能证明提速了 30% 吗？",
+    "value": "专项能力",
+    "valueReason": "核对基线、样本和测量终点，识别看似提升的数字。"
   },
   "improve-codebase-architecture": {
     "stage": "review",
@@ -493,7 +558,9 @@
     },
     "trigger": "意图匹配 · 这个模块经常改七处，值得重构吗？",
     "invocation": "intent",
-    "utterance": "这个模块经常改七处，值得重构吗？"
+    "utterance": "这个模块经常改七处，值得重构吗？",
+    "value": "专项能力",
+    "valueReason": "从历史变更和调用成本中找出重构最有收益的位置。"
   },
   "teach": {
     "stage": "implementation",
@@ -518,7 +585,9 @@
     "required": "入口可独立阅读",
     "optional": "明确把理解作为最终目标时可自动讲解，先理解再修复仍继续主任务。",
     "invocation": "intent",
-    "utterance": "带我读懂消息从发送到渲染的过程。"
+    "utterance": "带我读懂消息从发送到渲染的过程。",
+    "value": "项目认知",
+    "valueReason": "从真实入口跟到关键分支，知道下次该从哪里查起。"
   },
   "bro": {
     "stage": "implementation",
@@ -541,7 +610,9 @@
     },
     "trigger": "意图匹配 · 上一段说得太专业，换成大白话。",
     "invocation": "intent",
-    "utterance": "上一段说得太专业，换成大白话。"
+    "utterance": "上一段说得太专业，换成大白话。",
+    "value": "个人工作习惯",
+    "valueReason": "保留关键限制，用更易懂的方式读懂上一次回答。"
   },
   "handoff": {
     "stage": "implementation",
@@ -567,7 +638,9 @@
     },
     "trigger": "意图匹配 · 整理一份给下个会话的交接单。",
     "invocation": "intent",
-    "utterance": "整理一份给下个会话的交接单。"
+    "utterance": "整理一份给下个会话的交接单。",
+    "value": "项目认知",
+    "valueReason": "留下代码里看不到的决定、阻碍和接手位置。"
   },
   "ketchup": {
     "stage": "implementation",
@@ -590,7 +663,9 @@
     "required": "入口可独立阅读",
     "optional": "查看当前进度用 ketchup，跨会话交接用 handoff。",
     "invocation": "intent",
-    "utterance": "我回来了，进展如何，哪些事等我定？"
+    "utterance": "我回来了，进展如何，哪些事等我定？",
+    "value": "项目认知",
+    "valueReason": "从当前工作区恢复进度，找出下一步需要拍板的事。"
   },
   "retro": {
     "stage": "review",
@@ -614,7 +689,9 @@
       "SKILL.md": "mattpocock/skills/engineering/retro/SKILL.md"
     },
     "trigger": "工作流介入 · 收尾有明确受阻或返工信号时只读复盘",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "个人工作习惯",
+    "valueReason": "从这次返工里提炼下一次能改变的做法。"
   },
   "correct": {
     "stage": "review",
@@ -637,13 +714,15 @@
       "SKILL.md": "poteto/pstack/skills/correct/SKILL.md"
     },
     "trigger": "工作流介入 · 两个独立实例同根因，且有授权、能局部修复并验证",
-    "invocation": "workflow"
+    "invocation": "workflow",
+    "value": "工程保障",
+    "valueReason": "为反复出现的同一根因建立可验证的防线。"
   },
   "no-prose": {
     "stage": "review",
     "source": "poteto",
     "title": "审计指令，判断哪些能删",
-    "summary": "找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。",
+    "summary": "逐条核实指令的必要性、重复和可替代性，指出删掉后会失去的约束。",
     "example": "审计 AGENTS.md 里的「禁止直接使用 fetch」和「错误提示要易懂」。先别删内容。",
     "required": "references/eval.md",
     "optional": "先用允许和禁止的两个例子验证替代检查。误报、漏报或例外处理尚未查清前，保留原说明和安全限制。",
@@ -663,6 +742,8 @@
     },
     "trigger": "意图匹配 · 审一下这些 Agent 指令哪些可以省。",
     "invocation": "intent",
-    "utterance": "审一下这些 Agent 指令哪些可以省。"
+    "utterance": "审一下这些 Agent 指令哪些可以省。",
+    "value": "专项能力",
+    "valueReason": "逐条核实哪些约束已有可靠替代，哪些仍要保留。"
   }
 }

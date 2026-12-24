@@ -1,6 +1,7 @@
 """Compile the field guide into one offline HTML document."""
 
 import json
+import sys
 from pathlib import Path
 
 from markdown_it import MarkdownIt
@@ -14,6 +15,9 @@ from common import (
     verify_review,
     verify_source,
 )
+
+sys.path.insert(0, str(ROOT))
+from evals.routes import routes  # noqa: E402
 
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 TEMPLATES = Path(__file__).parent / "site"
@@ -76,7 +80,7 @@ def main():
     decision_doc = [
         "# 技能选型记录",
         "",
-        "本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。本地 27 个入口中 24 个与主要来源同名，verify、verification-kit、check-edge-cases 按职责重组。融合表示只提取适用方法。原始文件链接均固定到本次评估提交。",
+        "本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。本地 28 个入口中 24 个与主要来源同名，skills-help 融合两方推荐方法，verify、verification-kit、check-edge-cases 按职责重组。融合表示只提取适用方法。原始文件链接均固定到本次评估提交。",
         "",
         "| 阶段 | 取舍 | 入口 | 作者 | 价值及限制 |",
         "|---|---|---|---|---|",
@@ -96,6 +100,9 @@ def main():
             "translation",
             "maintenance",
             "evolution",
+            "evaluation",
+            "findings",
+            "engineering-mode",
         )
     }
     docs["changes"] = page(
@@ -107,6 +114,7 @@ def main():
             "choices": rows,
             "stageNames": STAGES,
             "docs": docs,
+            "evaluationRoutes": routes(),
             "reposAt": {key: src["commit"] for key, src in sources.items()},
             "repos": {key: src["repo"] for key, src in sources.items()},
         },

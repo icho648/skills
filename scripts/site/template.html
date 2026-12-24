@@ -20,7 +20,7 @@
       <div class="eyebrow"><i></i>AI ENGINEERING &nbsp;/&nbsp; WORKFLOW</div>
       <h1 id="flowTitle">从一句需求到交付<span>.</span></h1>
       <p><strong><span id="autoCount"></span> 个技能可按条件自动调用</strong>。其中 7 个随任务介入，4 个由 verify 交接。</p>
-      <p><a class="manualJump" href="#intents"><span id="intentCount"></span> 个按意图匹配 ↓</a>　<a class="manualJump" href="#manual-only"><span id="manualCount"></span> 个需要点名 ↓</a></p>
+      <p><a class="manualJump" href="#intents"><span id="intentCount"></span> 个按意图匹配 ↓</a>　<a class="manualJump" href="#manual-only"><span id="manualCount"></span> 个需要点名 ↓</a>　<a class="manualJump" href="#guide/evaluation">开源评测 ↗</a>　<a class="manualJump" href="#guide/engineering-mode">工程模式 ↗</a></p>
     </div>
     <div class="legend"><span>开发流程</span><span>直接触发</span><span class="handoffKey">间接调用</span></div>
   </div>
@@ -49,7 +49,7 @@
     <div class="lane">
       <a class="step" href="#skill/verify">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="32" height="37" rx="3" fill="#fffef9"/><rect x="16" y="4" width="16" height="8" rx="2" fill="#ffe182"/><path d="m14 22 3 3 5-6m-8 13 3 3 5-6m4-6h8m-8 10h8"/></svg>
-        <small>03 / VERIFY ↗︎</small><h2>交付验收</h2><p>复用有效证据，按风险补验</p>
+        <small>03 / VERIFY ↗︎</small><h2>交付验收</h2><p>先查必测项，复用有效证据</p>
       </a>
       <div class="delegated" role="group" aria-labelledby="handoffTitle">
         <h3 id="handoffTitle"><code>verify</code> 按需间接调用</h3>
@@ -84,7 +84,7 @@
     <div class="methodGrid">
       <div>
         <h3>验收与审查</h3>
-        <p><code>verify</code> 依据<a href="#skill/verify/references%2Freview-dispatch.md">审查分工</a>决定是否交接。两个只读审查可以单选、同时选或都跳过。使用独立子 Agent 还需要宿主支持和授权。</p>
+        <p><code>verify</code> 先核对实际改动。纯文字无额外影响和必测项时，确认内容即可。需要审查时，依据<a href="#skill/verify/references%2Freview-dispatch.md">审查分工</a>决定是否交接。两个只读审查可以单选、同时选或都跳过。使用独立子 Agent 还需要宿主支持和授权。</p>
         <p><code>code-review</code> 可参考<a href="#skill/code-review/references%2Fadversarial-review.md">对抗审查</a>，<code>blast-radius</code> 可参考<a href="#skill/blast-radius/references%2Fimpact-analysis.md">影响分析</a>。两者都不互相调用。</p>
       </div>
       <div>
@@ -118,7 +118,7 @@
       <div>
         <div class="eyebrow"><i></i>MANUAL ONLY</div>
         <h2 id="manualTitle">需要你点名的技能</h2>
-        <p>普通搜索和方案讨论不会启动以下专项流程。请在客户端选中技能或输入对应命令。</p>
+        <p>不确定下一步时，点名 skills-help 获取建议。它不会自动开工。请在客户端选中技能或输入对应命令。</p>
       </div>
       <a href="#map">浏览全部 <span id="libraryCount"></span> 个技能 →</a>
     </div>
@@ -141,14 +141,13 @@
 </svg>
 </div>
 <div class="scenario"><b>我想</b><div id="options" role="group" aria-label="场景"></div></div>
-<div class="controls"><input id="search" type="search" placeholder="搜索技能名称、场景或正文…" aria-label="搜索技能"><select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select><select id="source" aria-label="按来源筛选"><option value="">全部作者</option><option value="mattpocock">Matt Pocock</option><option value="poteto">Poteto</option></select><button id="clearFilters" type="button" hidden>清空筛选</button></div><div id="results" aria-live="polite" hidden></div>
+<div class="controls"><input id="search" type="search" placeholder="搜索技能名称、场景或正文…" aria-label="搜索技能"><select id="value" aria-label="按主要价值筛选"><option value="">全部价值</option></select><select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select><select id="source" aria-label="按来源筛选"><option value="">全部作者</option><option value="mattpocock">Matt Pocock</option><option value="poteto">Poteto</option></select><button id="clearFilters" type="button" hidden>清空筛选</button></div><div id="results" aria-live="polite" hidden></div>
 <div id="atlas">
 <aside id="mattpocock" class="origin blue"></aside>
 <div id="axis">
 <div class="axisTitle"><h2>我们的选择 <span id="selectedCount"></span></h2></div>
 <small class="mapKey">● 条件式自动　其余仅手动 · 气泡含已融合方法</small>
 <div id="stages"></div>
-<div class="sharedNote"><b>跨阶段通用</b><p>适用于多个环节的工具、写作方法和工程原则。</p></div>
 </div>
 <aside id="poteto" class="origin yellow"></aside>
 </div>
@@ -156,7 +155,7 @@
 </section>
 
 
-<section id="selection" hidden><h2>选型记录</h2><p>102 个上游入口 · 同名收录和方法融合分别标注。27 个本地技能中有 3 个按验证职责重组。</p>
+<section id="selection" hidden><h2>选型记录</h2><p>102 个上游入口 · 同名收录和方法融合分别标注。28 个本地技能中，3 个按验证职责重组，skills-help 融合两方推荐方法。</p>
 <div class="controls"><input id="find" type="search" placeholder="查找上游技能或取舍理由…" aria-label="查找上游技能"><select id="choiceStage" aria-label="按主要阶段筛选"><option value="">全部阶段</option></select><select id="grade" aria-label="按取舍筛选"><option value="">全部取舍</option></select></div><div id="choices"></div></section>
 <section id="guide" hidden><h2>使用指南</h2><div id="chapters" class="controls"></div><article id="manual" class="prose"></article></section>
 </main>
@@ -170,7 +169,7 @@
   </div>
   <div id="detail"></div>
 </dialog>
-<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.2.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
+<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.5.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
 <script type="application/json" id="data">/* DATA */</script>
 <script>/* APP */</script>
 </body></html>

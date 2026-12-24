@@ -65,8 +65,45 @@ class Packages(unittest.TestCase):
             self.assertTrue(row.endswith("| " + item["trigger"] + " |"), name)
 
     def test_dry_run(self):
-        self.assertEqual(len(self.run_cli("--dry-run").splitlines()), 27)
+        self.assertEqual(len(self.run_cli("--dry-run").splitlines()), 28)
         self.assertFalse(self.target.exists())
+
+    def test_maintainer_not_distributed(self):
+        self.run_cli("--skill", "eval-skills", fail=True)
+        self.assertFalse(self.target.exists())
+        self.run_cli()
+        self.assertEqual({p.name for p in self.target.iterdir()}, set(common.catalog()))
+        self.assertFalse((self.target / "eval-skills").exists())
+
+    def test_standalone_verify(self):
+        self.run_cli("--skill", "verify")
+        folder = self.target / "verify"
+        self.assertEqual(list(self.target.iterdir()), [folder])
+        body = (folder / "SKILL.md").read_text(encoding="utf-8")
+        for ref, terms in {
+            "edge-cases": ("隔离重放", "同一路径只安排一次", "候选反例与实际复现"),
+            "verification-gaps": ("只读诊断", "每轮最多联动一次", "撤回对应通过结论"),
+            "review-dispatch": ("独立审查", "不递归派发"),
+            "measurement": ("测量",),
+            "report": ("证据",),
+        }.items():
+            rel = f"references/{ref}.md"
+            self.assertIn(f"]({rel})", body)
+            content = (folder / rel).read_text(encoding="utf-8")
+            for term in terms:
+                self.assertIn(term, content)
+
+    def test_standalone_help(self):
+        self.assertEqual(
+            self.run_cli("--stage", "shared", "--dry-run"),
+            self.run_cli("--skill", "skills-help", "--dry-run"),
+        )
+        self.run_cli("--skill", "skills-help")
+        folder = self.target / "skills-help"
+        self.assertEqual(list(self.target.iterdir()), [folder])
+        for author in ("Matt", "Poteto"):
+            self.assertTrue((folder / f"LICENSE-{author}").is_file())
+        common.verify_policy("skills-help", common.catalog()["skills-help"], folder)
 
     def test_round_trip(self):
         self.target.mkdir()
@@ -74,7 +111,7 @@ class Packages(unittest.TestCase):
         rules.write_text("untouched")
         (self.target / "elsewhere").mkdir()
         self.run_cli()
-        self.assertEqual(len(list(self.target.rglob("SKILL.md"))), 27)
+        self.assertEqual(len(list(self.target.rglob("SKILL.md"))), 28)
         before = install.snapshot(self.target)
         self.assertIn("无变更", self.run_cli())
         self.assertEqual(before, install.snapshot(self.target))
@@ -91,7 +128,9 @@ class Packages(unittest.TestCase):
 
     def test_policy_and_old_entries(self):
         entries = common.catalog()
-        self.assertEqual(set(entries) - common.CONDITIONAL, {"research", "arena"})
+        self.assertEqual(
+            set(entries) - common.CONDITIONAL, {"research", "arena", "skills-help"}
+        )
         self.assertEqual(
             common.WORKFLOW,
             set("domain-modeling prototype architect tdd verify correct retro".split()),

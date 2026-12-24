@@ -103,8 +103,8 @@ def check(page, mobile):
     el("#flowMethods summary").click()
     expect(el("#autoCount")).to_have_text("25")
     expect(el("#intentCount")).to_have_text("14")
-    expect(el("#manualCount")).to_have_text("2")
-    expect(el("#libraryCount")).to_have_text("27")
+    expect(el("#manualCount")).to_have_text("3")
+    expect(el("#libraryCount")).to_have_text("28")
     seen = list(links)
     for kind, anchor in (("intent", "intents"), ("manual", "manual-only")):
         el(f'.manualJump[href="#{anchor}"]').click()
@@ -135,7 +135,7 @@ def check(page, mobile):
     el(".manualLink a").click()
     expect(el("#map")).to_be_visible()
     expect(el("#flow")).to_be_hidden()
-    expect(el("#stages .tag")).to_have_count(27)
+    expect(el("#stages .tag")).to_have_count(28)
     expect(el("#stages .auto")).to_have_count(25)
     fits()
     shot("mobile" if mobile else "desktop")
@@ -226,10 +226,10 @@ def check(page, mobile):
         fits()
     groups = []
     expect(el("#options button")).to_have_count(6)
-    for i, count in enumerate([0, 6, 5, 3, 6, 7]):
+    for i, count in enumerate([0, 6, 5, 3, 6, 8]):
         el("#options button").nth(i).click()
         expect(el("#stages .hot")).to_have_count(count)
-        expect(el("#stages .dim")).to_have_count(27 - count if i else 0)
+        expect(el("#stages .dim")).to_have_count(28 - count if i else 0)
         fits()
         groups.extend(el("#stages .hot").evaluate_all("els=>els.map(a=>a.hash)"))
         if mobile and i:
@@ -248,7 +248,7 @@ def check(page, mobile):
     expect(opener).to_be_focused()
     assert abs(page.evaluate("scrollY") - pos) < 2
     expect(el("#options button").last).to_have_attribute("aria-pressed", "true")
-    expect(el("#stages .hot")).to_have_count(7)
+    expect(el("#stages .hot")).to_have_count(8)
     el("#options button").first.click()
     urls = []
     for n in SKILLS:
@@ -321,6 +321,27 @@ def check(page, mobile):
         sum(i["stage"] == "review" and i["source"] == "poteto" for i in SKILLS.values())
     )
     fits()
+    el("#value").select_option("工程保障")
+    expect(el("#results .tag")).to_have_count(
+        sum(
+            i["stage"] == "review" and i["source"] == "poteto" and i["value"] == "工程保障"
+            for i in SKILLS.values()
+        )
+    )
+    el("#clearFilters").click()
+    expect(el("#value")).to_have_value("")
+    for group in {i["value"] for i in SKILLS.values()}:
+        el("#value").select_option(group)
+        expected = [i for i in SKILLS.values() if i["value"] == group]
+        expect(el("#results .card")).to_have_count(len(expected))
+        expect(el("#results .valueNote").first).to_contain_text(expected[0]["valueReason"])
+        fits()
+    el("#value").select_option("工程保障")
+    el('#results a[href="#skill/verify"]').click()
+    expect(el("#detail .valueNote")).to_contain_text(SKILLS["verify"]["valueReason"])
+    page.keyboard.press("Escape")
+    expect(el("#drawer")).to_be_hidden()
+    expect(el("#value")).to_have_value("工程保障")
     el('nav a[href="#selection"]').click()
     expect(el(".choice")).to_have_count(102)
     el("#find").fill("tdd")
@@ -347,15 +368,41 @@ def check(page, mobile):
         sum(v["grade"] == "融合" and v["stage"] == "review" for v in decisions.values())
     )
     el("#choiceStage").select_option("")
-    expect(el(".choice")).to_have_count(27)
+    expect(el(".choice")).to_have_count(
+        sum(v["grade"] == "融合" for v in decisions.values())
+    )
     fits()
     el('nav a[href="#guide"]').click()
-    for idx in range(6):
+    for idx in range(el("#chapters button").count()):
         el("#chapters button").nth(idx).click()
         expect(el("#manual h1").first).to_be_visible()
         fits()
+    el('[data-page="evaluation"]').click()
+    expect(el("#manual h1").first).to_contain_text("开源评测")
+    expect(el("#manual table").first.locator("tbody tr")).to_have_count(6)
+    expect(el("#manual")).to_contain_text("SkillsBench")
+    expect(el("#manual")).to_contain_text("$eval-skills")
+    expect(el("#manual")).to_contain_text("动态题")
+    expect(el("#manual")).to_contain_text("条件自动")
+    expect(el("#evalTarget option")).to_have_count(28)
+    for key in SKILLS:
+        el("#evalTarget").select_option(key)
+        expect(el("#evalRoute")).to_contain_text("反例")
+        expect(el("#evalRoute .valueNote")).to_contain_text(SKILLS[key]["valueReason"])
+        fits()
+    el("#evalTarget").select_option("research")
+    expect(el("#evalRoute")).to_contain_text("无直接适用")
+    el("#evalTarget").select_option("handoff")
+    expect(el("#evalRoute")).to_contain_text("Handoff Debt")
+    fits()
+    el('[data-page="findings"]').click()
+    expect(el("#manual h1").first).to_contain_text("28 个技能")
+    expect(el("#manual table tbody tr")).to_have_count(28)
+    fits()
     el('nav a[href="#map"]').click()
+    expect(el("#value")).to_have_value("工程保障")
     el("#clearFilters").click()
+    expect(el("#atlas")).to_be_visible()
     fits()
     assert len(urls) == sum(
         1 for path in (ROOT / "skills").rglob("*.md") if path.name != "SKILL.md"
@@ -422,7 +469,7 @@ def check(page, mobile):
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 27 bilingual skills; 102 decisions; 7 workflow + 4 indirect + 14 intent + 2 manual-only; 12 method links; 5 intents; no network",
+        "reference links; 28 bilingual skills; 102 decisions; 7 workflow + 4 indirect + 14 intent + 3 manual-only; 12 method links; 5 intents; no network",
     )
 
 

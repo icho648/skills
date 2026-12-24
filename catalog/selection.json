@@ -1,10 +1,13 @@
 {
   "skills/engineering/ask-matt/SKILL.md": {
     "stage": "shared",
-    "grade": "暂缓",
-    "reason": "技能路由由网站检索替代，减少常驻提示。",
-    "tradeoff": "它能把“我现在卡在哪”翻译成 Matt 仓库里的调用顺序。这里同时收录两个来源，单用它会漏掉 Poteto 的复述、验证和纠错方法，还得同步维护两份推荐路径。",
-    "advice": "先在首页选场景。若团队主要用 Matt 全套技能，且经常在编辑器里找不到入口，再考虑让它推荐技能。"
+    "grade": "融合",
+    "reason": "技能推荐方法合入仅手动的 skills-help。",
+    "tradeoff": "提取按当前处境选择最短路径的方法，重写为本地技能清单，跳过没有采用的实施与工单命令。",
+    "advice": "不知道下一步选什么时，点名 skills-help 并说明当前目标。只想执行已明确的任务时可直接提出。",
+    "usedBy": [
+      "skills-help"
+    ]
   },
   "skills/engineering/codebase-design/SKILL.md": {
     "stage": "design",
@@ -322,10 +325,13 @@
   },
   "pstack/skills/poteto-help/SKILL.md": {
     "stage": "shared",
-    "grade": "暂缓",
-    "reason": "pstack 内部选型指南，网站已提供索引。",
-    "tradeoff": "使用完整 pstack 时，需要有人解释模式、工作流和原则分别如何启动。这里仅提供部分独立技能，照原指南操作可能会找到未安装的命令。",
-    "advice": "在本仓库先用地图选场景，再查选型记录。准备安装完整 pstack 时，回到上游指南核对设置和调用方式。"
+    "grade": "融合",
+    "reason": "技能推荐方法合入仅手动的 skills-help。",
+    "tradeoff": "采用只推荐、不代为开工的边界。保留一句可发送的提示词，省去 pstack 专有安装和模型设置。",
+    "advice": "不知道下一步选什么时，点名 skills-help 并说明当前目标。只想执行已明确的任务时可直接提出。",
+    "usedBy": [
+      "skills-help"
+    ]
   },
   "pstack/skills/poteto-mode/SKILL.md": {
     "stage": "implementation",

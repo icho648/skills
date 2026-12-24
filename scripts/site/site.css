@@ -330,23 +330,10 @@ button.active {
 .pool input::placeholder {
   color: var(--muted);
 }
-.mapKey,
-.sharedNote {
-  text-align: center;
-}
 .mapKey {
+  text-align: center;
   display: block;
   font-size: 13px;
-}
-.sharedNote {
-  margin: 15px 0 9px;
-  padding: 14px;
-  border-block: 1px solid var(--line);
-  align-content: center;
-}
-.sharedNote p {
-  font-size: 13px;
-  margin-top: 5px;
 }
 .srOnly {
   position: absolute;
@@ -1082,9 +1069,6 @@ html:has(#drawer[open]) {
   .mapKey {
     margin: 0 auto 15px;
   }
-  .sharedNote {
-    display: none;
-  }
   #axis {
     grid-column: 1/-1;
     grid-row: 4;
@@ -1495,6 +1479,21 @@ a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
 #references a { display: block; color: var(--accent); font: 14px/2 var(--mono); }
 #references a:hover { text-decoration: underline; }
 #map .controls { margin: 16px 0; }
+.valueNote {
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.valueNote b {
+  display: inline-block;
+  margin-right: 5px;
+  color: var(--accent);
+}
+.card .valueNote {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-bottom: 0;
+}
 @media (min-width: 961px) and (max-width: 1150px) {
   .step { padding: 14px 10px; }
   .step svg { right: 9px; width: 32px; }
@@ -1554,12 +1553,12 @@ a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
   .flowIntro p { font-size: 14px; }
   .step p { font-size: 12px; }
   .step svg { width: 26px; }
-  #map .controls select { flex: 1; }
+  #map .controls select { flex: 1 1 auto; }
 }
 .relation { margin-top: 12px; }
 .relation a { color: var(--accent); font-family: var(--mono); text-decoration: underline; }
 
-/* Only the three children of verify are indirect calls. */
+/* Indirect calls from verify. */
 #flow { --handoff: #96620c; }
 .dark #flow { --handoff: #ffcf59; }
 .legend .handoffKey::before {
@@ -1699,3 +1698,25 @@ a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
 @media (max-width: 760px) {
   .requestList { grid-template-columns: 1fr; }
 }
+@media (min-width: 1000px) {
+  #manualList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.evaluation-picker {
+  margin: 22px 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #c3d5c8;
+  border-radius: 12px;
+  background: #eef5ed;
+  overflow-wrap: anywhere;
+}
+.evaluation-picker label { display: block; font-weight: 600; }
+.evaluation-picker select {
+  width: 100%; max-width: 100%; margin: 10px 0 16px;
+  padding: 9px; border: 1px solid #a1b6aa; border-radius: 6px;
+  font: inherit; background: white; color: #192f28;
+}
+#evalRoute strong { color: #15573f; }
+#evalRoute p { margin: 6px 0; }
+.dark .evaluation-picker { background: #1a322c; border-color: #436559; }
+.dark .evaluation-picker select { background: var(--bg); color: var(--ink); }
+.dark #evalRoute strong { color: #9ae0c4; }

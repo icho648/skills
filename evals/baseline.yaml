@@ -1,0 +1,46 @@
+poly:
+  revision: d56445f9940eae4e9d2974ec66820c2f1d7754e6
+  files:
+    test.csv: 17ad661b20e9af1e2067fbbc2e2658a21137d56693570d1d07f966d8bc0408b7
+  fixed:
+    mui/material-ui: mui__material-ui-12874
+    sveltejs/svelte: sveltejs__svelte-1308
+    mrdoob/three.js: mrdoob__three.js-23796
+sb:
+  revision: c4fd665ad7221c9071263668fd77adf6ad3703d7
+  files:
+    tasks/data-to-d3/task.md: af1f8fcb233292d078ce5171ba3a980f5210b359d6677054cc70047e1f2c94df
+    tasks/data-to-d3/verifier/test_outputs.py: 68cfc23982970a658d9b8d0bc10c970f5483f6d5013d1fa509717950f1a2265b
+    tasks/data-to-d3/verifier/test.sh: 143ed98b7302e59e371fef1225ed1b41c0746c60058a7b7acbe19d54977462ea
+    tasks/react-performance-debugging/task.md: c6851c3f2cb91b4b04a1ef27ed5a3bffe459374bfb72b5329d787018222f1bd2
+    tasks/react-performance-debugging/verifier/test_outputs.py: d1853fb5ea107170643dd201128ab44f485c1f793e29dc1ba2105da266239ad3
+    tasks/react-performance-debugging/verifier/test.sh: b49163271d4cc53136febc9ad20e445189d0649c9d165b8632722703d26c8df1
+    tasks/fix-visual-stability/task.md: 24e11b934500784d0aba3cb2134f4e9a4ae2ddd23568cf081588ac12cb7a4f79
+    tasks/fix-visual-stability/verifier/test_outputs.py: 9cc657768472d6887c537f488264de967a931707a78c2a346924fb9fc5ef82cd
+    tasks/fix-visual-stability/verifier/test.sh: cf90c2aac73c17c5d2edec6c1ad5722e3ebffd7b69202699a6e8c8b20e0893aa
+  fixed:
+    sb: data-to-d3
+multi:
+  revision: 4e6662d51c48e475f7f346e4fa09a6f8b31fcaa5
+  files:
+    data/dev-00000-of-00001.parquet: 714f4b815680608168d620c87c6b3420b3d4690d6656fc85b1da6511bfb55931
+  fixed:
+    multi: chartjs__Chart.js-8705
+together:
+  revision: 2c0058153262a333ed1a203a8352d070361e1b30
+  files:
+    swe_together.jsonl: 5fd59eb109d77e91cc604072294516dcddaf398f5266be2214270daadfa3e6ea
+  fixed:
+    together: cli-fix-2026-0
+review:
+  revision: 64281f31df0863f584544d481463d9efe14d8dfb
+  files:
+    corpus/manifest.json: e74656b8c1c4bbab5ce85f1fcb742a7aaad550a4d7bd46e1f83a0746807bfa02
+  fixed:
+    review: capawesome-team/cli#127
+handoff:
+  revision: 79244eedc9d58349da0fcf1a2e05916e0ac5af00
+  files:
+    data/checkpoints/data-00000.parquet: 912b5f9bdd5c791a6a455c8ae52d20fe513d484b0c1ccdb7784e09e0a903293d
+  fixed:
+    handoff: pylint-dev__pylint-6386/qwen/initial/post_first_validation_result_step_58

@@ -96,7 +96,7 @@ INTENT = frozenset(
         "to-tickets teach bro handoff ketchup benchmark-checklist improve-codebase-architecture no-prose"
     ).split()
 )
-MANUAL = frozenset({"research", "arena"})
+MANUAL = frozenset({"research", "arena", "skills-help"})
 CONDITIONAL = WORKFLOW | HANDOFF | INTENT
 POLICIES = {
     "workflow": (WORKFLOW, "工作流介入 · "),

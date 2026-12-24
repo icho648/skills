@@ -1,6 +1,6 @@
 # 技能选型记录
 
-本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。本地 27 个入口中 24 个与主要来源同名，verify、verification-kit、check-edge-cases 按职责重组。融合表示只提取适用方法。原始文件链接均固定到本次评估提交。
+本仓库按主要用途划分阶段。跨阶段通用包括可在多个环节使用的工具与原则。本地 28 个入口中 24 个与主要来源同名，skills-help 融合两方推荐方法，verify、verification-kit、check-edge-cases 按职责重组。融合表示只提取适用方法。原始文件链接均固定到本次评估提交。
 
 | 阶段 | 取舍 | 入口 | 作者 | 价值及限制 |
 |---|---|---|---|---|
@@ -18,16 +18,17 @@
 | 需求设计 | 核心 | [to-questionnaire](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/to-questionnaire/SKILL.md) | Matt Pocock | 把缺失信息按收件人整理成可异步回答的问题。 |
 | 需求设计 | 核心 | [architect](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/architect/SKILL.md) | Lauren Tan · Poteto | 围绕状态归属、依赖与接口对照不同的实现结构。 |
 | 计划实施 | 核心 | [arena](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/arena/SKILL.md) | Lauren Tan · Poteto | 把相同任务交给隔离的候选者，按统一标准交叉评审。 |
-| 复盘审核 | 核心 | [benchmark-checklist](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/benchmark-checklist/SKILL.md) | Lauren Tan · Poteto | 检查计时边界、基线、正确性和重复测量是否可比。 |
+| 复盘审核 | 核心 | [benchmark-checklist](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/benchmark-checklist/SKILL.md) | Lauren Tan · Poteto | 审计性能、模型或技能评测数字，检查样本、基线和实际完成的工作是否可比。 |
 | 复盘审核 | 核心 | [blast-radius](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/blast-radius/SKILL.md) | Lauren Tan · Poteto | 沿调用方、持久化数据和版本差异追踪影响范围。 |
 | 计划实施 | 核心 | [bro](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/bro/SKILL.md) | Lauren Tan · Poteto | 把上一条解释改写得更短、更容易懂，方便直接转述给同事。 |
 | 复盘审核 | 核心 | [correct](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/correct/SKILL.md) | Lauren Tan · Poteto | 找出反复出现的错误，优先改代码结构，让同一种错误更难再犯。 |
 | 需求设计 | 核心 | [in-your-own-words](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/in-your-own-words/SKILL.md) | Lauren Tan · Poteto | 让 AI 先说出它理解的目标，方便你在它动手前纠正误解。 |
 | 计划实施 | 核心 | [ketchup](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/ketchup/SKILL.md) | Lauren Tan · Poteto | 回到会话时先看最新变化、未完成项和真正需要你判断的事情。 |
-| 复盘审核 | 核心 | [no-prose](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-prose/SKILL.md) | Lauren Tan · Poteto | 找出可以用工具强制执行的规则，标出哪些文字仍需保留或验证。 |
-| 需求设计 | 核心 | [reframe](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/reframe/SKILL.md) | Lauren Tan · Poteto | 把日常描述换成能查资料、选技术方案的术语，再用这些词重写需求。 |
-| 需求设计 | 核心 | [sharpen](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/sharpen/SKILL.md) | Lauren Tan · Poteto | 保留原来的任务范围，补上具体方法、对照实验和验收标准。 |
+| 复盘审核 | 核心 | [no-prose](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-prose/SKILL.md) | Lauren Tan · Poteto | 逐条核实指令的必要性、重复和可替代性，指出删掉后会失去的约束。 |
+| 需求设计 | 核心 | [reframe](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/reframe/SKILL.md) | Lauren Tan · Poteto | 只问叫法时先给术语和辨别依据。需要重述时再借鉴相邻领域，核实用法并改写。 |
+| 需求设计 | 核心 | [sharpen](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/sharpen/SKILL.md) | Lauren Tan · Poteto | 直接给出能验收的提示词，保留原任务范围和限制。 |
 | 计划实施 | 核心 | [teach](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/teach/SKILL.md) | Lauren Tan · Poteto | 按学习目标梳理代码路径、状态归属与可核实的设计原因。 |
+| 跨阶段通用 | 融合 | [ask-matt](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/ask-matt/SKILL.md) | Matt Pocock | 技能推荐方法合入仅手动的 skills-help。 |
 | 需求设计 | 融合 | [codebase-design](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design/SKILL.md) | Matt Pocock | 方法已纳入 architect、improve-codebase-architecture。深模块词汇用于架构和 TDD。 |
 | 计划实施 | 融合 | [to-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) | Matt Pocock | 方法已纳入 to-tickets。把讨论中已确定的需求整理成用户故事、行为规则和测试方案。 |
 | 需求设计 | 融合 | [wayfinder](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/wayfinder/SKILL.md) | Matt Pocock | 把跨会话决策的依赖与失效复核融入 grill-with-docs。 |
@@ -39,6 +40,7 @@
 | 复盘审核 | 融合 | [interrogate](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/interrogate/SKILL.md) | Lauren Tan · Poteto | 在 code-review 中保留反向质疑与独立重放，不强制使用多模型。 |
 | 复盘审核 | 融合 | [maintain-formal-verification-skill](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/maintain-formal-verification-skill/SKILL.md) | Lauren Tan · Poteto | 只提取关键规则、反例和模型时效的核对方法，不默认建设证明工具链。 |
 | 复盘审核 | 融合 | [maintain-verification-skill](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/maintain-verification-skill/SKILL.md) | Lauren Tan · Poteto | 由 verification-kit 按任务增量维护，手动时可全面复核。 |
+| 跨阶段通用 | 融合 | [poteto-help](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-help/SKILL.md) | Lauren Tan · Poteto | 技能推荐方法合入仅手动的 skills-help。 |
 | 计划实施 | 融合 | [poteto-mode](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-mode/SKILL.md) | Lauren Tan · Poteto | 提取安全暂停、恢复会话、盲评与视觉一致性四份手册中的方法。 |
 | 需求设计 | 融合 | [principle-boundary-discipline](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/principle-boundary-discipline/SKILL.md) | Lauren Tan · Poteto | 方法已纳入 architect。入口集中校验。 |
 | 复盘审核 | 融合 | [principle-encode-lessons-in-structure](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/principle-encode-lessons-in-structure/SKILL.md) | Lauren Tan · Poteto | 方法已纳入 correct、no-prose。将重复教训落实为结构。 |
@@ -68,7 +70,6 @@
 | 需求设计 | 原则 | [principle-sequence-verifiable-units](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/principle-sequence-verifiable-units/SKILL.md) | Lauren Tan · Poteto | 分成可验证单元，工单切片已有对应入口。 |
 | 跨阶段通用 | 原则 | [principle-subtract-before-you-add](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/principle-subtract-before-you-add/SKILL.md) | Lauren Tan · Poteto | 先删除再新增，需要项目授权与具体上下文。 |
 | 复盘审核 | 原则 | [principle-type-system-discipline](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/principle-type-system-discipline/SKILL.md) | Lauren Tan · Poteto | 让非法状态无法表达，correct 已将类型列为防线。 |
-| 跨阶段通用 | 暂缓 | [ask-matt](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/ask-matt/SKILL.md) | Matt Pocock | 技能路由由网站检索替代，减少常驻提示。 |
 | 计划实施 | 暂缓 | [diagnosing-bugs](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md) | Matt Pocock | 沿用原生排障，真实复现入口与限制由项目维护。 |
 | 计划实施 | 暂缓 | [implement-spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/implement-spec/SKILL.md) | Matt Pocock | 集成分支上按依赖图派发整份规格，涉及并行工作和远端写入。 |
 | 计划实施 | 暂缓 | [implement](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/implement/SKILL.md) | Matt Pocock | 承接工单、执行 TDD、提交和审查，自动串联与独立选择冲突。 |
@@ -97,7 +98,6 @@
 | 复盘审核 | 暂缓 | [ketchup-video](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/ketchup-video/SKILL.md) | Lauren Tan · Poteto | 会话回顾视频依赖媒体工具和上下文素材。 |
 | 需求设计 | 暂缓 | [make-bot-ui](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/make-bot-ui/SKILL.md) | Lauren Tan · Poteto | 机器人交互设计针对特定产品表面。 |
 | 复盘审核 | 暂缓 | [no-comments](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/no-comments/SKILL.md) | Lauren Tan · Poteto | 依赖专属审查者处理注释，需团队约定。 |
-| 跨阶段通用 | 暂缓 | [poteto-help](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-help/SKILL.md) | Lauren Tan · Poteto | pstack 内部选型指南，网站已提供索引。 |
 | 跨阶段通用 | 暂缓 | [principle-never-block-on-the-human](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/principle-never-block-on-the-human/SKILL.md) | Lauren Tan · Poteto | 自动推进偏好不能替用户决定权限和产品取舍。 |
 | 跨阶段通用 | 暂缓 | [recall](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/recall/SKILL.md) | Lauren Tan · Poteto | 依赖历史聊天和工作记录，超出当前会话范围。 |
 | 跨阶段通用 | 暂缓 | [setup-pstack](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/setup-pstack/SKILL.md) | Lauren Tan · Poteto | 写入 pstack 专属模型规则，不做客户端配置。 |

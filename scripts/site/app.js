@@ -1,18 +1,19 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const { skills, choices, docs, repos, reposAt, stageNames } = JSON.parse(
+const { skills, choices, docs, repos, reposAt, stageNames, evaluationRoutes } = JSON.parse(
   $("data").textContent,
 );
 const all = Object.entries(skills);
-const stages = Object.fromEntries(
-  Object.entries(stageNames).filter(([id]) => id !== "shared"),
-);
+const stages = stageNames;
 const chapters = {
   installation: "安装指南",
   architecture: "作者与方法",
   translation: "翻译说明",
   maintenance: "上游管理",
   evolution: "技能复审",
+  evaluation: "开源评测",
+  findings: "评测分工",
+  "engineering-mode": "工程模式",
   changes: "版本与致谢",
 };
 // These are manual intents. Membership does not affect runtime invocation.
@@ -22,7 +23,7 @@ const scenarios = [
   ["调研与设计", "查依据，试方案", "需要证据时调研，需要比较体验时做原型，技术结构和业务概念可分开讨论。", ["research", "prototype", "architect", "domain-modeling", "arena"]],
   ["规划与开发", "拆任务、写测试或诊断架构", "to-tickets 只在多项任务缺少共同约束时补充规格，已有 PRD 可直接引用。", ["to-tickets", "tdd", "improve-codebase-architecture"]],
   ["验证与审查", "验收结果或开展专项检查", "verify 汇总本次证据。需要反例、性能评估或系统梳理验证流程时，可单独点名。", ["verify", "verification-kit", "check-edge-cases", "code-review", "blast-radius", "benchmark-checklist"]],
-  ["理解、交接与改进", "读懂代码、接续工作或改进方法", "用 teach 学习模块，用 handoff 移交任务。针对重复错误、工作过程和指令质量分别复核。", ["teach", "bro", "handoff", "ketchup", "retro", "correct", "no-prose"]],
+  ["理解、交接与改进", "读懂代码、接续工作或改进方法", "选不准时可点名 skills-help。用 teach 学习模块，用 handoff 移交任务。针对重复错误、工作过程和指令质量分别复核。", ["teach", "bro", "handoff", "ketchup", "retro", "correct", "no-prose", "skills-help"]],
 ];
 let intent = 0;
 const esc = (s) =>
@@ -54,6 +55,14 @@ $("libraryCount").textContent = all.length;
 const select = (target, items) =>
   Object.entries(items).forEach(([k, v]) => $(target).add(new Option(v, k)));
 select("stage", stages);
+const filters = ["search", "stage", "source", "value"];
+for (const value of ["工程保障", "项目认知", "专项能力", "个人工作习惯"]) {
+  const count = all.filter(([, s]) => s.value === value).length;
+  $("value").add(new Option(`${value} · ${count}`, value));
+}
+function valueNote(s) {
+  return `<div class="valueNote"><b>${esc(s.value)}</b> ${esc(s.valueReason)}</div>`;
+}
 select("choiceStage", stageNames);
 select("grade", Object.fromEntries(choices.map(({ grade }) => [grade, grade])));
 document.documentElement.classList.toggle(
@@ -200,7 +209,7 @@ function showMap(idx) {
   $("stages").innerHTML = Object.entries(stages)
     .map(
       ([id, title], i) =>
-        `<div class="stage" data-stage="${id}"><h3><span>0${i + 1}</span>${title}<small>${["DESIGN", "BUILD", "REVIEW"][i]}</small></h3><div class="nodes">${all
+        `<div class="stage" data-stage="${id}"><h3><span>0${i + 1}</span>${title}<small>${["DESIGN", "BUILD", "REVIEW", "SHARED"][i]}</small></h3><div class="nodes">${all
           .filter(([, s]) => s.stage === id)
           .map(([n]) => tag(n, on))
           .join("")}</div></div>`,
@@ -214,7 +223,7 @@ showMap(0);
 
 function search() {
   const q = $("search").value.trim().toLowerCase();
-  const active = !!(q || $("stage").value || $("source").value);
+  const active = filters.some(id => $(id).value.trim());
   const on = scenarios[intent][3];
   $("atlas").hidden = active;
   $("results").hidden = !active;
@@ -228,6 +237,7 @@ function search() {
       .filter(
         ([n, s]) =>
           (!on || on.includes(n)) &&
+          (!$("value").value || $("value").value === s.value) &&
           (!$("stage").value || $("stage").value === s.stage) &&
           (!$("source").value || $("source").value === s.source) &&
           [
@@ -235,6 +245,8 @@ function search() {
             s.title,
             s.author,
             s.summary,
+            s.value,
+            s.valueReason,
             s.trigger,
             ...Object.values(s.files).map(f => f.zh.raw),
             s.example,
@@ -250,13 +262,13 @@ function search() {
       )
       .sort(([a], [b]) => Number(b === q) - Number(a === q))
       .map(
-        ([n, s]) => `<div class="card">${tag(n)}<small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)}</p></div>`,
+        ([n, s]) => `<div class="card">${tag(n)}<small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)}</p>${valueNote(s)}</div>`,
       )
       .join("") || "<p>没有匹配的技能，试试清空条件。</p>";
 }
-["search", "stage", "source"].forEach((k) => ($(k).oninput = search));
+filters.forEach((k) => ($(k).oninput = search));
 $("clearFilters").onclick = () => {
-  for (const id of ["search", "stage", "source"]) $(id).value = "";
+  for (const id of filters) $(id).value = "";
   showMap(0);
   $("search").focus();
 };
@@ -333,6 +345,7 @@ function detail(n, file) {
     <div class="intro example">
       <h2 id="detailTitle">${esc(s.title)}<small>${esc(n)}</small></h2>
       <small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)} <button id="why" type="button" aria-controls="decision">取舍理由 ↓</button></p>
+      ${valueNote(s)}
       <div class="exchange">
         <div class="prompt">
           <div class="speaker">
@@ -601,6 +614,7 @@ function route() {
   if (!["flow", "map", "selection", "guide"].includes(id)) id = "flow";
   originHash = location.hash || "#flow";
   if (id === "guide") {
+    if (name === "acceptance") name = "evaluation";
     if (!Object.hasOwn(chapters, name)) name = "installation";
     $("chapters").innerHTML = Object.entries(chapters)
       .map(
@@ -614,6 +628,7 @@ function route() {
         (b) => (b.onclick = () => (location.hash = "#guide/" + b.dataset.page)),
       );
     $("manual").innerHTML = docs[name];
+    if (name === "evaluation") evaluationPicker();
   }
   if (id === "map") search();
   if (id === "selection") list();
@@ -633,3 +648,27 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
+
+function evaluationPicker() {
+  const box = document.createElement("div");
+  box.className = "evaluation-picker";
+  box.innerHTML = `<label for="evalTarget">选择要评估的技能</label>
+    <select id="evalTarget">${all.map(([key, s]) =>
+      `<option value="${esc(key)}">${esc(key)} · ${esc(s.title)}</option>`
+    ).join("")}</select><div id="evalRoute" aria-live="polite"></div>`;
+  $("manual").querySelector("h2").before(box);
+  const methods = { A: "单项对照", B: "整套对照", C: "协作回放", D: "下游复用" };
+  const names = {poly:"SWE-PolyBench",multi:"Multimodal",review:"ReviewBench",
+    sb:"SkillsBench",together:"SWE-Together",handoff:"Handoff Debt"};
+  const select = $("evalTarget");
+  select.value = "verify";
+  function update() {
+    const r = evaluationRoutes[select.value];
+    const sources = r.sources.map(k => names[k]).join(" / ") || "无直接适用的公开题库";
+    $("evalRoute").innerHTML = `<strong>${r.method} · ${methods[r.method]}</strong>
+      ${valueNote(skills[select.value])}<p>${esc(r.goal)}</p><p><b>反例　</b>${esc(r.guard)}</p>
+      <p><b>材料　</b>${esc(sources)}</p><p>${esc(r.evidence)}</p>`;
+  }
+  select.onchange = update;
+  update();
+}

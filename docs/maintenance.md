@@ -1,6 +1,6 @@
 # 上游管理
 
-本地只允许读取 [Matt Pocock](https://github.com/mattpocock/skills) 的 skills、LICENSE 和 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的技能、自动化清单与许可证。依赖 Python 3.10+ 和 Git。安装和阅读网站不联网。
+技能更新器只允许读取 [Matt Pocock](https://github.com/mattpocock/skills) 的 skills、LICENSE 和 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的技能、自动化清单与许可证。依赖 Python 3.10+ 和 Git。安装和阅读网站不联网。
 
 ```bash
 python3 scripts/check-updates.py
@@ -28,8 +28,10 @@ python3 -m unittest discover -s tests
 python3 tests/browser.py
 ```
 
-编辑前核对 27 项清单及 scripts/common.py 中 四组调用策略及 25 项允许条件式自动调用的名单。新增来源要保留每份适用许可证。融合来源的上游入口以 usedBy 关联本地入口。原件可被多份本地文档参考，多个来源也可指向同一中文文件。修改本地文件时复核所有相关摘要，检查主要对照的英文与中文主题是否一致。
+编辑前核对 28 项清单及 scripts/common.py 中 四组调用策略及 25 项允许条件式自动调用的名单。新增来源要保留每份适用许可证。融合来源的上游入口以 usedBy 关联本地入口。原件可被多份本地文档参考，多个来源也可指向同一中文文件。修改本地文件时复核所有相关摘要，检查主要对照的英文与中文主题是否一致。
 
 ## 单向边界
 
-本仓库只接收上述上游，用户只从本仓库安装。更新器不读取安装目录、项目、对话或日志，不发送诊断、凭据或本机配置。不含后台进程。仓库 CI 只读，定期检查仅输出差异。技能文字中涉及工单和日志的步骤由用户在自己的项目明确选择，维护脚本绝不执行这些步骤。
+技能包只接收上述上游，用户只从本仓库安装。更新器不读取安装目录、项目、对话或日志，不发送诊断、凭据或本机配置。不含后台进程。仓库 CI 只读，定期检查仅输出差异。技能文字中涉及工单和日志的步骤由用户在自己的项目明确选择，维护脚本绝不执行这些步骤。
+
+维护入口 `$eval-skills` 位于 .agents/skills/eval-skills，仅本仓库的技能评估意图可自动匹配，也可点名。去留问题先给建议、依据、最强反例与未知项，明确要求选题或实测才进入对应步骤。按 evals/README.md 区分准备与执行。evals/prepare.py 查询公开版本，并把基准材料缓存到仓库外。evals/sample.py 仅按元数据抽题。安装、技能同步、网站生成和 CI 均不启动外部评测。
