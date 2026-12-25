@@ -1652,7 +1652,7 @@ a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-#intents, #manual-only {
+#intents {
   margin-top: 38px;
   border-top: 1px solid var(--line);
   padding-top: 30px;
@@ -1662,44 +1662,106 @@ a.step:hover { color: #0c3582; box-shadow: 0 4px #0c3582; }
   margin: 8px 0 4px;
   font-size: clamp(24px, 2.2vw, 32px);
 }
-.requestList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+#manual-only, #manualShortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
 }
-.requestList a {
+#manual-only {
+  font-size: 14px;
+  margin: 0 0 20px;
+  scroll-margin-top: 18px;
+}
+#manualShortcuts a { color: var(--accent); }
+#manualShortcuts a:hover, #areaJumps a:hover { text-decoration: underline; }
+#areaJumps { display: none; }
+#intents:focus, #manual-only:focus, .phaseArea h3:focus { outline: none; }
+#intents:focus-visible .eyebrow, #manual-only:focus-visible strong { color: var(--accent); }
+.phaseArea h3:focus-visible { box-shadow: inset 4px 0 var(--accent); }
+.phaseArea h3 { scroll-margin-top: 12px; }
+#phaseAreas {
   display: grid;
-  height: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 3px 10px;
-  align-content: center;
-  padding: 12px 16px;
-  overflow-wrap: anywhere;
-  background: var(--bg);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.phaseArea {
+  --tint: #c4dcff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
+  background: var(--bg);
 }
-.requestList a:hover { border-color: var(--ink); box-shadow: 0 2px var(--ink); }
-.requestList strong { font-size: 15px; font-weight: 550; }
-.requestList code {
-  padding: 0;
-  font: 13px/1.45 var(--mono);
-  background: transparent;
-  color: var(--accent);
+.phaseArea:nth-child(2) { --tint: #ffdf83; }
+.phaseArea:nth-child(3) { --tint: #b9e3cd; }
+.phaseArea:nth-child(4) { --tint: #dccdf8; }
+.phaseArea:nth-child(5) { --tint: #ffd1b9; }
+.phaseArea:nth-child(6) { --tint: #c6e6eb; }
+.phaseArea h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--tint) 23%, var(--bg));
+  font-size: 18px;
 }
-.requestList a span {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
+.phaseArea h3 span {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: var(--tint);
+  border: 1px solid #252b32;
+  border-radius: 8px;
+  font: bold 15px var(--mono);
+  color: #152132;
 }
-@media (max-width: 760px) {
-  .requestList { grid-template-columns: 1fr; }
+.phaseArea h3 small { margin-left: auto; font-size: 13px; font-weight: 500; }
+.phaseArea ul { display: flex; flex-direction: column; flex: 1; list-style: none; margin: 0; padding: 0; }
+.phaseArea li { display: flex; flex: 1 0 auto; }
+.phaseArea li + li { border-top: 1px dashed var(--line); }
+.phaseArea a {
+  display: grid;
+  width: 100%;
+  align-content: center;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 12px 16px;
+  gap: 5px 10px;
+  overflow-wrap: anywhere;
 }
-@media (min-width: 1000px) {
-  #manualList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.phaseArea a:hover { background: color-mix(in srgb, var(--tint) 14%, var(--bg)); }
+.phaseArea a:focus-visible { outline-offset: -3px; }
+.phaseArea strong { grid-column: 1 / -1; font-size: 14px; font-weight: 500; }
+.phaseArea code { background: transparent; padding: 0; font: 13px/1.45 var(--mono); color: var(--accent); }
+.phaseArea small { font-size: 12px; color: var(--muted); }
+.phaseArea small.manual { font-weight: bold; color: var(--handoff); }
+.phaseArea a span { line-height: 1; }
+.when { font-size: 14px; margin-top: 12px; }
+.when b { color: var(--accent); }
+@media (max-width: 1210px) {
+  #phaseAreas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  #phaseAreas { grid-template-columns: minmax(0, 1fr); }
+  #manualShortcuts { gap: 4px 14px; }
+  #areaJumps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  #areaJumps a {
+    padding: 8px 0;
+    font-size: 13px;
+    text-align: center;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
 }
 .evaluation-picker {
   margin: 22px 0;

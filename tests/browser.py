@@ -69,7 +69,7 @@ def check(page, mobile):
     shot("flow-mobile" if mobile else "flow")
     for url in links:
         name = url.split("/")[-1]
-        opener = el(f'#flow a[href="{url}"]')
+        opener = el(f'.pipeline a[href="{url}"]')
         opener.click()
         expect(el("#detailTitle")).to_contain_text(name)
         expect(el("#detail .trigger")).to_have_text(SKILLS[name]["trigger"])
@@ -105,33 +105,52 @@ def check(page, mobile):
     expect(el("#intentCount")).to_have_text("14")
     expect(el("#manualCount")).to_have_text("3")
     expect(el("#libraryCount")).to_have_text("28")
-    seen = list(links)
-    for kind, anchor in (("intent", "intents"), ("manual", "manual-only")):
+    phases = ["澄清需求", "调研与设计", "开发与重构", "审查与验收", "交接与复盘", "随时可用"]
+    for anchor in ("manual-only", "intents"):
         el(f'.manualJump[href="#{anchor}"]').click()
-        expect(el(f"#{kind}Title")).to_be_in_viewport()
-        for opener in el(f"#{kind}List a:visible").all():
-            url = opener.get_attribute("href")
-            seen.append(url)
-            name = url.split("/")[-1]
+        expect(el(f"#{anchor}")).to_be_in_viewport()
+        page.goto("about:blank")
+        page.goto(URL + "#" + anchor)
+        expect(el(f"#{anchor}")).to_be_in_viewport()
+    manual = [n for n, item in SKILLS.items() if item["invocation"] == "manual"]
+    assert el("#manualShortcuts a").evaluate_all("els=>els.map(a=>a.hash)") == [
+        "#skill/" + n for n in manual
+    ]
+    areas = el(".phaseArea")
+    expect(areas).to_have_count(len(phases))
+    fits()
+    page.screenshot(path=OUT / ("timing-mobile.png" if mobile else "timing.png"))
+    if mobile:
+        expect(el("#areaJumps a")).to_have_count(len(phases))
+        el("#areaJumps a").nth(3).click()
+        expect(el("#phase-3")).to_be_in_viewport()
+        expect(el("#phase-3")).to_be_focused()
+        expect(el(".phaseArea a:visible")).to_have_count(28)
+        page.go_back()
+        expect(el("#intentTitle")).to_be_in_viewport()
+    seen = []
+    for i, phase in enumerate(phases):
+        area = areas.nth(i)
+        expect(area.locator("h3")).to_contain_text(phase)
+        for opener in area.locator("a:visible").all():
+            name = opener.get_attribute("href").split("/")[-1]
+            seen.append(name)
             item = SKILLS[name]
-            assert item["invocation"] == kind
-            expect(opener.locator("strong")).to_have_text(
-                item.get("utterance", item["title"])
-            )
-            expect(opener.locator("code")).to_have_text(name)
+            assert item["manualPhase"] == phase
+            expect(opener.locator("strong")).to_have_text(item["when"])
+            expect(opener.locator("code")).to_have_text("/" + name)
+            expect(opener.locator("small")).to_have_class(item["invocation"])
             opener.scroll_into_view_if_needed()
             position = page.evaluate("scrollY")
             opener.click()
             expect(el("#detailTitle")).to_contain_text(name)
             expect(el("#detail .trigger")).to_have_text(item["trigger"])
+            expect(el("#detail .when")).to_contain_text(item["when"])
             page.keyboard.press("Escape")
             expect(el("#drawer")).to_be_hidden()
             expect(opener).to_be_focused()
             assert abs(page.evaluate("scrollY") - position) < 2, name
-        page.goto("about:blank")
-        page.goto(URL + "#" + anchor)
-        expect(el(f"#{kind}Title")).to_be_in_viewport()
-    assert sorted(seen) == sorted("#skill/" + name for name in SKILLS)
+    assert sorted(seen) == sorted(SKILLS)
     el(".manualLink a").click()
     expect(el("#map")).to_be_visible()
     expect(el("#flow")).to_be_hidden()
@@ -225,8 +244,9 @@ def check(page, mobile):
                 box.locator(".expand").click()
         fits()
     groups = []
-    expect(el("#options button")).to_have_count(6)
-    for i, count in enumerate([0, 6, 5, 3, 6, 8]):
+    expect(el("#options button")).to_have_text(["全部", *phases])
+    for i, phase in enumerate(["全部", *phases]):
+        count = sum(item["manualPhase"] == phase for item in SKILLS.values())
         el("#options button").nth(i).click()
         expect(el("#stages .hot")).to_have_count(count)
         expect(el("#stages .dim")).to_have_count(28 - count if i else 0)
@@ -237,7 +257,7 @@ def check(page, mobile):
         if i == 4 and not mobile:
             shot("workflow")
     assert sorted(groups) == sorted("#skill/" + n for n in SKILLS)
-    opener = el('#stages a[href="#skill/retro"]')
+    opener = el('#stages a[href="#skill/ketchup"]')
     opener.scroll_into_view_if_needed()
     pos = page.evaluate("scrollY")
     opener.click()
@@ -248,7 +268,7 @@ def check(page, mobile):
     expect(opener).to_be_focused()
     assert abs(page.evaluate("scrollY") - pos) < 2
     expect(el("#options button").last).to_have_attribute("aria-pressed", "true")
-    expect(el("#stages .hot")).to_have_count(8)
+    expect(el("#stages .hot")).to_have_count(4)
     el("#options button").first.click()
     urls = []
     for n in SKILLS:
@@ -469,7 +489,7 @@ def check(page, mobile):
     print(
         "mobile" if mobile else "desktop",
         len(urls),
-        "reference links; 28 bilingual skills; 102 decisions; 7 workflow + 4 indirect + 14 intent + 3 manual-only; 12 method links; 5 intents; no network",
+        "reference links; 28 bilingual skills; 102 decisions; 7 workflow + 4 indirect + 14 intent + 3 manual-only; 12 method links; 6 manual areas; no network",
     )
 
 

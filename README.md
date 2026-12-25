@@ -4,7 +4,9 @@
 
 [在线工作流地图](https://icho648.github.io/skills/) · [安装与卸载](docs/installation.md) · [为什么这样选](docs/architecture.md) · [102 项上游选型](docs/skill-selection.md) · [维护](docs/maintenance.md)
 
-[自动工作流](https://icho648.github.io/skills/#flow)展示 7 个可随任务介入的技能和 4 个由本轮 verify 按需交接的技能。另有 [14 个按明确意图匹配的技能](https://icho648.github.io/skills/#intents)，例如“把这份 PRD 拆成工单”。[3 个需要点名](https://icho648.github.io/skills/#manual-only)的技能保留显式调用。所有入口都能独立安装和手动使用。
+[自动工作流](https://icho648.github.io/skills/#flow)展示 7 个可随任务介入的技能和 4 个由本轮 verify 按需交接的技能。另有 14 个按明确意图匹配的技能，例如“把这份 PRD 拆成工单”。[3 个需要点名](https://icho648.github.io/skills/#manual-only)的技能保留显式调用。所有入口都能独立安装和手动使用。
+
+[什么时候手动调用](https://icho648.github.io/skills/#intents)按澄清需求、调研与设计、开发与重构、审查与验收、交接与复盘、随时可用六个区域展示全部 28 项。每个技能标出适合点名的具体时机，点击可查看调用与回复示例。分区不改变安装目录、安装阶段或自动调用条件。
 
 [手动技能库](https://icho648.github.io/skills/#map)可按工程保障、项目认知、专项能力和个人工作习惯筛选。每个技能都说明它解决的具体问题。主要价值与调用方式相互独立。
 

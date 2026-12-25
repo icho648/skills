@@ -19,8 +19,8 @@
     <div>
       <div class="eyebrow"><i></i>AI ENGINEERING &nbsp;/&nbsp; WORKFLOW</div>
       <h1 id="flowTitle">从一句需求到交付<span>.</span></h1>
-      <p><strong><span id="autoCount"></span> 个技能可按条件自动调用</strong>。其中 7 个随任务介入，4 个由 verify 交接。</p>
-      <p><a class="manualJump" href="#intents"><span id="intentCount"></span> 个按意图匹配 ↓</a>　<a class="manualJump" href="#manual-only"><span id="manualCount"></span> 个需要点名 ↓</a>　<a class="manualJump" href="#guide/evaluation">开源评测 ↗</a>　<a class="manualJump" href="#guide/engineering-mode">工程模式 ↗</a></p>
+      <p><strong><span id="autoCount"></span> 个技能可按条件自动调用</strong>。其中 7 个随任务介入，4 个由 verify 交接，<span id="intentCount"></span> 个按明确意图匹配。</p>
+      <p><a class="manualJump" href="#intents">按阶段手动调用 · <span id="libraryCount"></span> ↓</a>　<a class="manualJump" href="#manual-only"><span id="manualCount"></span> 个需要点名 ↓</a>　<a class="manualJump" href="#guide/evaluation">开源评测 ↗</a>　<a class="manualJump" href="#guide/engineering-mode">工程模式 ↗</a></p>
     </div>
     <div class="legend"><span>开发流程</span><span>直接触发</span><span class="handoffKey">间接调用</span></div>
   </div>
@@ -106,23 +106,15 @@
   <section id="intents" aria-labelledby="intentTitle" tabindex="-1">
     <div class="manualLink">
       <div>
-        <div class="eyebrow"><i></i>BY REQUEST</div>
-        <h2 id="intentTitle">说出你想要的结果</h2>
-        <p>这些技能只匹配你明确表达的目标。比如“带我读懂模块”可以触发讲解，“先读懂再修复”会继续开发。</p>
+        <div class="eyebrow"><i></i> MANUAL GUIDE</div>
+        <h2 id="intentTitle">什么时候手动调用？</h2>
+        <p>全部技能都可以点名。点击查看调用示例和回复，支持 $ 或 / 的客户端可切换命令格式。</p>
       </div>
+      <a href="#map">查看技能库与来源 →</a>
     </div>
-    <ul class="requestList" id="intentList"></ul>
-  </section>
-  <section id="manual-only" aria-labelledby="manualTitle" tabindex="-1">
-    <div class="manualLink">
-      <div>
-        <div class="eyebrow"><i></i>MANUAL ONLY</div>
-        <h2 id="manualTitle">需要你点名的技能</h2>
-        <p>不确定下一步时，点名 skills-help 获取建议。它不会自动开工。请在客户端选中技能或输入对应命令。</p>
-      </div>
-      <a href="#map">浏览全部 <span id="libraryCount"></span> 个技能 →</a>
-    </div>
-    <ul class="requestList" id="manualList"></ul>
+    <div id="manual-only" tabindex="-1"><strong>仅手动</strong><span id="manualShortcuts"></span></div>
+    <div id="areaJumps" role="navigation" aria-label="跳到手动调用区域"></div>
+    <div id="phaseAreas"></div>
   </section>
 </section>
 <section id="map" hidden>
@@ -140,8 +132,8 @@
 <path d="M20 38h14m-7-7v14M335 100h14m-7-7v14M173 18h10m-5-5v10"/>
 </svg>
 </div>
-<div class="scenario"><b>我想</b><div id="options" role="group" aria-label="场景"></div></div>
-<div class="controls"><input id="search" type="search" placeholder="搜索技能名称、场景或正文…" aria-label="搜索技能"><select id="value" aria-label="按主要价值筛选"><option value="">全部价值</option></select><select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select><select id="source" aria-label="按来源筛选"><option value="">全部作者</option><option value="mattpocock">Matt Pocock</option><option value="poteto">Poteto</option></select><button id="clearFilters" type="button" hidden>清空筛选</button></div><div id="results" aria-live="polite" hidden></div>
+<div class="scenario"><b>时机</b><div id="options" role="group" aria-label="手动调用时机"></div></div>
+<div class="controls"><input id="search" type="search" placeholder="搜索技能名称、场景或正文…" aria-label="搜索技能"><select id="value" aria-label="按主要价值筛选"><option value="">全部价值</option></select><select id="stage" aria-label="按安装阶段筛选"><option value="">全部安装阶段</option></select><select id="source" aria-label="按来源筛选"><option value="">全部作者</option><option value="mattpocock">Matt Pocock</option><option value="poteto">Poteto</option></select><button id="clearFilters" type="button" hidden>清空筛选</button></div><div id="results" aria-live="polite" hidden></div>
 <div id="atlas">
 <aside id="mattpocock" class="origin blue"></aside>
 <div id="axis">
@@ -169,7 +161,7 @@
   </div>
   <div id="detail"></div>
 </dialog>
-<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.5.0</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
+<footer class="wrap"><span>skills &nbsp; / &nbsp; v2.5.1</span><a href="#guide/installation">安装技能 ↗</a><a href="#guide/changes">版本与致谢 ↗</a></footer>
 <script type="application/json" id="data">/* DATA */</script>
 <script>/* APP */</script>
 </body></html>

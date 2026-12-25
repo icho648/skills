@@ -73,7 +73,13 @@ def validate():
         == {"工程保障", "项目认知", "专项能力", "个人工作习惯"},
         "技能价值分类不完整",
     )
+    require(
+        {item.get("manualPhase") for item in entries.values()}
+        == {"澄清需求", "调研与设计", "开发与重构", "审查与验收", "交接与复盘", "随时可用"},
+        "手动调用区域不完整",
+    )
     for name, item in entries.items():
+        require(item.get("when", "").strip(), f"{name} 缺少手动调用时机")
         require(item.get("valueReason", "").strip(), f"{name} 缺少价值说明")
         for field in ("title", "summary", "example", "response", "demoRef", "credit"):
             require(item.get(field, "").strip(), f"{name} 缺少展示内容 {field}")

@@ -22,7 +22,9 @@
     "trigger": "仅手动",
     "invocation": "manual",
     "value": "个人工作习惯",
-    "valueReason": "不熟悉技能名也能选出当前最省事的下一步。"
+    "valueReason": "不熟悉技能名也能选出当前最省事的下一步。",
+    "manualPhase": "随时可用",
+    "when": "知道要解决什么，却拿不准该用哪个技能。"
   },
   "in-your-own-words": {
     "stage": "design",
@@ -47,7 +49,9 @@
     "invocation": "intent",
     "utterance": "先复述一下你理解的需求。",
     "value": "个人工作习惯",
-    "valueReason": "先听一遍对方理解的目标，开工前就能纠偏。"
+    "valueReason": "先听一遍对方理解的目标，开工前就能纠偏。",
+    "manualPhase": "澄清需求",
+    "when": "需求刚说完，先让 AI 复述目标，看看理解是否一致。"
   },
   "reframe": {
     "stage": "design",
@@ -72,7 +76,9 @@
     "invocation": "intent",
     "utterance": "这种保存行为专业上怎么描述？",
     "value": "个人工作习惯",
-    "valueReason": "把模糊的现象换成便于检索、讨论的词。"
+    "valueReason": "把模糊的现象换成便于检索、讨论的词。",
+    "manualPhase": "澄清需求",
+    "when": "现象说得清，却不知道该用什么专业术语检索。"
   },
   "sharpen": {
     "stage": "design",
@@ -97,7 +103,9 @@
     "invocation": "intent",
     "utterance": "把这个提示词改得更容易验收。",
     "value": "个人工作习惯",
-    "valueReason": "把脑中的完成标准写成能直接交给别人执行的请求。"
+    "valueReason": "把脑中的完成标准写成能直接交给别人执行的请求。",
+    "manualPhase": "澄清需求",
+    "when": "任务范围已定，想把提示词改得更容易验收。"
   },
   "grilling": {
     "stage": "design",
@@ -122,7 +130,9 @@
     "invocation": "intent",
     "utterance": "逐项追问我，把方案定下来。",
     "value": "个人工作习惯",
-    "valueReason": "按一轮一个关键决定的节奏想清取舍。"
+    "valueReason": "按一轮一个关键决定的节奏想清取舍。",
+    "manualPhase": "澄清需求",
+    "when": "方案里还有关键取舍，想逐项追问再拍板。"
   },
   "grill-with-docs": {
     "stage": "design",
@@ -150,7 +160,9 @@
     "invocation": "intent",
     "utterance": "边讨论边把设计决定记下来。",
     "value": "项目认知",
-    "valueReason": "让后续讨论能区分已经拍板的决定和仍待确认的假设。"
+    "valueReason": "让后续讨论能区分已经拍板的决定和仍待确认的假设。",
+    "manualPhase": "澄清需求",
+    "when": "讨论会跨好几轮，需要边问边记下已定和待定事项。"
   },
   "to-questionnaire": {
     "stage": "design",
@@ -175,7 +187,9 @@
     "invocation": "intent",
     "utterance": "把待确认的事整理成给产品的问卷。",
     "value": "个人工作习惯",
-    "valueReason": "把未决事项整理成方便转交给知情人的问题。"
+    "valueReason": "把未决事项整理成方便转交给知情人的问题。",
+    "manualPhase": "澄清需求",
+    "when": "缺少业务信息，要把问题整理好发给产品或客户。"
   },
   "research": {
     "stage": "design",
@@ -199,7 +213,9 @@
     "optional": "只在你明确调用时生成报告。调查范围请指向具体项目或资料。",
     "invocation": "manual",
     "value": "专项能力",
-    "valueReason": "用可回查的原始资料支撑版本或技术选择。"
+    "valueReason": "用可回查的原始资料支撑版本或技术选择。",
+    "manualPhase": "调研与设计",
+    "when": "技术选型缺依据，需要查原始资料并附出处。"
   },
   "prototype": {
     "stage": "design",
@@ -227,7 +243,9 @@
     "optional": "要验证体验或逻辑分歧时用。验收已有实现用 verify。",
     "invocation": "workflow",
     "value": "专项能力",
-    "valueReason": "把影响选择的分歧做成能实际操作的对照。"
+    "valueReason": "把影响选择的分歧做成能实际操作的对照。",
+    "manualPhase": "调研与设计",
+    "when": "交互方案靠描述难分高下，想先做个可操作的原型。"
   },
   "architect": {
     "stage": "design",
@@ -257,7 +275,9 @@
     "optional": "业务含义先用 domain-modeling 核实。需要比较技术结构时才展开设计。",
     "invocation": "workflow",
     "value": "项目认知",
-    "valueReason": "把模块职责与接口取舍建立在当前调用关系上。"
+    "valueReason": "把模块职责与接口取舍建立在当前调用关系上。",
+    "manualPhase": "调研与设计",
+    "when": "动手前，模块职责、状态归属或接口边界还没定。"
   },
   "domain-modeling": {
     "stage": "design",
@@ -283,7 +303,9 @@
     "optional": "自动仅核对现有语义，完整访谈和写入术语表需明确授权。",
     "invocation": "workflow",
     "value": "项目认知",
-    "valueReason": "查清本项目里同名概念、业务状态和例外的实际含义。"
+    "valueReason": "查清本项目里同名概念、业务状态和例外的实际含义。",
+    "manualPhase": "调研与设计",
+    "when": "同一个词有几种含义，先核对业务定义和状态规则。"
   },
   "to-tickets": {
     "stage": "implementation",
@@ -310,7 +332,9 @@
     "invocation": "intent",
     "utterance": "把这份 PRD 拆成可验收的工单。",
     "value": "专项能力",
-    "valueReason": "把依赖和验收条件带进每张可独立交付的工单。"
+    "valueReason": "把依赖和验收条件带进每张可独立交付的工单。",
+    "manualPhase": "开发与重构",
+    "when": "需求已明确，准备拆成能独立验收、有先后顺序的工单。"
   },
   "arena": {
     "stage": "implementation",
@@ -334,7 +358,9 @@
     "optional": "仅在可独立执行且已获授权时派发。缺少隔离能力要明确披露。",
     "invocation": "manual",
     "value": "专项能力",
-    "valueReason": "在相同约束下比较独立方案，降低先看到的答案对选择的影响。"
+    "valueReason": "在相同约束下比较独立方案，降低先看到的答案对选择的影响。",
+    "manualPhase": "调研与设计",
+    "when": "重要方案难取舍，想让多个独立候选按同一标准比一比。"
   },
   "tdd": {
     "stage": "implementation",
@@ -362,7 +388,9 @@
     "trigger": "工作流介入 · 授权开发且行为可测时，按成本小步回归",
     "invocation": "workflow",
     "value": "工程保障",
-    "valueReason": "先让测试抓住错误，后续改动才有可复跑的保护。"
+    "valueReason": "先让测试抓住错误，后续改动才有可复跑的保护。",
+    "manualPhase": "开发与重构",
+    "when": "开始改行为前，先用测试复现问题或锁定重构基线。"
   },
   "verify": {
     "stage": "review",
@@ -394,7 +422,9 @@
     "optional": "复用 TDD 证据，按缺口交接审查、影响分析、反例探索或验证维护。视觉一致性只在有要求时检查。",
     "invocation": "workflow",
     "value": "工程保障",
-    "valueReason": "分清哪些行为已经证实，哪些环境仍缺证据。"
+    "valueReason": "分清哪些行为已经证实，哪些环境仍缺证据。",
+    "manualPhase": "审查与验收",
+    "when": "交付前，核对实际结果、已测环境和还缺的证据。"
   },
   "verification-kit": {
     "stage": "review",
@@ -428,7 +458,9 @@
     "optional": "首次建图或全面维护时手动发起。自动只接收本轮 verify 提出的具体缺口。",
     "invocation": "handoff",
     "value": "工程保障",
-    "valueReason": "把反复手测的关键路径变成下次能找到、能复跑的检查。"
+    "valueReason": "把反复手测的关键路径变成下次能找到、能复跑的检查。",
+    "manualPhase": "开发与重构",
+    "when": "接手模块或反复手测时，想梳理功能地图并建立可复跑的检查。"
   },
   "check-edge-cases": {
     "stage": "review",
@@ -453,7 +485,9 @@
     "optional": "可以明确要求找反例。验收中仅按本轮 verify 的具体交接探索未覆盖路径，已有回归证据直接复用。",
     "invocation": "handoff",
     "value": "工程保障",
-    "valueReason": "用可重放的事件顺序暴露普通成功路径遗漏的错误。"
+    "valueReason": "用可重放的事件顺序暴露普通成功路径遗漏的错误。",
+    "manualPhase": "审查与验收",
+    "when": "担心重试、取消等操作顺序会打破规则，想找最小反例。"
   },
   "code-review": {
     "stage": "review",
@@ -480,7 +514,9 @@
     "optional": "可手动审查指定差异，也可由 verify 按需交接。默认只读。",
     "invocation": "handoff",
     "value": "工程保障",
-    "valueReason": "对照原始要求和实现差异，找出会影响交付的具体缺陷。"
+    "valueReason": "对照原始要求和实现差异，找出会影响交付的具体缺陷。",
+    "manualPhase": "审查与验收",
+    "when": "实现写完，想对照需求和项目约定找遗漏与缺陷。"
   },
   "blast-radius": {
     "stage": "review",
@@ -505,7 +541,9 @@
     "optional": "接口、存储格式或共享状态变化时使用，局部改字不必扩大检查。",
     "invocation": "handoff",
     "value": "工程保障",
-    "valueReason": "追到调用方、旧数据和运行环境，避免局部通过却破坏下游。"
+    "valueReason": "追到调用方、旧数据和运行环境，避免局部通过却破坏下游。",
+    "manualPhase": "审查与验收",
+    "when": "改了共享接口，想查哪些调用方或旧数据会受影响。"
   },
   "benchmark-checklist": {
     "stage": "review",
@@ -532,7 +570,9 @@
     "invocation": "intent",
     "utterance": "这份数据能证明提速了 30% 吗？",
     "value": "专项能力",
-    "valueReason": "核对基线、样本和测量终点，识别看似提升的数字。"
+    "valueReason": "核对基线、样本和测量终点，识别看似提升的数字。",
+    "manualPhase": "审查与验收",
+    "when": "准备采信性能或评测数字前，先查基线和测量口径。"
   },
   "improve-codebase-architecture": {
     "stage": "review",
@@ -560,7 +600,9 @@
     "invocation": "intent",
     "utterance": "这个模块经常改七处，值得重构吗？",
     "value": "专项能力",
-    "valueReason": "从历史变更和调用成本中找出重构最有收益的位置。"
+    "valueReason": "从历史变更和调用成本中找出重构最有收益的位置。",
+    "manualPhase": "开发与重构",
+    "when": "每次改功能都牵动多处，想找出最值得重构的模块。"
   },
   "teach": {
     "stage": "implementation",
@@ -587,7 +629,9 @@
     "invocation": "intent",
     "utterance": "带我读懂消息从发送到渲染的过程。",
     "value": "项目认知",
-    "valueReason": "从真实入口跟到关键分支，知道下次该从哪里查起。"
+    "valueReason": "从真实入口跟到关键分支，知道下次该从哪里查起。",
+    "manualPhase": "随时可用",
+    "when": "接手陌生模块时，想沿真实调用路径读懂代码。"
   },
   "bro": {
     "stage": "implementation",
@@ -612,7 +656,9 @@
     "invocation": "intent",
     "utterance": "上一段说得太专业，换成大白话。",
     "value": "个人工作习惯",
-    "valueReason": "保留关键限制，用更易懂的方式读懂上一次回答。"
+    "valueReason": "保留关键限制，用更易懂的方式读懂上一次回答。",
+    "manualPhase": "随时可用",
+    "when": "上一段解释太专业，想换成大白话再听一遍。"
   },
   "handoff": {
     "stage": "implementation",
@@ -640,7 +686,9 @@
     "invocation": "intent",
     "utterance": "整理一份给下个会话的交接单。",
     "value": "项目认知",
-    "valueReason": "留下代码里看不到的决定、阻碍和接手位置。"
+    "valueReason": "留下代码里看不到的决定、阻碍和接手位置。",
+    "manualPhase": "交接与复盘",
+    "when": "准备换会话或换人，留下关键决定、现场和下一步。"
   },
   "ketchup": {
     "stage": "implementation",
@@ -665,7 +713,9 @@
     "invocation": "intent",
     "utterance": "我回来了，进展如何，哪些事等我定？",
     "value": "项目认知",
-    "valueReason": "从当前工作区恢复进度，找出下一步需要拍板的事。"
+    "valueReason": "从当前工作区恢复进度，找出下一步需要拍板的事。",
+    "manualPhase": "随时可用",
+    "when": "中断后回来，想快速了解进度和等你决定的事。"
   },
   "retro": {
     "stage": "review",
@@ -691,7 +741,9 @@
     "trigger": "工作流介入 · 收尾有明确受阻或返工信号时只读复盘",
     "invocation": "workflow",
     "value": "个人工作习惯",
-    "valueReason": "从这次返工里提炼下一次能改变的做法。"
+    "valueReason": "从这次返工里提炼下一次能改变的做法。",
+    "manualPhase": "交接与复盘",
+    "when": "这轮开发反复卡住，想找出下次能避免的返工。"
   },
   "correct": {
     "stage": "review",
@@ -716,7 +768,9 @@
     "trigger": "工作流介入 · 两个独立实例同根因，且有授权、能局部修复并验证",
     "invocation": "workflow",
     "value": "工程保障",
-    "valueReason": "为反复出现的同一根因建立可验证的防线。"
+    "valueReason": "为反复出现的同一根因建立可验证的防线。",
+    "manualPhase": "交接与复盘",
+    "when": "同类错误反复出现，想查明共同根因并加一道防线。"
   },
   "no-prose": {
     "stage": "review",
@@ -744,6 +798,8 @@
     "invocation": "intent",
     "utterance": "审一下这些 Agent 指令哪些可以省。",
     "value": "专项能力",
-    "valueReason": "逐条核实哪些约束已有可靠替代，哪些仍要保留。"
+    "valueReason": "逐条核实哪些约束已有可靠替代，哪些仍要保留。",
+    "manualPhase": "交接与复盘",
+    "when": "维护项目规则时，想逐条确认哪些指令能安全删减。"
   }
 }

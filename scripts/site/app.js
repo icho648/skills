@@ -16,15 +16,19 @@ const chapters = {
   "engineering-mode": "工程模式",
   changes: "版本与致谢",
 };
-// These are manual intents. Membership does not affect runtime invocation.
+// These areas describe when to ask. Installation stages and invocation stay independent.
 const scenarios = [
   ["全部", "按需选择", "点击中间的技能查看示例和正文，点击两侧的气泡了解取舍。", null],
-  ["想清楚需求", "从模糊想法到明确约定", "先复述目标，再决定是否需要追问、记录决定或整理问卷。", ["in-your-own-words", "reframe", "sharpen", "grilling", "grill-with-docs", "to-questionnaire"]],
-  ["调研与设计", "查依据，试方案", "需要证据时调研，需要比较体验时做原型，技术结构和业务概念可分开讨论。", ["research", "prototype", "architect", "domain-modeling", "arena"]],
-  ["规划与开发", "拆任务、写测试或诊断架构", "to-tickets 只在多项任务缺少共同约束时补充规格，已有 PRD 可直接引用。", ["to-tickets", "tdd", "improve-codebase-architecture"]],
-  ["验证与审查", "验收结果或开展专项检查", "verify 汇总本次证据。需要反例、性能评估或系统梳理验证流程时，可单独点名。", ["verify", "verification-kit", "check-edge-cases", "code-review", "blast-radius", "benchmark-checklist"]],
-  ["理解、交接与改进", "读懂代码、接续工作或改进方法", "选不准时可点名 skills-help。用 teach 学习模块，用 handoff 移交任务。针对重复错误、工作过程和指令质量分别复核。", ["teach", "bro", "handoff", "ketchup", "retro", "correct", "no-prose", "skills-help"]],
+  ["澄清需求", "从模糊想法到明确约定", "先对齐目标，再决定是否需要追问、记录决定或整理问卷。"],
+  ["调研与设计", "查依据，试方案", "调研和多方案比选需要点名。技术结构与业务概念可以分开讨论。"],
+  ["开发与重构", "拆任务，保护已有行为", "开发前可以拆工单、写回归测试。反复手测时可为模块建立验证入口。"],
+  ["审查与验收", "核对交付结果", "verify 汇总本次证据。也可直接点名，只查实现、影响、反例或测量结论。"],
+  ["交接与复盘", "留下现场，减少返工", "换会话前用 handoff。针对开发过程、重复错误和指令质量分别复核。"],
+  ["随时可用", "接上进度，读懂项目", "刚回来用 ketchup，学习模块用 teach，简化回答用 bro。拿不准时点名 skills-help。"],
 ];
+for (const area of scenarios.slice(1)) {
+  area.push(all.filter(([, s]) => s.manualPhase === area[0]).map(([n]) => n));
+}
 let intent = 0;
 const esc = (s) =>
   String(s)
@@ -35,20 +39,30 @@ const esc = (s) =>
 const paint = (n) => (skills[n].source === "poteto" ? "yellow" : "blue");
 const tag = (n, on = null) =>
   `<a class="tag ${paint(n)} ${on ? (on.includes(n) ? "hot" : "dim") : ""}" href="#skill/${n}"><strong>${skills[n].invocation === "manual" ? "" : '<span class="auto" title="${esc(skills[n].trigger)}">●</span> '}${esc(skills[n].title)}</strong><em>${n}</em><i aria-hidden="true">↗</i></a>`;
-// Each entry appears once on the homepage. The library also includes workflow skills.
-function showRequests(kind) {
-  const items = all.filter(([, skill]) => skill.invocation === kind);
-  $(kind + "Count").textContent = items.length;
-  $(kind + "List").innerHTML = items.map(([name, skill]) => `<li>
-    <a href="#skill/${name}">
-      <strong>${esc(skill.utterance || skill.title)}</strong>
-      <code>${esc(name)}</code>
-      <span aria-hidden="true">↗</span>
-    </a>
-  </li>`).join("");
+const policies = {workflow: "随任务介入", handoff: "验收时交接", intent: "按意图匹配", manual: "仅手动"};
+const manual = all.filter(([, s]) => s.invocation === "manual");
+$("manualCount").textContent = manual.length;
+$("intentCount").textContent = all.filter(([, s]) => s.invocation === "intent").length;
+$("manualShortcuts").innerHTML = manual.map(([n, s]) =>
+  `<a href="#skill/${n}">${esc(s.title)} ↗</a>`).join("");
+$("areaJumps").innerHTML = scenarios.slice(1).map(([label], i) =>
+  `<a href="#phase-${i}">${esc(label)} ↓</a>`).join("");
+$("phaseAreas").innerHTML = scenarios.slice(1).map(([label, , , names], i) => `
+  <section class="phaseArea" aria-labelledby="phase-${i}">
+    <h3 id="phase-${i}" tabindex="-1"><span>${label === "随时可用" ? "∞" : String(i + 1).padStart(2, "0")}</span>${esc(label)}<small>${names.length} 项</small></h3>
+    <ul>${names.map(n => {
+      const skill = skills[n];
+      return `<li><a href="#skill/${n}">
+        <strong>${esc(skill.when)}</strong>
+        <code>/${esc(n)}</code>
+        <small class="${skill.invocation}">${policies[skill.invocation]}</small>
+        <span aria-hidden="true">↗</span>
+      </a></li>`;
+    }).join("")}</ul>
+  </section>`).join("");
+function timing(s) {
+  return `<div class="when"><b>手动 · ${esc(s.manualPhase)}</b>　${esc(s.when)}</div>`;
 }
-showRequests("intent");
-showRequests("manual");
 $("autoCount").textContent = all.filter(([, s]) => s.invocation !== "manual").length;
 $("libraryCount").textContent = all.length;
 
@@ -247,6 +261,8 @@ function search() {
             s.summary,
             s.value,
             s.valueReason,
+            s.manualPhase,
+            s.when,
             s.trigger,
             ...Object.values(s.files).map(f => f.zh.raw),
             s.example,
@@ -262,7 +278,7 @@ function search() {
       )
       .sort(([a], [b]) => Number(b === q) - Number(a === q))
       .map(
-        ([n, s]) => `<div class="card">${tag(n)}<small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)}</p>${valueNote(s)}</div>`,
+        ([n, s]) => `<div class="card">${tag(n)}<small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)}</p>${timing(s)}${valueNote(s)}</div>`,
       )
       .join("") || "<p>没有匹配的技能，试试清空条件。</p>";
 }
@@ -345,6 +361,7 @@ function detail(n, file) {
     <div class="intro example">
       <h2 id="detailTitle">${esc(s.title)}<small>${esc(n)}</small></h2>
       <small class="trigger">${esc(s.trigger)}</small><p>${esc(s.summary)} <button id="why" type="button" aria-controls="decision">取舍理由 ↓</button></p>
+      ${timing(s)}
       ${valueNote(s)}
       <div class="exchange">
         <div class="prompt">
@@ -638,8 +655,8 @@ function route() {
   document
     .querySelectorAll("nav a")
     .forEach((el) => el.classList.toggle("active", el.hash === "#" + id));
-  if (location.hash === "#manual-only" || location.hash === "#intents") {
-    const target = $(location.hash.slice(1));
+  const target = $(location.hash.slice(1));
+  if (target?.matches("#intents, #manual-only, .phaseArea h3")) {
     target.focus({ preventScroll: true });
     target.scrollIntoView();
   } else {
